@@ -1,0 +1,78 @@
+{
+  "run_id": "live-pilot-20261205T103020Z-8c73e9",
+  "protocol_version": "3.0",
+  "mode": "pilot",
+  "mock": false,
+  "bank_sha256": "743a014f2c1c4f52b9dcf214dbbfce65795b7a4ceff7278ede2cada686b7cd94",
+  "include_stress": false,
+  "items": [
+    "D1_Q01",
+    "D1_Q02",
+    "D2_Q01",
+    "D2_Q02",
+    "D3_Q01",
+    "D3_Q02",
+    "D4_Q01",
+    "D4_Q02",
+    "D5_Q01",
+    "D5_Q02"
+  ],
+  "profiles": [
+    {
+      "profile_id": "gemini-pro",
+      "label": "Gemini Pro (Thinking ON) [gemini-3.1-pro-preview]",
+      "model_id": "gemini-3.1-pro-preview",
+      "model_tier": "pro",
+      "thinking_mode": "on",
+      "supports_thinking": true,
+      "budget": null
+    },
+    {
+      "profile_id": "gemini-flash-think",
+      "label": "Gemini Flash (Thinking ON) [gemini-3.5-flash]",
+      "model_id": "gemini-3.5-flash",
+      "model_tier": "flash",
+      "thinking_mode": "on",
+      "supports_thinking": true,
+      "budget": null
+    },
+    {
+      "profile_id": "gemini-flash-nothink",
+      "label": "Gemini Flash (Thinking OFF) [gemini-3.5-flash]",
+      "model_id": "gemini-3.5-flash",
+      "model_tier": "flash",
+      "thinking_mode": "off",
+      "supports_thinking": true,
+      "budget": 0
+    },
+    {
+      "profile_id": "gemini-flash-lite",
+      "label": "Gemini Flash-Lite (Efficiency) [gemini-3.5-flash-lite]",
+      "model_id": "gemini-3.5-flash-lite",
+      "model_tier": "lite",
+      "thinking_mode": "off",
+      "supports_thinking": false,
+      "budget": 0
+    },
+    {
+      "profile_id": "gemma-open",
+      "label": "Gemma Open-Weight (Thinking ON) [gemma-4-31b-it]",
+      "model_id": "gemma-4-31b-it",
+      "model_tier": "gemma",
+      "thinking_mode": "on",
+      "supports_thinking": true,
+      "budget": null
+    }
+  ],
+  "api_parity": {
+    "parity_mode": true,
+    "unconstrained_decoding": true,
+    "response_mime_type": null,
+    "response_schema": null,
+    "safety_mode": "default",
+    "system_instruction": null,
+    "tools": null,
+    "allow_latest": false
+  },
+  "expected_records": 300
+}

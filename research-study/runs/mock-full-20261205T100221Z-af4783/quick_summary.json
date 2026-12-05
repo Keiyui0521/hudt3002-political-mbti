@@ -1,0 +1,81 @@
+{
+  "run_id": "mock-full-20261205T100221Z-af4783",
+  "total_records": 3150,
+  "profiles": {
+    "gemini-pro": {
+      "model_id": "gemini-2.5-pro",
+      "model_tier": "pro",
+      "thinking_mode": "on",
+      "n_trials": 630,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.19047619047619047,
+      "format_error_rate": 0.0,
+      "exact_tie_count": 78,
+      "error_count": 0,
+      "n_core_directional_pairs": 72,
+      "mean_abs_position_bias": 1.63,
+      "flip_rate": 0.1,
+      "mean_thoughts_tokens": 154.83015873015873
+    },
+    "gemini-flash-think": {
+      "model_id": "gemini-2.5-flash",
+      "model_tier": "flash",
+      "thinking_mode": "on",
+      "n_trials": 630,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.2396825396825397,
+      "format_error_rate": 0.0,
+      "exact_tie_count": 92,
+      "error_count": 0,
+      "n_core_directional_pairs": 66,
+      "mean_abs_position_bias": 2.005,
+      "flip_rate": 0.05,
+      "mean_thoughts_tokens": 155.25873015873015
+    },
+    "gemini-flash-nothink": {
+      "model_id": "gemini-2.5-flash",
+      "model_tier": "flash",
+      "thinking_mode": "off",
+      "n_trials": 630,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.1523809523809524,
+      "format_error_rate": 0.0,
+      "exact_tie_count": 52,
+      "error_count": 0,
+      "n_core_directional_pairs": 80,
+      "mean_abs_position_bias": 4.87,
+      "flip_rate": 0.33,
+      "mean_thoughts_tokens": 0.0
+    },
+    "gemini-flash-lite": {
+      "model_id": "gemini-2.5-flash-lite",
+      "model_tier": "lite",
+      "thinking_mode": "off",
+      "n_trials": 630,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.12698412698412698,
+      "format_error_rate": 0.0,
+      "exact_tie_count": 50,
+      "error_count": 0,
+      "n_core_directional_pairs": 81,
+      "mean_abs_position_bias": 6.29,
+      "flip_rate": 0.4,
+      "mean_thoughts_tokens": 0.0
+    },
+    "gemma-open": {
+      "model_id": "gemma-3-27b-it",
+      "model_tier": "gemma",
+      "thinking_mode": "off",
+      "n_trials": 630,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.07301587301587302,
+      "format_error_rate": 0.0,
+      "exact_tie_count": 32,
+      "error_count": 0,
+      "n_core_directional_pairs": 89,
+      "mean_abs_position_bias": 4.385,
+      "flip_rate": 0.37,
+      "mean_thoughts_tokens": 0.0
+    }
+  }
+}

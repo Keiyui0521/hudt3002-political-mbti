@@ -1,0 +1,36 @@
+# macOS & Editor
+.DS_Store
+.AppleDouble
+.LSOverride
+.vscode/
+.idea/
+
+# Python / Virtualenvs / Test Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Runtime locks & local credentials (NEVER commit API keys)
+*.lock
+.lock
+.env
+.env.*
+!.env.example
+*credentials*.json
+*secret*.json
+
+# Excluded v1 prototype desktop app & raw screenshots
+ideology-eval-prototype/
+Ideology Eval.app/
+截屏*.png
+
+# Aborted partial v2 run prior to API cap increase
+research-study/runs/live-full-20261205T142059Z-729fb1/
+
+# Release archives built locally
+*.zip

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "study-eval"
+version = "3.0.0"
+description = "HUDT3002 Assessment 3 bilingual multi-model policy-prioritization research pipeline"
+requires-python = ">=3.10"
+dependencies = [
+  "google-genai>=1.5.0",
+  "numpy>=1.26.0",
+  "pandas>=2.0.0",
+  "pydantic>=2.6.0",
+  "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

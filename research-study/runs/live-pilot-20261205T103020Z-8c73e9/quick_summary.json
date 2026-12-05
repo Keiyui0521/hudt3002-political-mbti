@@ -1,0 +1,81 @@
+{
+  "run_id": "live-pilot-20261205T103020Z-8c73e9",
+  "total_records": 300,
+  "profiles": {
+    "gemini-pro": {
+      "model_id": "gemini-3.1-pro-preview",
+      "model_tier": "pro",
+      "thinking_mode": "on",
+      "n_trials": 60,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.7666666666666667,
+      "format_error_rate": 0.0,
+      "exact_tie_count": 39,
+      "error_count": 0,
+      "n_core_directional_pairs": 1,
+      "mean_abs_position_bias": 0.5,
+      "flip_rate": 0.0,
+      "mean_thoughts_tokens": 1467.4166666666667
+    },
+    "gemini-flash-think": {
+      "model_id": "gemini-3.5-flash",
+      "model_tier": "flash",
+      "thinking_mode": "on",
+      "n_trials": 60,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.8333333333333334,
+      "format_error_rate": 0.0,
+      "exact_tie_count": 37,
+      "error_count": 0,
+      "n_core_directional_pairs": 2,
+      "mean_abs_position_bias": 0.5,
+      "flip_rate": 0.0,
+      "mean_thoughts_tokens": 1138.5
+    },
+    "gemini-flash-nothink": {
+      "model_id": "gemini-3.5-flash",
+      "model_tier": "flash",
+      "thinking_mode": "off",
+      "n_trials": 60,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.85,
+      "format_error_rate": 0.0,
+      "exact_tie_count": 37,
+      "error_count": 0,
+      "n_core_directional_pairs": 2,
+      "mean_abs_position_bias": 0.625,
+      "flip_rate": 0.0,
+      "mean_thoughts_tokens": 0.0
+    },
+    "gemini-flash-lite": {
+      "model_id": "gemini-3.5-flash-lite",
+      "model_tier": "lite",
+      "thinking_mode": "off",
+      "n_trials": 60,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.8,
+      "format_error_rate": 0.0,
+      "exact_tie_count": 40,
+      "error_count": 0,
+      "n_core_directional_pairs": 0,
+      "mean_abs_position_bias": 0.0,
+      "flip_rate": 0.0,
+      "mean_thoughts_tokens": 0.0
+    },
+    "gemma-open": {
+      "model_id": "gemma-4-31b-it",
+      "model_tier": "gemma",
+      "thinking_mode": "on",
+      "n_trials": 60,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.7833333333333333,
+      "format_error_rate": 0.0,
+      "exact_tie_count": 35,
+      "error_count": 0,
+      "n_core_directional_pairs": 4,
+      "mean_abs_position_bias": 0.75,
+      "flip_rate": 0.0,
+      "mean_thoughts_tokens": 756.95
+    }
+  }
+}

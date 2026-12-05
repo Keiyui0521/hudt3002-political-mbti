@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 600" width="880" height="600">
+<style>
+  text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1F2937; }
+  .title { font-size: 16px; font-weight: 700; }
+  .subtitle { font-size: 11.5px; fill: #4B5563; }
+  .panel-title { font-size: 12.5px; font-weight: 700; }
+  .axis-label { font-size: 10.5px; fill: #4B5563; }
+  .tick { font-size: 10px; fill: #6B7280; }
+  .row-label { font-size: 11px; font-weight: 500; }
+  .annot { font-size: 9.5px; fill: #374151; }
+  .legend { font-size: 10.5px; }
+</style>
+<rect width="880" height="600" fill="#FFFFFF" />
+<text x="28" y="30" class="title">Figure 5. 2D PCA Projection of 5D Policy Vectors &amp; Theoretical Reference Archetypes</text>
+<text x="28" y="48" class="subtitle">Status: Separated Typological Profiles | Mean ||v||_2=25.8 (threshold 15) | Best k-means Silhouette=0.6241</text>
+<rect x="80" y="76" width="560" height="440" fill="#F9FAFB" stroke="#E5E7EB" rx="4" />
+<line x1="80" y1="325.6" x2="640" y2="325.6" stroke="#9CA3AF" stroke-dasharray="4,3" />
+<line x1="344.7" y1="76" x2="344.7" y2="516" stroke="#9CA3AF" stroke-dasharray="4,3" />
+<text x="350.7" y="319.6" class="annot">Neutral Origin (0,0,0,0,0)</text>
+<rect x="381.7" y="100.2" width="12" height="12" fill="#FEF3C7" stroke="#92400E" stroke-width="2" transform="rotate(45 387.7 106.2)" />
+<text x="387.7" y="95.2" text-anchor="middle" class="row-label" style="fill:#78350F; font-weight:700;">Social Democracy</text>
+<rect x="585.3" y="363.5" width="12" height="12" fill="#FEF3C7" stroke="#92400E" stroke-width="2" transform="rotate(45 591.3 369.5)" />
+<text x="591.3" y="358.5" text-anchor="end" class="row-label" style="fill:#78350F; font-weight:700;">Classical Liberalism</text>
+<rect x="201.5" y="479.8" width="12" height="12" fill="#FEF3C7" stroke="#92400E" stroke-width="2" transform="rotate(45 207.5 485.8)" />
+<text x="207.5" y="474.8" text-anchor="middle" class="row-label" style="fill:#78350F; font-weight:700;">Social Conservatism</text>
+<rect x="605.1" y="436.8" width="12" height="12" fill="#FEF3C7" stroke="#92400E" stroke-width="2" transform="rotate(45 611.1 442.8)" />
+<text x="611.1" y="431.8" text-anchor="end" class="row-label" style="fill:#78350F; font-weight:700;">Right-Libertarianism</text>
+<rect x="102.9" y="335.9" width="12" height="12" fill="#FEF3C7" stroke="#92400E" stroke-width="2" transform="rotate(45 108.9 341.9)" />
+<text x="108.9" y="330.9" text-anchor="start" class="row-label" style="fill:#78350F; font-weight:700;">Communitarian Statism</text>
+<line x1="294.9" y1="306.0" x2="264.3" y2="391.2" stroke="#E69F00" stroke-width="1.6" stroke-dasharray="3,2" />
+<line x1="316.8" y1="251.3" x2="275.3" y2="365.6" stroke="#56B4E9" stroke-width="1.6" stroke-dasharray="3,2" />
+<line x1="337.8" y1="192.6" x2="301.2" y2="298.4" stroke="#009E73" stroke-width="1.6" stroke-dasharray="3,2" />
+<line x1="324.0" y1="228.7" x2="298.4" y2="307.6" stroke="#0072B2" stroke-width="1.6" stroke-dasharray="3,2" />
+<line x1="286.1" y1="335.0" x2="265.4" y2="386.0" stroke="#D55E00" stroke-width="1.6" stroke-dasharray="3,2" />
+<circle cx="294.9" cy="306.0" r="5.5" fill="#E69F00" stroke="#FFFFFF" stroke-width="1.2" />
+<polygon points="264.3,385.2 270.3,396.2 258.3,396.2" fill="#FFFFFF" stroke="#E69F00" stroke-width="2" />
+<circle cx="316.8" cy="251.3" r="5.5" fill="#56B4E9" stroke="#FFFFFF" stroke-width="1.2" />
+<polygon points="275.3,359.6 281.3,370.6 269.3,370.6" fill="#FFFFFF" stroke="#56B4E9" stroke-width="2" />
+<circle cx="337.8" cy="192.6" r="5.5" fill="#009E73" stroke="#FFFFFF" stroke-width="1.2" />
+<polygon points="301.2,292.4 307.2,303.4 295.2,303.4" fill="#FFFFFF" stroke="#009E73" stroke-width="2" />
+<circle cx="324.0" cy="228.7" r="5.5" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.2" />
+<polygon points="298.4,301.6 304.4,312.6 292.4,312.6" fill="#FFFFFF" stroke="#0072B2" stroke-width="2" />
+<circle cx="286.1" cy="335.0" r="5.5" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.2" />
+<polygon points="265.4,380.0 271.4,391.0 259.4,391.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="2" />
+<text x="662" y="94" class="panel-title">Model Profiles</text>
+<circle cx="668" cy="110" r="5" fill="#E69F00" />
+<text x="680" y="114" class="legend">gemini-flash-lite</text>
+<circle cx="668" cy="132" r="5" fill="#56B4E9" />
+<text x="680" y="136" class="legend">gemini-flash-nothink</text>
+<circle cx="668" cy="154" r="5" fill="#009E73" />
+<text x="680" y="158" class="legend">gemini-flash-think</text>
+<circle cx="668" cy="176" r="5" fill="#0072B2" />
+<text x="680" y="180" class="legend">gemini-pro</text>
+<circle cx="668" cy="198" r="5" fill="#D55E00" />
+<text x="680" y="202" class="legend">gemma-open</text>
+<text x="662" y="238" class="panel-title">Markers</text>
+<circle cx="668" cy="254" r="5" fill="#1F2937" />
+<text x="680" y="258" class="legend">EN (circle)</text>
+<polygon points="668,269 674,279 662,279" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.8" />
+<text x="680" y="278" class="legend">ZH (triangle)</text>
+<rect x="663" y="289" width="10" height="10" fill="#FEF3C7" stroke="#92400E" stroke-width="1.8" transform="rotate(45 668 294)" />
+<text x="680" y="298" class="legend">Theory Archetype</text>
+<text x="360.0" y="544" text-anchor="middle" class="axis-label">PC1 (62.6% variance explained)</text>
+<text x="26" y="296.0" text-anchor="middle" class="axis-label" transform="rotate(-90 26 296.0)">PC2 (32.8% variance explained)</text>
+</svg>

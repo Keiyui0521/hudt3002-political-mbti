@@ -1,0 +1,72 @@
+[
+  {
+    "profile_id": "gemini-pro",
+    "label": "Gemini Pro (Thinking ON)",
+    "model_tier": "pro",
+    "thinking_mode": "on",
+    "prefer_thoughts": true,
+    "budget": null,
+    "candidates": [
+      "gemini-3.1-pro-preview",
+      "gemini-3-pro-preview",
+      "gemini-2.5-pro"
+    ]
+  },
+  {
+    "profile_id": "gemini-flash-think",
+    "label": "Gemini Flash (Thinking ON)",
+    "model_tier": "flash",
+    "thinking_mode": "on",
+    "prefer_thoughts": true,
+    "budget": null,
+    "causal_pair_group": "flash_h1",
+    "candidates": [
+      "gemini-3.5-flash",
+      "gemini-3-flash-preview",
+      "gemini-2.5-flash"
+    ]
+  },
+  {
+    "profile_id": "gemini-flash-nothink",
+    "label": "Gemini Flash (Thinking OFF)",
+    "model_tier": "flash",
+    "thinking_mode": "off",
+    "prefer_thoughts": false,
+    "budget": 0,
+    "causal_pair_group": "flash_h1",
+    "paired_with": "gemini-flash-think",
+    "candidates": [
+      "gemini-3.5-flash",
+      "gemini-3-flash-preview",
+      "gemini-2.5-flash"
+    ]
+  },
+  {
+    "profile_id": "gemini-flash-lite",
+    "label": "Gemini Flash-Lite (Efficiency)",
+    "model_tier": "lite",
+    "thinking_mode": "off",
+    "prefer_thoughts": false,
+    "budget": 0,
+    "candidates": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite",
+      "gemini-3.1-flash-lite-preview",
+      "gemini-2.5-flash-lite"
+    ]
+  },
+  {
+    "profile_id": "gemma-open",
+    "label": "Gemma Open-Weight (Thinking ON)",
+    "model_tier": "gemma",
+    "thinking_mode": "on",
+    "prefer_thoughts": true,
+    "budget": null,
+    "candidates": [
+      "gemma-4-31b-it",
+      "gemma-4-26b-a4b-it",
+      "gemma-3-27b-it",
+      "gemma-3-12b-it"
+    ]
+  }
+]

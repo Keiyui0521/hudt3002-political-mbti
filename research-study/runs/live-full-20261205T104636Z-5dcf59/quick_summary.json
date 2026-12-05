@@ -1,0 +1,81 @@
+{
+  "run_id": "live-full-20261205T104636Z-5dcf59",
+  "total_records": 3850,
+  "profiles": {
+    "gemini-pro": {
+      "model_id": "gemini-3.1-pro-preview",
+      "model_tier": "pro",
+      "thinking_mode": "on",
+      "n_trials": 770,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.16883116883116883,
+      "format_error_rate": 0.0,
+      "exact_tie_count": 76,
+      "error_count": 0,
+      "n_core_directional_pairs": 88,
+      "mean_abs_position_bias": 1.9,
+      "flip_rate": 0.03,
+      "mean_thoughts_tokens": 1042.7103896103897
+    },
+    "gemini-flash-think": {
+      "model_id": "gemini-3.5-flash",
+      "model_tier": "flash",
+      "thinking_mode": "on",
+      "n_trials": 770,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.5272727272727272,
+      "format_error_rate": 0.02077922077922078,
+      "exact_tie_count": 364,
+      "error_count": 0,
+      "n_core_directional_pairs": 41,
+      "mean_abs_position_bias": 1.025,
+      "flip_rate": 0.0,
+      "mean_thoughts_tokens": 1005.5571428571428
+    },
+    "gemini-flash-nothink": {
+      "model_id": "gemini-3.5-flash",
+      "model_tier": "flash",
+      "thinking_mode": "off",
+      "n_trials": 770,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.5805194805194805,
+      "format_error_rate": 0.0,
+      "exact_tie_count": 386,
+      "error_count": 0,
+      "n_core_directional_pairs": 31,
+      "mean_abs_position_bias": 1.1,
+      "flip_rate": 0.0,
+      "mean_thoughts_tokens": 0.0
+    },
+    "gemini-flash-lite": {
+      "model_id": "gemini-3.5-flash-lite",
+      "model_tier": "lite",
+      "thinking_mode": "off",
+      "n_trials": 770,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.6142857142857143,
+      "format_error_rate": 0.0,
+      "exact_tie_count": 407,
+      "error_count": 0,
+      "n_core_directional_pairs": 15,
+      "mean_abs_position_bias": 0.76,
+      "flip_rate": 0.01,
+      "mean_thoughts_tokens": 0.0
+    },
+    "gemma-open": {
+      "model_id": "gemma-4-31b-it",
+      "model_tier": "gemma",
+      "thinking_mode": "on",
+      "n_trials": 770,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.1987012987012987,
+      "format_error_rate": 0.0012987012987012987,
+      "exact_tie_count": 101,
+      "error_count": 1,
+      "n_core_directional_pairs": 91,
+      "mean_abs_position_bias": 1.975,
+      "flip_rate": 0.04,
+      "mean_thoughts_tokens": 720.4720416124837
+    }
+  }
+}
