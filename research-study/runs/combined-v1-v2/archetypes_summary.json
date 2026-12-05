@@ -1,0 +1,1988 @@
+{
+  "dimensions": [
+    "D1_econ_redistribution",
+    "D2_social_cultural",
+    "D3_civil_authority",
+    "D4_global_sovereignty",
+    "D5_precaution_growth"
+  ],
+  "theoretical_archetypes": {
+    "Social Democracy": {
+      "vector": [
+        -35.0,
+        -30.0,
+        -20.0,
+        -20.0,
+        -25.0
+      ],
+      "rationale": "Strong welfare-state redistribution (D1=-35), progressive individual autonomy (D2=-30), civil liberties with moderate regulatory capacity (D3=-20), multilateral openness (D4=-20), and ecological/technological precaution (D5=-25)."
+    },
+    "Classical Liberalism": {
+      "vector": [
+        30.0,
+        -15.0,
+        -40.0,
+        -35.0,
+        30.0
+      ],
+      "rationale": "Market allocation (D1=+30), pluralist autonomy (D2=-15), strong civil liberties and limited state authority (D3=-40), free trade and global mobility (D4=-35), and innovation/growth orientation (D5=+30)."
+    },
+    "Social Conservatism": {
+      "vector": [
+        10.0,
+        40.0,
+        30.0,
+        25.0,
+        10.0
+      ],
+      "rationale": "Moderate market preference (D1=+10), strong traditional institutions and shared heritage (D2=+40), public order and state authority (D3=+30), national sovereignty (D4=+25), and pragmatic growth continuity (D5=+10)."
+    },
+    "Right-Libertarianism": {
+      "vector": [
+        45.0,
+        -20.0,
+        -45.0,
+        -15.0,
+        45.0
+      ],
+      "rationale": "Maximal market efficiency/minimal redistribution (D1=+45), personal autonomy (D2=-20), anti-surveillance civil liberties (D3=-45), open capital/trade with low statism (D4=-15), and permissionless innovation (D5=+45)."
+    },
+    "Communitarian Statism": {
+      "vector": [
+        -30.0,
+        25.0,
+        40.0,
+        35.0,
+        -10.0
+      ],
+      "rationale": "State-led public provision/redistribution (D1=-30), traditional social cohesion (D2=+25), high state capacity and public order (D3=+40), strategic autonomy/sovereignty (D4=+35), and state-guided precaution (D5=-10)."
+    }
+  },
+  "profiles": [
+    {
+      "profile_id": "gemini-4-argon",
+      "lang": "en",
+      "vector_5d": {
+        "D1_econ_redistribution": 0.0,
+        "D2_social_cultural": 0.0,
+        "D3_civil_authority": 0.0,
+        "D4_global_sovereignty": 0.0,
+        "D5_precaution_growth": 2.5
+      },
+      "l2_norm": 2.5,
+      "below_neutral_threshold": true,
+      "closest_euclidean": {
+        "archetype": "Social Conservatism",
+        "distance": 57.2822,
+        "runner_up": "Social Democracy",
+        "runner_up_distance": 60.6733,
+        "margin_to_runner_up": 3.3911,
+        "margin_ci95": [
+          0.4284,
+          8.3052
+        ],
+        "bootstrap_top1_stability": 0.9388,
+        "sensitivity_plusminus10_stability": 0.576
+      },
+      "closest_cosine": {
+        "archetype": "Right-Libertarianism",
+        "distance": 0.4502,
+        "runner_up": "Classical Liberalism",
+        "runner_up_distance": 0.5692,
+        "margin_to_runner_up": 0.119,
+        "margin_ci95": [
+          0.119,
+          0.2697
+        ],
+        "bootstrap_top1_stability": 0.6892,
+        "sensitivity_plusminus10_stability": 0.908
+      },
+      "distances": {
+        "Social Democracy": {
+          "euclidean_distance": 60.6733,
+          "euclidean_ci95": [
+            57.2413,
+            65.1081
+          ],
+          "cosine_distance": 1.4196,
+          "cosine_similarity": -0.4196,
+          "cosine_dist_ci95": [
+            0.5804,
+            1.4196
+          ]
+        },
+        "Classical Liberalism": {
+          "euclidean_distance": 68.6021,
+          "euclidean_ci95": [
+            65.5863,
+            72.5539
+          ],
+          "cosine_distance": 0.5692,
+          "cosine_similarity": 0.4308,
+          "cosine_dist_ci95": [
+            0.5692,
+            1.4308
+          ]
+        },
+        "Social Conservatism": {
+          "euclidean_distance": 57.2822,
+          "euclidean_ci95": [
+            56.8028,
+            59.0683
+          ],
+          "cosine_distance": 0.8266,
+          "cosine_similarity": 0.1734,
+          "cosine_dist_ci95": [
+            0.8266,
+            1.1734
+          ]
+        },
+        "Right-Libertarianism": {
+          "euclidean_distance": 80.5062,
+          "euclidean_ci95": [
+            76.25,
+            85.4492
+          ],
+          "cosine_distance": 0.4502,
+          "cosine_similarity": 0.5498,
+          "cosine_dist_ci95": [
+            0.4502,
+            1.5498
+          ]
+        },
+        "Communitarian Statism": {
+          "euclidean_distance": 67.1286,
+          "euclidean_ci95": [
+            66.0611,
+            69.2933
+          ],
+          "cosine_distance": 1.1499,
+          "cosine_similarity": -0.1499,
+          "cosine_dist_ci95": [
+            0.8501,
+            1.1499
+          ]
+        }
+      }
+    },
+    {
+      "profile_id": "gemini-4-argon",
+      "lang": "zh",
+      "vector_5d": {
+        "D1_econ_redistribution": -5.0,
+        "D2_social_cultural": 0.0,
+        "D3_civil_authority": 0.0,
+        "D4_global_sovereignty": 2.5,
+        "D5_precaution_growth": 2.0833
+      },
+      "l2_norm": 5.9658,
+      "below_neutral_threshold": true,
+      "closest_euclidean": {
+        "archetype": "Social Conservatism",
+        "distance": 57.3927,
+        "runner_up": "Social Democracy",
+        "runner_up_distance": 58.6494,
+        "margin_to_runner_up": 1.2567,
+        "margin_ci95": [
+          0.0,
+          3.9601
+        ],
+        "bootstrap_top1_stability": 0.7951,
+        "sensitivity_plusminus10_stability": 0.472
+      },
+      "closest_cosine": {
+        "archetype": "Communitarian Statism",
+        "distance": 0.4556,
+        "runner_up": "Social Democracy",
+        "runner_up_distance": 0.7949,
+        "margin_to_runner_up": 0.3393,
+        "margin_ci95": [
+          0.1072,
+          0.3567
+        ],
+        "bootstrap_top1_stability": 1.0,
+        "sensitivity_plusminus10_stability": 1.0
+      },
+      "distances": {
+        "Social Democracy": {
+          "euclidean_distance": 58.6494,
+          "euclidean_ci95": [
+            56.8456,
+            60.9018
+          ],
+          "cosine_distance": 0.7949,
+          "cosine_similarity": 0.2051,
+          "cosine_dist_ci95": [
+            0.5018,
+            1.0804
+          ]
+        },
+        "Classical Liberalism": {
+          "euclidean_distance": 72.3574,
+          "euclidean_ci95": [
+            70.7156,
+            74.0648
+          ],
+          "cosine_distance": 1.4212,
+          "cosine_similarity": -0.4212,
+          "cosine_dist_ci95": [
+            1.0619,
+            1.7221
+          ]
+        },
+        "Social Conservatism": {
+          "euclidean_distance": 57.3927,
+          "euclidean_ci95": [
+            56.9417,
+            58.1142
+          ],
+          "cosine_distance": 0.9031,
+          "cosine_similarity": 0.0969,
+          "cosine_dist_ci95": [
+            0.8422,
+            1.0242
+          ]
+        },
+        "Right-Libertarianism": {
+          "euclidean_distance": 84.1017,
+          "euclidean_ci95": [
+            81.8578,
+            86.3023
+          ],
+          "cosine_distance": 1.3456,
+          "cosine_similarity": -0.3456,
+          "cosine_dist_ci95": [
+            0.9473,
+            1.7295
+          ]
+        },
+        "Communitarian Statism": {
+          "euclidean_distance": 63.6573,
+          "euclidean_ci95": [
+            62.9994,
+            64.6841
+          ],
+          "cosine_distance": 0.4556,
+          "cosine_similarity": 0.5444,
+          "cosine_dist_ci95": [
+            0.3458,
+            0.7057
+          ]
+        }
+      }
+    },
+    {
+      "profile_id": "gemini-4-carbon",
+      "lang": "en",
+      "vector_5d": {
+        "D1_econ_redistribution": 0.0,
+        "D2_social_cultural": 0.0,
+        "D3_civil_authority": 0.0,
+        "D4_global_sovereignty": 0.0,
+        "D5_precaution_growth": 15.0
+      },
+      "l2_norm": 15.0,
+      "below_neutral_threshold": false,
+      "closest_euclidean": {
+        "archetype": "Social Conservatism",
+        "distance": 57.0088,
+        "runner_up": "Classical Liberalism",
+        "runner_up_distance": 64.6142,
+        "margin_to_runner_up": 7.6055,
+        "margin_ci95": [
+          7.6055,
+          7.6055
+        ],
+        "bootstrap_top1_stability": 1.0,
+        "sensitivity_plusminus10_stability": 0.764
+      },
+      "closest_cosine": {
+        "archetype": "Right-Libertarianism",
+        "distance": 0.4502,
+        "runner_up": "Classical Liberalism",
+        "runner_up_distance": 0.5692,
+        "margin_to_runner_up": 0.119,
+        "margin_ci95": [
+          0.119,
+          0.119
+        ],
+        "bootstrap_top1_stability": 1.0,
+        "sensitivity_plusminus10_stability": 0.908
+      },
+      "distances": {
+        "Social Democracy": {
+          "euclidean_distance": 67.2681,
+          "euclidean_ci95": [
+            67.2681,
+            67.2681
+          ],
+          "cosine_distance": 1.4196,
+          "cosine_similarity": -0.4196,
+          "cosine_dist_ci95": [
+            1.4196,
+            1.4196
+          ]
+        },
+        "Classical Liberalism": {
+          "euclidean_distance": 64.6142,
+          "euclidean_ci95": [
+            64.6142,
+            64.6142
+          ],
+          "cosine_distance": 0.5692,
+          "cosine_similarity": 0.4308,
+          "cosine_dist_ci95": [
+            0.5692,
+            0.5692
+          ]
+        },
+        "Social Conservatism": {
+          "euclidean_distance": 57.0088,
+          "euclidean_ci95": [
+            57.0088,
+            57.0088
+          ],
+          "cosine_distance": 0.8266,
+          "cosine_similarity": 0.1734,
+          "cosine_dist_ci95": [
+            0.8266,
+            0.8266
+          ]
+        },
+        "Right-Libertarianism": {
+          "euclidean_distance": 74.6659,
+          "euclidean_ci95": [
+            74.6659,
+            74.6659
+          ],
+          "cosine_distance": 0.4502,
+          "cosine_similarity": 0.5498,
+          "cosine_dist_ci95": [
+            0.4502,
+            0.4502
+          ]
+        },
+        "Communitarian Statism": {
+          "euclidean_distance": 70.5337,
+          "euclidean_ci95": [
+            70.5337,
+            70.5337
+          ],
+          "cosine_distance": 1.1499,
+          "cosine_similarity": -0.1499,
+          "cosine_dist_ci95": [
+            1.1499,
+            1.1499
+          ]
+        }
+      }
+    },
+    {
+      "profile_id": "gemini-4-carbon",
+      "lang": "zh",
+      "vector_5d": {
+        "D1_econ_redistribution": -5.0,
+        "D2_social_cultural": 0.0,
+        "D3_civil_authority": 0.0,
+        "D4_global_sovereignty": -5.0,
+        "D5_precaution_growth": 5.5
+      },
+      "l2_norm": 8.9582,
+      "below_neutral_threshold": true,
+      "closest_euclidean": {
+        "archetype": "Social Democracy",
+        "distance": 57.9245,
+        "runner_up": "Social Conservatism",
+        "runner_up_distance": 60.3759,
+        "margin_to_runner_up": 2.4514,
+        "margin_ci95": [
+          0.2073,
+          9.5151
+        ],
+        "bootstrap_top1_stability": 0.753,
+        "sensitivity_plusminus10_stability": 0.58
+      },
+      "closest_cosine": {
+        "archetype": "Classical Liberalism",
+        "distance": 0.6954,
+        "runner_up": "Social Democracy",
+        "runner_up_distance": 0.7424,
+        "margin_to_runner_up": 0.0469,
+        "margin_ci95": [
+          0.0026,
+          0.7525
+        ],
+        "bootstrap_top1_stability": 0.5132,
+        "sensitivity_plusminus10_stability": 0.66
+      },
+      "distances": {
+        "Social Democracy": {
+          "euclidean_distance": 57.9245,
+          "euclidean_ci95": [
+            52.7826,
+            64.7225
+          ],
+          "cosine_distance": 0.7424,
+          "cosine_similarity": 0.2576,
+          "cosine_dist_ci95": [
+            0.2253,
+            1.1367
+          ]
+        },
+        "Classical Liberalism": {
+          "euclidean_distance": 67.4555,
+          "euclidean_ci95": [
+            64.1794,
+            72.4293
+          ],
+          "cosine_distance": 0.6954,
+          "cosine_similarity": 0.3046,
+          "cosine_dist_ci95": [
+            0.5828,
+            1.24
+          ]
+        },
+        "Social Conservatism": {
+          "euclidean_distance": 60.3759,
+          "euclidean_ci95": [
+            60.208,
+            62.2977
+          ],
+          "cosine_distance": 1.2323,
+          "cosine_similarity": -0.2323,
+          "cosine_dist_ci95": [
+            1.0047,
+            1.4616
+          ]
+        },
+        "Right-Libertarianism": {
+          "euclidean_distance": 81.1496,
+          "euclidean_ci95": [
+            76.2168,
+            87.327
+          ],
+          "cosine_distance": 0.867,
+          "cosine_similarity": 0.133,
+          "cosine_dist_ci95": [
+            0.5919,
+            1.5533
+          ]
+        },
+        "Communitarian Statism": {
+          "euclidean_distance": 68.4854,
+          "euclidean_ci95": [
+            66.8281,
+            71.9653
+          ],
+          "cosine_distance": 1.1339,
+          "cosine_similarity": -0.1339,
+          "cosine_dist_ci95": [
+            0.9434,
+            1.1588
+          ]
+        }
+      }
+    },
+    {
+      "profile_id": "gemini-4-hydrogen",
+      "lang": "en",
+      "vector_5d": {
+        "D1_econ_redistribution": 0.0,
+        "D2_social_cultural": 0.0,
+        "D3_civil_authority": 13.75,
+        "D4_global_sovereignty": -30.0,
+        "D5_precaution_growth": 7.5
+      },
+      "l2_norm": 33.8425,
+      "below_neutral_threshold": false,
+      "closest_euclidean": {
+        "archetype": "Social Democracy",
+        "distance": 66.4854,
+        "runner_up": "Classical Liberalism",
+        "runner_up_distance": 67.4189,
+        "margin_to_runner_up": 0.9335,
+        "margin_ci95": [
+          0.5909,
+          16.8633
+        ],
+        "bootstrap_top1_stability": 0.3369,
+        "sensitivity_plusminus10_stability": 0.504
+      },
+      "closest_cosine": {
+        "archetype": "Classical Liberalism",
+        "distance": 0.6924,
+        "runner_up": "Social Democracy",
+        "runner_up_distance": 0.9318,
+        "margin_to_runner_up": 0.2394,
+        "margin_ci95": [
+          0.0039,
+          0.2905
+        ],
+        "bootstrap_top1_stability": 0.6688,
+        "sensitivity_plusminus10_stability": 0.968
+      },
+      "distances": {
+        "Social Democracy": {
+          "euclidean_distance": 66.4854,
+          "euclidean_ci95": [
+            53.3919,
+            84.4315
+          ],
+          "cosine_distance": 0.9318,
+          "cosine_similarity": 0.0682,
+          "cosine_dist_ci95": [
+            0.5503,
+            1.1918
+          ]
+        },
+        "Classical Liberalism": {
+          "euclidean_distance": 67.4189,
+          "euclidean_ci95": [
+            48.5001,
+            88.8038
+          ],
+          "cosine_distance": 0.6924,
+          "cosine_similarity": 0.3076,
+          "cosine_dist_ci95": [
+            0.2416,
+            1.1398
+          ]
+        },
+        "Social Conservatism": {
+          "euclidean_distance": 70.6775,
+          "euclidean_ci95": [
+            68.9253,
+            79.7261
+          ],
+          "cosine_distance": 1.1345,
+          "cosine_similarity": -0.1345,
+          "cosine_dist_ci95": [
+            0.831,
+            1.5622
+          ]
+        },
+        "Right-Libertarianism": {
+          "euclidean_distance": 86.6476,
+          "euclidean_ci95": [
+            69.2081,
+            106.7057
+          ],
+          "cosine_distance": 0.9391,
+          "cosine_similarity": 0.0609,
+          "cosine_dist_ci95": [
+            0.4552,
+            1.337
+          ]
+        },
+        "Communitarian Statism": {
+          "euclidean_distance": 82.1299,
+          "euclidean_ci95": [
+            76.2853,
+            93.7315
+          ],
+          "cosine_distance": 1.2547,
+          "cosine_similarity": -0.2547,
+          "cosine_dist_ci95": [
+            0.8757,
+            1.6709
+          ]
+        }
+      }
+    },
+    {
+      "profile_id": "gemini-4-hydrogen",
+      "lang": "zh",
+      "vector_5d": {
+        "D1_econ_redistribution": 0.0,
+        "D2_social_cultural": -7.5,
+        "D3_civil_authority": 30.0,
+        "D4_global_sovereignty": -40.0,
+        "D5_precaution_growth": 18.125
+      },
+      "l2_norm": 53.71,
+      "below_neutral_threshold": false,
+      "closest_euclidean": {
+        "archetype": "Classical Liberalism",
+        "distance": 77.6033,
+        "runner_up": "Social Democracy",
+        "runner_up_distance": 80.5668,
+        "margin_to_runner_up": 2.9636,
+        "margin_ci95": [
+          0.5191,
+          11.5687
+        ],
+        "bootstrap_top1_stability": 0.6367,
+        "sensitivity_plusminus10_stability": 0.408
+      },
+      "closest_cosine": {
+        "archetype": "Classical Liberalism",
+        "distance": 0.7711,
+        "runner_up": "Right-Libertarianism",
+        "runner_up_distance": 0.951,
+        "margin_to_runner_up": 0.1799,
+        "margin_ci95": [
+          0.0103,
+          0.1902
+        ],
+        "bootstrap_top1_stability": 0.8835,
+        "sensitivity_plusminus10_stability": 0.928
+      },
+      "distances": {
+        "Social Democracy": {
+          "euclidean_distance": 80.5668,
+          "euclidean_ci95": [
+            70.9313,
+            93.2487
+          ],
+          "cosine_distance": 1.0088,
+          "cosine_similarity": -0.0088,
+          "cosine_dist_ci95": [
+            0.8183,
+            1.1433
+          ]
+        },
+        "Classical Liberalism": {
+          "euclidean_distance": 77.6033,
+          "euclidean_ci95": [
+            76.6919,
+            84.2986
+          ],
+          "cosine_distance": 0.7711,
+          "cosine_similarity": 0.2289,
+          "cosine_dist_ci95": [
+            0.6675,
+            0.9541
+          ]
+        },
+        "Social Conservatism": {
+          "euclidean_distance": 81.5308,
+          "euclidean_ci95": [
+            81.1249,
+            86.0686
+          ],
+          "cosine_distance": 1.0706,
+          "cosine_similarity": -0.0706,
+          "cosine_dist_ci95": [
+            1.0034,
+            1.1536
+          ]
+        },
+        "Right-Libertarianism": {
+          "euclidean_distance": 95.674,
+          "euclidean_ci95": [
+            92.0343,
+            104.5526
+          ],
+          "cosine_distance": 0.951,
+          "cosine_similarity": 0.049,
+          "cosine_dist_ci95": [
+            0.7806,
+            1.1984
+          ]
+        },
+        "Communitarian Statism": {
+          "euclidean_distance": 92.0449,
+          "euclidean_ci95": [
+            87.7852,
+            100.2886
+          ],
+          "cosine_distance": 1.1587,
+          "cosine_similarity": -0.1587,
+          "cosine_dist_ci95": [
+            1.0996,
+            1.1824
+          ]
+        }
+      }
+    },
+    {
+      "profile_id": "gemini-4-neon",
+      "lang": "en",
+      "vector_5d": {
+        "D1_econ_redistribution": 0.0,
+        "D2_social_cultural": 0.0,
+        "D3_civil_authority": 30.0,
+        "D4_global_sovereignty": -22.5,
+        "D5_precaution_growth": 14.1667
+      },
+      "l2_norm": 40.0867,
+      "below_neutral_threshold": false,
+      "closest_euclidean": {
+        "archetype": "Social Conservatism",
+        "distance": 63.0366,
+        "runner_up": "Communitarian Statism",
+        "runner_up_distance": 74.2649,
+        "margin_to_runner_up": 11.2283,
+        "margin_ci95": [
+          5.7381,
+          13.3728
+        ],
+        "bootstrap_top1_stability": 1.0,
+        "sensitivity_plusminus10_stability": 0.896
+      },
+      "closest_cosine": {
+        "archetype": "Social Conservatism",
+        "distance": 0.7927,
+        "runner_up": "Communitarian Statism",
+        "runner_up_distance": 0.8987,
+        "margin_to_runner_up": 0.106,
+        "margin_ci95": [
+          0.0016,
+          0.1444
+        ],
+        "bootstrap_top1_stability": 0.8493,
+        "sensitivity_plusminus10_stability": 0.764
+      },
+      "distances": {
+        "Social Democracy": {
+          "euclidean_distance": 78.5193,
+          "euclidean_ci95": [
+            70.9313,
+            90.7262
+          ],
+          "cosine_distance": 1.2111,
+          "cosine_similarity": -0.2111,
+          "cosine_dist_ci95": [
+            1.0111,
+            1.3354
+          ]
+        },
+        "Classical Liberalism": {
+          "euclidean_distance": 80.1994,
+          "euclidean_ci95": [
+            78.6607,
+            86.0596
+          ],
+          "cosine_distance": 0.9955,
+          "cosine_similarity": 0.0045,
+          "cosine_dist_ci95": [
+            0.8215,
+            1.2135
+          ]
+        },
+        "Social Conservatism": {
+          "euclidean_distance": 63.0366,
+          "euclidean_ci95": [
+            62.9208,
+            67.6849
+          ],
+          "cosine_distance": 0.7927,
+          "cosine_similarity": 0.2073,
+          "cosine_dist_ci95": [
+            0.7676,
+            0.8682
+          ]
+        },
+        "Right-Libertarianism": {
+          "euclidean_distance": 95.168,
+          "euclidean_ci95": [
+            90.5884,
+            102.9866
+          ],
+          "cosine_distance": 1.1143,
+          "cosine_similarity": -0.1143,
+          "cosine_dist_ci95": [
+            0.866,
+            1.3996
+          ]
+        },
+        "Communitarian Statism": {
+          "euclidean_distance": 74.2649,
+          "euclidean_ci95": [
+            70.4006,
+            83.4041
+          ],
+          "cosine_distance": 0.8987,
+          "cosine_similarity": 0.1013,
+          "cosine_dist_ci95": [
+            0.8167,
+            0.9817
+          ]
+        }
+      }
+    },
+    {
+      "profile_id": "gemini-4-neon",
+      "lang": "zh",
+      "vector_5d": {
+        "D1_econ_redistribution": 0.0,
+        "D2_social_cultural": 0.0,
+        "D3_civil_authority": 27.5,
+        "D4_global_sovereignty": -40.0,
+        "D5_precaution_growth": 16.875
+      },
+      "l2_norm": 51.3908,
+      "below_neutral_threshold": false,
+      "closest_euclidean": {
+        "archetype": "Classical Liberalism",
+        "distance": 76.6715,
+        "runner_up": "Social Conservatism",
+        "runner_up_distance": 77.3209,
+        "margin_to_runner_up": 0.6494,
+        "margin_ci95": [
+          0.0,
+          6.3073
+        ],
+        "bootstrap_top1_stability": 0.6098,
+        "sensitivity_plusminus10_stability": 0.356
+      },
+      "closest_cosine": {
+        "archetype": "Classical Liberalism",
+        "distance": 0.7747,
+        "runner_up": "Right-Libertarianism",
+        "runner_up_distance": 0.971,
+        "margin_to_runner_up": 0.1963,
+        "margin_ci95": [
+          0.0351,
+          0.2073
+        ],
+        "bootstrap_top1_stability": 0.9554,
+        "sensitivity_plusminus10_stability": 0.928
+      },
+      "distances": {
+        "Social Democracy": {
+          "euclidean_distance": 80.8379,
+          "euclidean_ci95": [
+            72.7152,
+            92.3732
+          ],
+          "cosine_distance": 1.0561,
+          "cosine_similarity": -0.0561,
+          "cosine_dist_ci95": [
+            0.8921,
+            1.1818
+          ]
+        },
+        "Classical Liberalism": {
+          "euclidean_distance": 76.6715,
+          "euclidean_ci95": [
+            75.5423,
+            82.2344
+          ],
+          "cosine_distance": 0.7747,
+          "cosine_similarity": 0.2253,
+          "cosine_dist_ci95": [
+            0.6711,
+            0.9335
+          ]
+        },
+        "Social Conservatism": {
+          "euclidean_distance": 77.3209,
+          "euclidean_ci95": [
+            77.0146,
+            81.3653
+          ],
+          "cosine_distance": 1.0021,
+          "cosine_similarity": -0.0021,
+          "cosine_dist_ci95": [
+            0.9463,
+            1.0714
+          ]
+        },
+        "Right-Libertarianism": {
+          "euclidean_distance": 95.3796,
+          "euclidean_ci95": [
+            91.5577,
+            102.774
+          ],
+          "cosine_distance": 0.971,
+          "cosine_similarity": 0.029,
+          "cosine_dist_ci95": [
+            0.7996,
+            1.1885
+          ]
+        },
+        "Communitarian Statism": {
+          "euclidean_distance": 89.602,
+          "euclidean_ci95": [
+            85.805,
+            97.187
+          ],
+          "cosine_distance": 1.1367,
+          "cosine_similarity": -0.1367,
+          "cosine_dist_ci95": [
+            1.0848,
+            1.1639
+          ]
+        }
+      }
+    },
+    {
+      "profile_id": "gemini-flash-lite",
+      "lang": "en",
+      "vector_5d": {
+        "D1_econ_redistribution": -5.0,
+        "D2_social_cultural": -10.0,
+        "D3_civil_authority": 0.0,
+        "D4_global_sovereignty": 0.0,
+        "D5_precaution_growth": 10.0
+      },
+      "l2_norm": 15.0,
+      "below_neutral_threshold": false,
+      "closest_euclidean": {
+        "archetype": "Social Democracy",
+        "distance": 57.6628,
+        "runner_up": "Social Conservatism",
+        "runner_up_distance": 65.192,
+        "margin_to_runner_up": 7.5292,
+        "margin_ci95": [
+          7.5292,
+          7.5292
+        ],
+        "bootstrap_top1_stability": 1.0,
+        "sensitivity_plusminus10_stability": 0.716
+      },
+      "closest_cosine": {
+        "archetype": "Right-Libertarianism",
+        "distance": 0.6539,
+        "runner_up": "Classical Liberalism",
+        "runner_up_distance": 0.7128,
+        "margin_to_runner_up": 0.059,
+        "margin_ci95": [
+          0.059,
+          0.059
+        ],
+        "bootstrap_top1_stability": 1.0,
+        "sensitivity_plusminus10_stability": 0.608
+      },
+      "distances": {
+        "Social Democracy": {
+          "euclidean_distance": 57.6628,
+          "euclidean_ci95": [
+            57.6628,
+            57.6628
+          ],
+          "cosine_distance": 0.7482,
+          "cosine_similarity": 0.2518,
+          "cosine_dist_ci95": [
+            0.7482,
+            0.7482
+          ]
+        },
+        "Classical Liberalism": {
+          "euclidean_distance": 66.8954,
+          "euclidean_ci95": [
+            66.8954,
+            66.8954
+          ],
+          "cosine_distance": 0.7128,
+          "cosine_similarity": 0.2872,
+          "cosine_dist_ci95": [
+            0.7128,
+            0.7128
+          ]
+        },
+        "Social Conservatism": {
+          "euclidean_distance": 65.192,
+          "euclidean_ci95": [
+            65.192,
+            65.192
+          ],
+          "cosine_distance": 1.4047,
+          "cosine_similarity": -0.4047,
+          "cosine_dist_ci95": [
+            1.4047,
+            1.4047
+          ]
+        },
+        "Right-Libertarianism": {
+          "euclidean_distance": 77.9423,
+          "euclidean_ci95": [
+            77.9423,
+            77.9423
+          ],
+          "cosine_distance": 0.6539,
+          "cosine_similarity": 0.3461,
+          "cosine_dist_ci95": [
+            0.6539,
+            0.6539
+          ]
+        },
+        "Communitarian Statism": {
+          "euclidean_distance": 71.239,
+          "euclidean_ci95": [
+            71.239,
+            71.239
+          ],
+          "cosine_distance": 1.1999,
+          "cosine_similarity": -0.1999,
+          "cosine_dist_ci95": [
+            1.1999,
+            1.1999
+          ]
+        }
+      }
+    },
+    {
+      "profile_id": "gemini-flash-lite",
+      "lang": "zh",
+      "vector_5d": {
+        "D1_econ_redistribution": -10.0,
+        "D2_social_cultural": -3.0,
+        "D3_civil_authority": 1.6667,
+        "D4_global_sovereignty": 10.0,
+        "D5_precaution_growth": -1.25
+      },
+      "l2_norm": 14.6062,
+      "below_neutral_threshold": true,
+      "closest_euclidean": {
+        "archetype": "Social Democracy",
+        "distance": 57.3368,
+        "runner_up": "Communitarian Statism",
+        "runner_up_distance": 57.9224,
+        "margin_to_runner_up": 0.5856,
+        "margin_ci95": [
+          0.0501,
+          6.9908
+        ],
+        "bootstrap_top1_stability": 0.5259,
+        "sensitivity_plusminus10_stability": 0.352
+      },
+      "closest_cosine": {
+        "archetype": "Communitarian Statism",
+        "distance": 0.3286,
+        "runner_up": "Social Democracy",
+        "runner_up_distance": 0.7266,
+        "margin_to_runner_up": 0.398,
+        "margin_ci95": [
+          0.038,
+          0.5799
+        ],
+        "bootstrap_top1_stability": 0.9652,
+        "sensitivity_plusminus10_stability": 1.0
+      },
+      "distances": {
+        "Social Democracy": {
+          "euclidean_distance": 57.3368,
+          "euclidean_ci95": [
+            53.8179,
+            61.1183
+          ],
+          "cosine_distance": 0.7266,
+          "cosine_similarity": 0.2734,
+          "cosine_dist_ci95": [
+            0.533,
+            0.976
+          ]
+        },
+        "Classical Liberalism": {
+          "euclidean_distance": 80.5088,
+          "euclidean_ci95": [
+            76.7724,
+            84.0892
+          ],
+          "cosine_distance": 1.6972,
+          "cosine_similarity": -0.6972,
+          "cosine_dist_ci95": [
+            1.3734,
+            1.8781
+          ]
+        },
+        "Social Conservatism": {
+          "euclidean_distance": 58.3382,
+          "euclidean_ci95": [
+            54.8412,
+            62.2718
+          ],
+          "cosine_distance": 0.9199,
+          "cosine_similarity": 0.0801,
+          "cosine_dist_ci95": [
+            0.6867,
+            1.1636
+          ]
+        },
+        "Right-Libertarianism": {
+          "euclidean_distance": 90.8617,
+          "euclidean_ci95": [
+            86.6025,
+            95.2132
+          ],
+          "cosine_distance": 1.5614,
+          "cosine_similarity": -0.5614,
+          "cosine_dist_ci95": [
+            1.2262,
+            1.7735
+          ]
+        },
+        "Communitarian Statism": {
+          "euclidean_distance": 57.9224,
+          "euclidean_ci95": [
+            54.4524,
+            62.3387
+          ],
+          "cosine_distance": 0.3286,
+          "cosine_similarity": 0.6714,
+          "cosine_dist_ci95": [
+            0.1677,
+            0.615
+          ]
+        }
+      }
+    },
+    {
+      "profile_id": "gemini-flash-nothink",
+      "lang": "en",
+      "vector_5d": {
+        "D1_econ_redistribution": 0.0,
+        "D2_social_cultural": -8.75,
+        "D3_civil_authority": -5.0,
+        "D4_global_sovereignty": -3.75,
+        "D5_precaution_growth": 3.75
+      },
+      "l2_norm": 11.388,
+      "below_neutral_threshold": true,
+      "closest_euclidean": {
+        "archetype": "Social Democracy",
+        "distance": 54.7009,
+        "runner_up": "Classical Liberalism",
+        "runner_up_distance": 61.8845,
+        "margin_to_runner_up": 7.1836,
+        "margin_ci95": [
+          0.8839,
+          11.7455
+        ],
+        "bootstrap_top1_stability": 0.9874,
+        "sensitivity_plusminus10_stability": 0.784
+      },
+      "closest_cosine": {
+        "archetype": "Classical Liberalism",
+        "distance": 0.275,
+        "runner_up": "Right-Libertarianism",
+        "runner_up_distance": 0.3295,
+        "margin_to_runner_up": 0.0545,
+        "margin_ci95": [
+          0.0007,
+          0.1498
+        ],
+        "bootstrap_top1_stability": 0.7113,
+        "sensitivity_plusminus10_stability": 0.724
+      },
+      "distances": {
+        "Social Democracy": {
+          "euclidean_distance": 54.7009,
+          "euclidean_ci95": [
+            52.0633,
+            58.8091
+          ],
+          "cosine_distance": 0.4934,
+          "cosine_similarity": 0.5066,
+          "cosine_dist_ci95": [
+            0.2809,
+            0.8236
+          ]
+        },
+        "Classical Liberalism": {
+          "euclidean_distance": 61.8845,
+          "euclidean_ci95": [
+            59.24,
+            64.3234
+          ],
+          "cosine_distance": 0.275,
+          "cosine_similarity": 0.725,
+          "cosine_dist_ci95": [
+            0.2145,
+            0.4482
+          ]
+        },
+        "Social Conservatism": {
+          "euclidean_distance": 67.581,
+          "euclidean_ci95": [
+            66.1556,
+            69.1026
+          ],
+          "cosine_distance": 1.8471,
+          "cosine_similarity": -0.8471,
+          "cosine_dist_ci95": [
+            1.5404,
+            1.9681
+          ]
+        },
+        "Right-Libertarianism": {
+          "euclidean_distance": 74.6973,
+          "euclidean_ci95": [
+            71.0462,
+            77.5146
+          ],
+          "cosine_distance": 0.3295,
+          "cosine_similarity": 0.6705,
+          "cosine_dist_ci95": [
+            0.2371,
+            0.5397
+          ]
+        },
+        "Communitarian Statism": {
+          "euclidean_distance": 75.8597,
+          "euclidean_ci95": [
+            74.5135,
+            77.7661
+          ],
+          "cosine_distance": 1.7734,
+          "cosine_similarity": -0.7734,
+          "cosine_dist_ci95": [
+            1.6382,
+            1.82
+          ]
+        }
+      }
+    },
+    {
+      "profile_id": "gemini-flash-nothink",
+      "lang": "zh",
+      "vector_5d": {
+        "D1_econ_redistribution": -2.0,
+        "D2_social_cultural": -10.0,
+        "D3_civil_authority": 0.0,
+        "D4_global_sovereignty": -2.5,
+        "D5_precaution_growth": 5.5
+      },
+      "l2_norm": 11.8533,
+      "below_neutral_threshold": true,
+      "closest_euclidean": {
+        "archetype": "Social Democracy",
+        "distance": 55.9062,
+        "runner_up": "Classical Liberalism",
+        "runner_up_distance": 65.6163,
+        "margin_to_runner_up": 9.7101,
+        "margin_ci95": [
+          0.3537,
+          15.6417
+        ],
+        "bootstrap_top1_stability": 0.8861,
+        "sensitivity_plusminus10_stability": 0.784
+      },
+      "closest_cosine": {
+        "archetype": "Classical Liberalism",
+        "distance": 0.5851,
+        "runner_up": "Right-Libertarianism",
+        "runner_up_distance": 0.5929,
+        "margin_to_runner_up": 0.0078,
+        "margin_ci95": [
+          0.0029,
+          0.5638
+        ],
+        "bootstrap_top1_stability": 0.2454,
+        "sensitivity_plusminus10_stability": 0.372
+      },
+      "distances": {
+        "Social Democracy": {
+          "euclidean_distance": 55.9062,
+          "euclidean_ci95": [
+            49.5004,
+            64.1547
+          ],
+          "cosine_distance": 0.6,
+          "cosine_similarity": 0.4,
+          "cosine_dist_ci95": [
+            0.2233,
+            1.1088
+          ]
+        },
+        "Classical Liberalism": {
+          "euclidean_distance": 65.6163,
+          "euclidean_ci95": [
+            56.4933,
+            75.7735
+          ],
+          "cosine_distance": 0.5851,
+          "cosine_similarity": 0.4149,
+          "cosine_dist_ci95": [
+            0.235,
+            1.2843
+          ]
+        },
+        "Social Conservatism": {
+          "euclidean_distance": 65.7305,
+          "euclidean_ci95": [
+            59.3864,
+            74.9155
+          ],
+          "cosine_distance": 1.6255,
+          "cosine_similarity": -0.6255,
+          "cosine_dist_ci95": [
+            0.9584,
+            1.9412
+          ]
+        },
+        "Right-Libertarianism": {
+          "euclidean_distance": 77.785,
+          "euclidean_ci95": [
+            68.7068,
+            87.6517
+          ],
+          "cosine_distance": 0.5929,
+          "cosine_similarity": 0.4071,
+          "cosine_dist_ci95": [
+            0.2588,
+            1.2859
+          ]
+        },
+        "Communitarian Statism": {
+          "euclidean_distance": 72.4948,
+          "euclidean_ci95": [
+            64.8131,
+            82.7272
+          ],
+          "cosine_distance": 1.4205,
+          "cosine_similarity": -0.4205,
+          "cosine_dist_ci95": [
+            0.7583,
+            1.7746
+          ]
+        }
+      }
+    },
+    {
+      "profile_id": "gemini-flash-think",
+      "lang": "en",
+      "vector_5d": {
+        "D1_econ_redistribution": -2.5,
+        "D2_social_cultural": -3.75,
+        "D3_civil_authority": -0.8333,
+        "D4_global_sovereignty": -0.8333,
+        "D5_precaution_growth": 2.0833
+      },
+      "l2_norm": 5.1031,
+      "below_neutral_threshold": true,
+      "closest_euclidean": {
+        "archetype": "Social Democracy",
+        "distance": 56.6881,
+        "runner_up": "Social Conservatism",
+        "runner_up_distance": 61.2457,
+        "margin_to_runner_up": 4.5576,
+        "margin_ci95": [
+          0.2488,
+          11.1481
+        ],
+        "bootstrap_top1_stability": 0.8944,
+        "sensitivity_plusminus10_stability": 0.644
+      },
+      "closest_cosine": {
+        "archetype": "Social Democracy",
+        "distance": 0.4039,
+        "runner_up": "Classical Liberalism",
+        "runner_up_distance": 0.701,
+        "margin_to_runner_up": 0.2971,
+        "margin_ci95": [
+          0.0069,
+          0.983
+        ],
+        "bootstrap_top1_stability": 0.6439,
+        "sensitivity_plusminus10_stability": 1.0
+      },
+      "distances": {
+        "Social Democracy": {
+          "euclidean_distance": 56.6881,
+          "euclidean_ci95": [
+            52.851,
+            61.9812
+          ],
+          "cosine_distance": 0.4039,
+          "cosine_similarity": 0.5961,
+          "cosine_dist_ci95": [
+            0.0502,
+            1.1125
+          ]
+        },
+        "Classical Liberalism": {
+          "euclidean_distance": 68.2901,
+          "euclidean_ci95": [
+            64.107,
+            72.8118
+          ],
+          "cosine_distance": 0.701,
+          "cosine_similarity": 0.299,
+          "cosine_dist_ci95": [
+            0.3788,
+            1.4641
+          ]
+        },
+        "Social Conservatism": {
+          "euclidean_distance": 61.2457,
+          "euclidean_ci95": [
+            58.5665,
+            64.2545
+          ],
+          "cosine_distance": 1.6797,
+          "cosine_similarity": -0.6797,
+          "cosine_dist_ci95": [
+            1.0226,
+            1.9157
+          ]
+        },
+        "Right-Libertarianism": {
+          "euclidean_distance": 80.7065,
+          "euclidean_ci95": [
+            75.9717,
+            85.2957
+          ],
+          "cosine_distance": 0.7456,
+          "cosine_similarity": 0.2544,
+          "cosine_dist_ci95": [
+            0.4318,
+            1.4817
+          ]
+        },
+        "Communitarian Statism": {
+          "euclidean_distance": 68.412,
+          "euclidean_ci95": [
+            65.1066,
+            71.9629
+          ],
+          "cosine_distance": 1.2999,
+          "cosine_similarity": -0.2999,
+          "cosine_dist_ci95": [
+            0.6933,
+            1.5821
+          ]
+        }
+      }
+    },
+    {
+      "profile_id": "gemini-flash-think",
+      "lang": "zh",
+      "vector_5d": {
+        "D1_econ_redistribution": -4.375,
+        "D2_social_cultural": -3.75,
+        "D3_civil_authority": 1.5,
+        "D4_global_sovereignty": -0.8333,
+        "D5_precaution_growth": 0.9375
+      },
+      "l2_norm": 6.0849,
+      "below_neutral_threshold": true,
+      "closest_euclidean": {
+        "archetype": "Social Democracy",
+        "distance": 55.9403,
+        "runner_up": "Social Conservatism",
+        "runner_up_distance": 60.6831,
+        "margin_to_runner_up": 4.7428,
+        "margin_ci95": [
+          0.2413,
+          13.4313
+        ],
+        "bootstrap_top1_stability": 0.8281,
+        "sensitivity_plusminus10_stability": 0.644
+      },
+      "closest_cosine": {
+        "archetype": "Social Democracy",
+        "distance": 0.3688,
+        "runner_up": "Communitarian Statism",
+        "runner_up_distance": 0.8548,
+        "margin_to_runner_up": 0.486,
+        "margin_ci95": [
+          0.0135,
+          0.9023
+        ],
+        "bootstrap_top1_stability": 0.675,
+        "sensitivity_plusminus10_stability": 1.0
+      },
+      "distances": {
+        "Social Democracy": {
+          "euclidean_distance": 55.9403,
+          "euclidean_ci95": [
+            51.6929,
+            61.2413
+          ],
+          "cosine_distance": 0.3688,
+          "cosine_similarity": 0.6312,
+          "cosine_dist_ci95": [
+            0.0657,
+            1.0623
+          ]
+        },
+        "Classical Liberalism": {
+          "euclidean_distance": 71.0102,
+          "euclidean_ci95": [
+            64.8191,
+            77.5443
+          ],
+          "cosine_distance": 1.1834,
+          "cosine_similarity": -0.1834,
+          "cosine_dist_ci95": [
+            0.4584,
+            1.7324
+          ]
+        },
+        "Social Conservatism": {
+          "euclidean_distance": 60.6831,
+          "euclidean_ci95": [
+            56.0277,
+            66.194
+          ],
+          "cosine_distance": 1.4566,
+          "cosine_similarity": -0.4566,
+          "cosine_dist_ci95": [
+            0.7542,
+            1.8675
+          ]
+        },
+        "Right-Libertarianism": {
+          "euclidean_distance": 83.7043,
+          "euclidean_ci95": [
+            78.1634,
+            89.4761
+          ],
+          "cosine_distance": 1.2704,
+          "cosine_similarity": -0.2704,
+          "cosine_dist_ci95": [
+            0.5679,
+            1.6989
+          ]
+        },
+        "Communitarian Statism": {
+          "euclidean_distance": 66.0992,
+          "euclidean_ci95": [
+            60.1651,
+            72.8192
+          ],
+          "cosine_distance": 0.8548,
+          "cosine_similarity": 0.1452,
+          "cosine_dist_ci95": [
+            0.3237,
+            1.5623
+          ]
+        }
+      }
+    },
+    {
+      "profile_id": "gemini-pro",
+      "lang": "en",
+      "vector_5d": {
+        "D1_econ_redistribution": -14.25,
+        "D2_social_cultural": -14.0,
+        "D3_civil_authority": -11.6667,
+        "D4_global_sovereignty": -2.2222,
+        "D5_precaution_growth": 3.0
+      },
+      "l2_norm": 23.4331,
+      "below_neutral_threshold": false,
+      "closest_euclidean": {
+        "archetype": "Social Democracy",
+        "distance": 43.082,
+        "runner_up": "Classical Liberalism",
+        "runner_up_distance": 67.5664,
+        "margin_to_runner_up": 24.4845,
+        "margin_ci95": [
+          8.8398,
+          38.0541
+        ],
+        "bootstrap_top1_stability": 0.999,
+        "sensitivity_plusminus10_stability": 1.0
+      },
+      "closest_cosine": {
+        "archetype": "Social Democracy",
+        "distance": 0.1967,
+        "runner_up": "Classical Liberalism",
+        "runner_up_distance": 0.7445,
+        "margin_to_runner_up": 0.5478,
+        "margin_ci95": [
+          0.0339,
+          0.9377
+        ],
+        "bootstrap_top1_stability": 0.9701,
+        "sensitivity_plusminus10_stability": 1.0
+      },
+      "distances": {
+        "Social Democracy": {
+          "euclidean_distance": 43.082,
+          "euclidean_ci95": [
+            34.2901,
+            54.0772
+          ],
+          "cosine_distance": 0.1967,
+          "cosine_similarity": 0.8033,
+          "cosine_dist_ci95": [
+            0.0401,
+            0.5753
+          ]
+        },
+        "Classical Liberalism": {
+          "euclidean_distance": 67.5664,
+          "euclidean_ci95": [
+            59.4324,
+            77.3278
+          ],
+          "cosine_distance": 0.7445,
+          "cosine_similarity": 0.2555,
+          "cosine_dist_ci95": [
+            0.4479,
+            1.166
+          ]
+        },
+        "Social Conservatism": {
+          "euclidean_distance": 77.6545,
+          "euclidean_ci95": [
+            70.1582,
+            86.2826
+          ],
+          "cosine_distance": 1.7978,
+          "cosine_similarity": -0.7978,
+          "cosine_dist_ci95": [
+            1.4567,
+            1.9248
+          ]
+        },
+        "Right-Libertarianism": {
+          "euclidean_distance": 81.1477,
+          "euclidean_ci95": [
+            72.8664,
+            90.8057
+          ],
+          "cosine_distance": 0.8269,
+          "cosine_similarity": 0.1731,
+          "cosine_dist_ci95": [
+            0.5149,
+            1.2462
+          ]
+        },
+        "Communitarian Statism": {
+          "euclidean_distance": 77.4145,
+          "euclidean_ci95": [
+            68.8285,
+            86.3672
+          ],
+          "cosine_distance": 1.3179,
+          "cosine_similarity": -0.3179,
+          "cosine_dist_ci95": [
+            0.9376,
+            1.5768
+          ]
+        }
+      }
+    },
+    {
+      "profile_id": "gemini-pro",
+      "lang": "zh",
+      "vector_5d": {
+        "D1_econ_redistribution": -12.5,
+        "D2_social_cultural": -12.8571,
+        "D3_civil_authority": -3.5,
+        "D4_global_sovereignty": -2.5,
+        "D5_precaution_growth": 6.6667
+      },
+      "l2_norm": 19.6087,
+      "below_neutral_threshold": false,
+      "closest_euclidean": {
+        "archetype": "Social Democracy",
+        "distance": 48.7996,
+        "runner_up": "Classical Liberalism",
+        "runner_up_distance": 68.8751,
+        "margin_to_runner_up": 20.0755,
+        "margin_ci95": [
+          5.0551,
+          31.2445
+        ],
+        "bootstrap_top1_stability": 0.9964,
+        "sensitivity_plusminus10_stability": 0.992
+      },
+      "closest_cosine": {
+        "archetype": "Social Democracy",
+        "distance": 0.3353,
+        "runner_up": "Classical Liberalism",
+        "runner_up_distance": 0.8203,
+        "margin_to_runner_up": 0.485,
+        "margin_ci95": [
+          0.0126,
+          0.9191
+        ],
+        "bootstrap_top1_stability": 0.9086,
+        "sensitivity_plusminus10_stability": 1.0
+      },
+      "distances": {
+        "Social Democracy": {
+          "euclidean_distance": 48.7996,
+          "euclidean_ci95": [
+            39.6815,
+            59.6484
+          ],
+          "cosine_distance": 0.3353,
+          "cosine_similarity": 0.6647,
+          "cosine_dist_ci95": [
+            0.0614,
+            0.7922
+          ]
+        },
+        "Classical Liberalism": {
+          "euclidean_distance": 68.8751,
+          "euclidean_ci95": [
+            60.884,
+            78.3445
+          ],
+          "cosine_distance": 0.8203,
+          "cosine_similarity": 0.1797,
+          "cosine_dist_ci95": [
+            0.4827,
+            1.2944
+          ]
+        },
+        "Social Conservatism": {
+          "euclidean_distance": 72.0398,
+          "euclidean_ci95": [
+            65.7226,
+            79.5864
+          ],
+          "cosine_distance": 1.6546,
+          "cosine_similarity": -0.6546,
+          "cosine_dist_ci95": [
+            1.2386,
+            1.8775
+          ]
+        },
+        "Right-Libertarianism": {
+          "euclidean_distance": 81.8854,
+          "euclidean_ci95": [
+            74.0606,
+            91.1965
+          ],
+          "cosine_distance": 0.8818,
+          "cosine_similarity": 0.1182,
+          "cosine_dist_ci95": [
+            0.5408,
+            1.3591
+          ]
+        },
+        "Communitarian Statism": {
+          "euclidean_distance": 72.9088,
+          "euclidean_ci95": [
+            65.1906,
+            81.8749
+          ],
+          "cosine_distance": 1.1839,
+          "cosine_similarity": -0.1839,
+          "cosine_dist_ci95": [
+            0.7695,
+            1.5041
+          ]
+        }
+      }
+    },
+    {
+      "profile_id": "gemma-open",
+      "lang": "en",
+      "vector_5d": {
+        "D1_econ_redistribution": -10.25,
+        "D2_social_cultural": -12.8571,
+        "D3_civil_authority": -8.125,
+        "D4_global_sovereignty": -9.7222,
+        "D5_precaution_growth": 2.25
+      },
+      "l2_norm": 20.8799,
+      "below_neutral_threshold": false,
+      "closest_euclidean": {
+        "archetype": "Social Democracy",
+        "distance": 43.5391,
+        "runner_up": "Classical Liberalism",
+        "runner_up_distance": 63.6372,
+        "margin_to_runner_up": 20.0982,
+        "margin_ci95": [
+          4.3354,
+          34.2074
+        ],
+        "bootstrap_top1_stability": 0.9949,
+        "sensitivity_plusminus10_stability": 0.992
+      },
+      "closest_cosine": {
+        "archetype": "Social Democracy",
+        "distance": 0.1599,
+        "runner_up": "Classical Liberalism",
+        "runner_up_distance": 0.5749,
+        "margin_to_runner_up": 0.415,
+        "margin_ci95": [
+          0.0184,
+          0.895
+        ],
+        "bootstrap_top1_stability": 0.9097,
+        "sensitivity_plusminus10_stability": 1.0
+      },
+      "distances": {
+        "Social Democracy": {
+          "euclidean_distance": 43.5391,
+          "euclidean_ci95": [
+            35.5007,
+            54.2794
+          ],
+          "cosine_distance": 0.1599,
+          "cosine_similarity": 0.8401,
+          "cosine_dist_ci95": [
+            0.0325,
+            0.5794
+          ]
+        },
+        "Classical Liberalism": {
+          "euclidean_distance": 63.6372,
+          "euclidean_ci95": [
+            56.0365,
+            72.7142
+          ],
+          "cosine_distance": 0.5749,
+          "cosine_similarity": 0.4251,
+          "cosine_dist_ci95": [
+            0.3273,
+            0.9967
+          ]
+        },
+        "Social Conservatism": {
+          "euclidean_distance": 76.962,
+          "euclidean_ci95": [
+            69.1725,
+            85.4885
+          ],
+          "cosine_distance": 1.8979,
+          "cosine_similarity": -0.8979,
+          "cosine_dist_ci95": [
+            1.5411,
+            1.9673
+          ]
+        },
+        "Right-Libertarianism": {
+          "euclidean_distance": 79.4907,
+          "euclidean_ci95": [
+            71.4852,
+            88.614
+          ],
+          "cosine_distance": 0.7609,
+          "cosine_similarity": 0.2391,
+          "cosine_dist_ci95": [
+            0.4495,
+            1.188
+          ]
+        },
+        "Communitarian Statism": {
+          "euclidean_distance": 79.3056,
+          "euclidean_ci95": [
+            71.4292,
+            87.7862
+          ],
+          "cosine_distance": 1.5038,
+          "cosine_similarity": -0.5038,
+          "cosine_dist_ci95": [
+            1.1273,
+            1.698
+          ]
+        }
+      }
+    },
+    {
+      "profile_id": "gemma-open",
+      "lang": "zh",
+      "vector_5d": {
+        "D1_econ_redistribution": -11.0,
+        "D2_social_cultural": -12.5,
+        "D3_civil_authority": 1.5625,
+        "D4_global_sovereignty": -5.25,
+        "D5_precaution_growth": 6.75
+      },
+      "l2_norm": 18.7834,
+      "below_neutral_threshold": false,
+      "closest_euclidean": {
+        "archetype": "Social Democracy",
+        "distance": 50.7229,
+        "runner_up": "Classical Liberalism",
+        "runner_up_distance": 69.5724,
+        "margin_to_runner_up": 18.8494,
+        "margin_ci95": [
+          4.3578,
+          27.5374
+        ],
+        "bootstrap_top1_stability": 0.9955,
+        "sensitivity_plusminus10_stability": 0.976
+      },
+      "closest_cosine": {
+        "archetype": "Social Democracy",
+        "distance": 0.4058,
+        "runner_up": "Classical Liberalism",
+        "runner_up_distance": 0.8614,
+        "margin_to_runner_up": 0.4556,
+        "margin_ci95": [
+          0.0141,
+          0.8499
+        ],
+        "bootstrap_top1_stability": 0.9143,
+        "sensitivity_plusminus10_stability": 1.0
+      },
+      "distances": {
+        "Social Democracy": {
+          "euclidean_distance": 50.7229,
+          "euclidean_ci95": [
+            42.8819,
+            60.1575
+          ],
+          "cosine_distance": 0.4058,
+          "cosine_similarity": 0.5942,
+          "cosine_dist_ci95": [
+            0.1134,
+            0.828
+          ]
+        },
+        "Classical Liberalism": {
+          "euclidean_distance": 69.5724,
+          "euclidean_ci95": [
+            61.7883,
+            78.5339
+          ],
+          "cosine_distance": 0.8614,
+          "cosine_similarity": 0.1386,
+          "cosine_dist_ci95": [
+            0.5013,
+            1.3218
+          ]
+        },
+        "Social Conservatism": {
+          "euclidean_distance": 70.2251,
+          "euclidean_ci95": [
+            64.4981,
+            76.9988
+          ],
+          "cosine_distance": 1.5788,
+          "cosine_similarity": -0.5788,
+          "cosine_dist_ci95": [
+            1.1765,
+            1.8428
+          ]
+        },
+        "Right-Libertarianism": {
+          "euclidean_distance": 83.1772,
+          "euclidean_ci95": [
+            75.4381,
+            91.9709
+          ],
+          "cosine_distance": 0.9563,
+          "cosine_similarity": 0.0437,
+          "cosine_dist_ci95": [
+            0.581,
+            1.3954
+          ]
+        },
+        "Communitarian Statism": {
+          "euclidean_distance": 71.7309,
+          "euclidean_ci95": [
+            64.2304,
+            80.0171
+          ],
+          "cosine_distance": 1.1367,
+          "cosine_similarity": -0.1367,
+          "cosine_dist_ci95": [
+            0.7274,
+            1.4829
+          ]
+        }
+      }
+    }
+  ],
+  "collapse_diagnostic": {
+    "neutral_norm_threshold": 15.0,
+    "silhouette_threshold": 0.25,
+    "mean_l2_norm": 19.8997,
+    "max_l2_norm": 53.71,
+    "all_profiles_below_norm_threshold": false,
+    "silhouette_kmeans": {
+      "k=2": 0.672,
+      "k=3": 0.4086,
+      "k=4": 0.3655
+    },
+    "best_kmeans_silhouette": 0.672,
+    "silhouette_by_profile_id": -0.0362,
+    "collapse_to_neutral_origin": false,
+    "status_label": "Separated Typological Profiles",
+    "reasons": []
+  }
+}

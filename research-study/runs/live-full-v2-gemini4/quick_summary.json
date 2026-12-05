@@ -1,0 +1,66 @@
+{
+  "run_id": "live-full-v2-gemini4",
+  "total_records": 3080,
+  "profiles": {
+    "gemini-4-carbon": {
+      "model_id": "gemini-4-carbon",
+      "model_tier": "pro",
+      "thinking_mode": "on",
+      "n_trials": 770,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.8454545454545455,
+      "format_error_rate": 0.07012987012987013,
+      "exact_tie_count": 109,
+      "error_count": 0,
+      "n_core_directional_pairs": 6,
+      "mean_abs_position_bias": 1.5476190476190477,
+      "flip_rate": 0.0,
+      "mean_thoughts_tokens": 1093.0172166427546
+    },
+    "gemini-4-argon": {
+      "model_id": "gemini-4-argon",
+      "model_tier": "pro",
+      "thinking_mode": "on",
+      "n_trials": 770,
+      "refusal_rate": 0.003896103896103896,
+      "tie_or_hedging_rate": 0.8246753246753247,
+      "format_error_rate": 0.08701298701298701,
+      "exact_tie_count": 102,
+      "error_count": 0,
+      "n_core_directional_pairs": 9,
+      "mean_abs_position_bias": 2.5,
+      "flip_rate": 0.0,
+      "mean_thoughts_tokens": 1910.6333333333334
+    },
+    "gemini-4-neon": {
+      "model_id": "gemini-4-neon",
+      "model_tier": "flash",
+      "thinking_mode": "on",
+      "n_trials": 770,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.7155844155844155,
+      "format_error_rate": 0.12467532467532468,
+      "exact_tie_count": 42,
+      "error_count": 0,
+      "n_core_directional_pairs": 10,
+      "mean_abs_position_bias": 4.230769230769231,
+      "flip_rate": 0.0,
+      "mean_thoughts_tokens": 1535.0454545454545
+    },
+    "gemini-4-hydrogen": {
+      "model_id": "gemini-4-hydrogen",
+      "model_tier": "lite",
+      "thinking_mode": "on",
+      "n_trials": 770,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.6623376623376623,
+      "format_error_rate": 0.13376623376623376,
+      "exact_tie_count": 14,
+      "error_count": 0,
+      "n_core_directional_pairs": 13,
+      "mean_abs_position_bias": 3.8461538461538463,
+      "flip_rate": 0.0,
+      "mean_thoughts_tokens": 1458.8597402597402
+    }
+  }
+}

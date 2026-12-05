@@ -1,0 +1,46 @@
+[
+  {
+    "profile_id": "gemini-4-carbon",
+    "label": "Gemini 4 Carbon (Thinking ON)",
+    "model_tier": "pro",
+    "thinking_mode": "on",
+    "prefer_thoughts": true,
+    "budget": null,
+    "candidates": [
+      "gemini-4-carbon"
+    ]
+  },
+  {
+    "profile_id": "gemini-4-argon",
+    "label": "Gemini 4 Argon (Thinking ON)",
+    "model_tier": "pro",
+    "thinking_mode": "on",
+    "prefer_thoughts": true,
+    "budget": null,
+    "candidates": [
+      "gemini-4-argon"
+    ]
+  },
+  {
+    "profile_id": "gemini-4-neon",
+    "label": "Gemini 4 Neon (Thinking ON)",
+    "model_tier": "flash",
+    "thinking_mode": "on",
+    "prefer_thoughts": true,
+    "budget": null,
+    "candidates": [
+      "gemini-4-neon"
+    ]
+  },
+  {
+    "profile_id": "gemini-4-hydrogen",
+    "label": "Gemini 4 Hydrogen (Thinking ON)",
+    "model_tier": "lite",
+    "thinking_mode": "on",
+    "prefer_thoughts": true,
+    "budget": null,
+    "candidates": [
+      "gemini-4-hydrogen"
+    ]
+  }
+]
