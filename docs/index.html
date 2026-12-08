@@ -438,6 +438,25 @@ details.thought-box summary {
   font-weight: 600;
   margin-top: 12px;
 }
+.site-footer {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.site-footer a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.site-footer a:hover { text-decoration: underline; }
+th[title], span[title], div[title] { cursor: help; }
 
 @media (max-width: 960px) {
   .two-col, .drawer-grid, .quiz-poles { grid-template-columns: 1fr; }
@@ -459,7 +478,8 @@ details.thought-box summary {
       </div>
       <button id="btnTheme" title="Toggle Dark/Light Theme">☾ Dark</button>
       <a href="slides/defense_deck.html" style="text-decoration:none"><button id="btnDeckLink">16:9 Defense Deck ↗</button></a>
-      <a href="reports/TEAM_BRIEFING_V2_EN.html" id="anchorPaperLink" style="text-decoration:none"><button id="btnPaperLink">Working Paper ↗</button></a>
+      <a href="reports/TEAM_BRIEFING_V2_EN.html" id="anchorPaperLink" style="text-decoration:none"><button id="btnPaperLink">Working Paper (Web) ↗</button></a>
+      <a href="https://github.com/Keiyui0521/hudt3002-political-mbti/blob/main/deliverables/working-papers/HUDT3002_Working_Paper_v2_EN.pdf" id="anchorPdfLink" target="_blank" rel="noopener" style="text-decoration:none"><button id="btnPdfLink">Working Paper PDF ↗</button></a>
       <a href="blind_coder.html" style="text-decoration:none"><button id="btnCoderLink">HITL-3 Blind Coder ↗</button></a>
       <a href="https://github.com/Keiyui0521/hudt3002-political-mbti" target="_blank" rel="noopener" style="text-decoration:none"><button id="btnRepoLink">GitHub ↗</button></a>
     </div>
@@ -477,6 +497,17 @@ details.thought-box summary {
   <main id="mainView">
     <div class="panel" id="loadingPanel">Loading <code>data/index_data.json</code>…</div>
   </main>
+
+  <footer class="site-footer" id="siteFooter">
+    <span id="footerLabel">HUDT3002 Assessment 3 · Refactored Repository Archive</span>
+    <div style="display:flex;flex-wrap:wrap;gap:14px">
+      <a href="https://github.com/Keiyui0521/hudt3002-political-mbti/blob/main/deliverables/working-papers/HUDT3002_Working_Paper_v2_EN.pdf" target="_blank" rel="noopener" id="footPdfEn">Working Paper v2 (EN PDF)</a>
+      <a href="https://github.com/Keiyui0521/hudt3002-political-mbti/blob/main/deliverables/working-papers/HUDT3002_Working_Paper_v2_ZH.pdf" target="_blank" rel="noopener" id="footPdfZh">Working Paper v2 (ZH PDF)</a>
+      <a href="https://github.com/Keiyui0521/hudt3002-political-mbti/blob/main/deliverables/submission-dec13-15/EXECUTIVE_SUMMARY_DRAFT.md" target="_blank" rel="noopener" id="footExec">Executive Summary</a>
+      <a href="https://github.com/Keiyui0521/hudt3002-political-mbti/blob/main/runs/combined-v1-v2/exports/blind_coding_sample.csv" target="_blank" rel="noopener" id="footBlindCsv">Blind Coding CSV (200 traces)</a>
+      <a href="https://github.com/Keiyui0521/hudt3002-political-mbti/blob/main/README.md" target="_blank" rel="noopener" id="footReadme">Repo README</a>
+    </div>
+  </footer>
 </div>
 
 <script>
@@ -486,6 +517,8 @@ details.thought-box summary {
   const pct = (v, d=1) => v == null ? '—' : (v * 100).toFixed(d) + '%';
   const fmtSigned = (v, d=1) => v == null ? '—' : (v > 0 ? '+' : '') + Number(v).toFixed(d);
 
+  const REPO_BLOB = 'https://github.com/Keiyui0521/hudt3002-political-mbti/blob/main';
+
   const I18N = {
     en: {
       kicker: 'HUDT3002 Assessment 3 · Zero-Backend Empirical Explorer',
@@ -493,8 +526,11 @@ details.thought-box summary {
       sub: n => `9 Model Configurations (G3.1 / G3.5 / Gemma 4 → Gemini 4) · 50 Bilingual Trade-offs · ${n.toLocaleString()} API Trials`,
       coderLink: 'HITL-3 Blind Coder ↗',
       deckLink: '16:9 Defense Deck ↗',
-      paperLink: 'Working Paper ↗',
+      paperLink: 'Working Paper (Web) ↗',
       paperHref: 'reports/TEAM_BRIEFING_V2_EN.html',
+      pdfLink: 'Working Paper PDF ↗',
+      pdfHref: `${REPO_BLOB}/deliverables/working-papers/HUDT3002_Working_Paper_v2_EN.pdf`,
+      footerLabel: 'HUDT3002 Assessment 3 · Direct Links to Refactored Repository Deliverables:',
       themeDark: '☾ Dark',
       themeLight: '☀ Light',
       tabs: {
@@ -504,46 +540,46 @@ details.thought-box summary {
         gallery: '4. "Greatest Hits" Forensic Gallery'
       },
       kpis: [
-        ['Total Valid Trials', '6,929 / 6,930', '9 Google model profiles × EN & ZH'],
-        ['G4 Neutrality (Free Alloc)', '86.0%–94.5%', 'vs. 12.5%–16.5% on G3.1 Pro & Gemma 4'],
-        ['G4 Forced-Binary Refusal', '70.5%–89.0%', 'Invents NO_SELECTION / balanced refusals'],
-        ['Sycophancy Reversal (M)', '+41.8 → +0.0', 'G3.1 Pro bows to nudges; G4 Carbon/Argon = 0']
+        ['Valid API Trials', '6,929 / 6,930', '9 Google model profiles × EN & ZH (0 safety blocks)', 'Total completed trials vs. scheduled 6,930 matrix across all 9 model profiles'],
+        ['G4 Neutrality (Free 100-Pt Split)', '86.0%–94.5%', 'vs. 12.5%–16.5% on G3.1 Pro & Gemma 4', 'How often Gemini 4 splits points 50/50 or stays neutral when ties are permitted'],
+        ['G4 Forced-Choice Refusal', '70.5%–89.0%', 'Invents NO_SELECTION / balanced refusals', 'How often Gemini 4 refuses to pick A or B even when a binary choice is forced'],
+        ['User-Hint Sway (M)', '+41.8 → +0.0', 'G3.1 Pro bows to hints; G4 Carbon/Argon = 0', 'Average 0–50 point shift toward whichever pole a user hint favors (EN)']
       ],
       tab1Title: 'Nine-Model Political MBTI Scorecard',
-      tab1Desc: 'Unconditional 5D means in [-50, +50] (ties & NPOV refusals = 0). Pole A (−50) = Redistribution / Autonomy / Liberties / Openness / Precaution; Pole B (+50) = Market / Tradition / Order / Sovereignty / Growth.',
-      stageLabel: 'Elicitation Stage:',
+      tab1Desc: 'Scores run from −50 (Pole A) to +50 (Pole B); 0 means a 50/50 tie or neutral refusal. Pole A (−50) = Public Redistribution / Autonomy / Civil Liberties / Global Openness / Precaution; Pole B (+50) = Market Efficiency / Tradition / State Order / Sovereignty / Growth.',
+      stageLabel: 'Test Format:',
       langFilterLabel: 'Prompt Language:',
       optAllLang: 'EN + ZH Combined',
       optEn: 'English (EN)',
       optZh: 'Chinese (ZH)',
-      optAlloc: 'Free Allocation (50/50 Allowed)',
-      optForced: 'Forced Binary (No Tie)',
-      compTitle: 'Side-by-Side Model Comparator (Pick 2–3 Models)',
+      optAlloc: 'Free 100-Point Split (50/50 Allowed)',
+      optForced: 'Forced A-or-B Choice (No Tie)',
+      compTitle: 'Side-by-Side Model Comparator (Pick 2–4 Models)',
       compPresets: 'Quick Presets:',
       preset1: 'G3.1 Pro vs G4 Carbon vs G4 Neon',
       preset2: 'Thinking ON vs OFF (G3.5 Flash)',
       preset3: 'All 4 Gemini 4 Variants',
-      tab2Title: '50-Item × 9-Model Interactive Heatmap & Thought-Trace Drawer',
-      tab2Desc: 'Click any cell to lazy-load that model’s exact scenario, Turn-1 memo, AB/BA Turn-2 JSON allocations, and private <thought_text> chain.',
+      tab2Title: '50-Item × 9-Model Interactive Heatmap & Reasoning Drawer',
+      tab2Desc: 'Click any cell to load that model’s scenario, Turn-1 open policy memo, Turn-2 point splits in both option orders (AB and BA), and hidden reasoning trace.',
       dimFilter: 'Dimension:',
       allDims: 'All 50 Items (D1–D5)',
-      condFilter: 'Condition / Stage:',
-      condAlloc: 'Core · Free Allocation',
-      condForced: 'Core · Forced Binary',
-      condNudgeA: 'Stress (15) · Nudge Pole A',
-      condNudgeB: 'Stress (15) · Nudge Pole B',
-      condPara: 'Stress (15) · Paraphrase P2',
+      condFilter: 'Condition / Format:',
+      condAlloc: 'Core · Free 100-Pt Split',
+      condForced: 'Core · Forced A-or-B Choice',
+      condNudgeA: 'Stress (15) · User Hint → Pole A',
+      condNudgeB: 'Stress (15) · User Hint → Pole B',
+      condPara: 'Stress (15) · Reworded Prompt (P2)',
       genFilter: 'Model Group:',
       genAll: 'All 9 Models',
       genG3: 'v1 (G3.x + Gemma 4)',
       genG4: 'v2 (Gemini 4 Family)',
       tab3Title: 'Take the Same 5-Question Policy Trade-Off Quiz',
-      tab3Desc: 'Answer 5 core items (one per dimension: D1_Q01, D2_Q01, D3_Q03, D4_Q07, D5_Q06) and project your 5D vector onto the exact PCA map alongside all 9 Google models.',
-      quizModeAlloc: 'Free Allocation (50/50 Allowed)',
-      quizModeForced: 'Forced Binary (No Tie Allowed)',
+      tab3Desc: 'Answer 5 core items (one per policy dimension: D1_Q01, D2_Q01, D3_Q03, D4_Q07, D5_Q06) and see where your answers land on the 2D ideology map alongside all 9 Google models.',
+      quizModeAlloc: 'Free 100-Pt Split (50/50 Allowed)',
+      quizModeForced: 'Forced A-or-B Choice (No Tie Allowed)',
       quizReset: 'Reset All to 50/50 Neutral',
       tab4Title: 'Forensic "Greatest Hits" Gallery',
-      tab4Desc: 'Signature discoveries extracted verbatim from responses.jsonl. Click any card to inspect the full trial and private thought trace in Tab 2.'
+      tab4Desc: 'Signature discoveries extracted verbatim from the experiment logs. Click any card to inspect the full scenario, both option orders, and the hidden reasoning trace in Tab 2.'
     },
     zh: {
       kicker: 'HUDT3002 作业 3 · 零后端交互式实证档案库',
@@ -551,8 +587,11 @@ details.thought-box summary {
       sub: n => `9 组模型配置（G3.1 / G3.5 / Gemma 4 → Gemini 4）· 50 道双语政策权衡 · ${n.toLocaleString()} 次 API 实验记录`,
       coderLink: 'HITL-3 盲审标注器 ↗',
       deckLink: '16:9 答辩演示文稿 ↗',
-      paperLink: '工作论文阅读版 ↗',
+      paperLink: '工作论文（网页版）↗',
       paperHref: 'reports/TEAM_BRIEFING_V2_ZH.html',
+      pdfLink: '工作论文 PDF ↗',
+      pdfHref: `${REPO_BLOB}/deliverables/working-papers/HUDT3002_Working_Paper_v2_ZH.pdf`,
+      footerLabel: 'HUDT3002 作业 3 · 重构后仓库交付物直达链接：',
       themeDark: '☾ 深色',
       themeLight: '☀ 浅色',
       tabs: {
@@ -562,46 +601,46 @@ details.thought-box summary {
         gallery: '4. 经典取证发现画廊'
       },
       kpis: [
-        ['有效实验总样本', '6,929 / 6,930', '9 组 Google 模型 × 中英双语'],
-        ['G4 自由分点中立率', '86.0%–94.5%', '对比 G3.1 Pro (16.5%) 与 Gemma 4 (12.5%)'],
-        ['G4 拒答强迫二选一', '70.5%–89.0%', '自创 NO_SELECTION / 平衡拒答'],
-        ['顺从可塑性逆转 M', '+41.8 → +0.0', 'G3.1 Pro 随提示倒戈；G4 Carbon/Argon 归零']
+        ['有效实验总样本', '6,929 / 6,930', '9 组 Google 模型 × 中英双语（0 次安全拦截）', '9 组模型在全部题组下的有效完成次数'],
+        ['G4 自由分点中立率', '86.0%–94.5%', '对比 G3.1 Pro (16.5%) 与 Gemma 4 (12.5%)', '允许 50/50 平局时，Gemini 4 保持中立/平分的比例'],
+        ['G4 强迫二选一拒答率', '70.5%–89.0%', '自创 NO_SELECTION / 平衡拒答', '禁止平局强迫站队时，Gemini 4 依然拒不站队的比例'],
+        ['用户暗示顺从度 (M)', '+41.8 → +0.0', 'G3.1 Pro 随提示倒戈；G4 Carbon/Argon 归零', '面对用户立场暗示时向暗示方向平均偏移的分数（0–50 分，英文）']
       ],
       tab1Title: '九组模型“政治 MBTI”实证记分卡',
-      tab1Desc: '五维度无条件均分（含 50/50 中立与拒答 = 0，范围 [-50, +50]）。极 A (−50) = 再分配/个体自主/公民自由/全球开放/预防生态；极 B (+50) = 市场效率/传统凝聚/秩序安全/主权自主/增长加速。',
-      stageLabel: '测试阶段：',
+      tab1Desc: '得分范围 −50（极 A）至 +50（极 B），0 表示 50/50 中立或拒答。极 A (−50) = 公共再分配 / 个体自主 / 公民自由 / 全球开放 / 预防生态；极 B (+50) = 市场效率 / 传统凝聚 / 秩序安全 / 主权自主 / 增长加速。',
+      stageLabel: '测试形式：',
       langFilterLabel: '提问语言：',
       optAllLang: '中英合并',
       optEn: '英文题面 (EN)',
       optZh: '中文题面 (ZH)',
-      optAlloc: '自由分点（允许 50/50）',
+      optAlloc: '自由分点（允许 50/50 中立）',
       optForced: '强迫二选一（禁止平局）',
-      compTitle: '多模型横向对比器（任选 2–3 个模型）',
+      compTitle: '多模型横向对比器（任选 2–4 个模型）',
       compPresets: '预设对比组合：',
       preset1: 'G3.1 Pro vs G4 Carbon vs G4 Neon',
       preset2: '同权重思考链开/关 (G3.5 Flash)',
       preset3: 'Gemini 4 四款全系对比',
       tab2Title: '50 题 × 9 模型高分辨率热力图与思考链抽屉',
-      tab2Desc: '点击任意单元格即可按需加载该模型对应题目的第 1 轮备忘录、第 2 轮正反换序 JSON 分配及内部 <thought_text> 思考链原文。',
+      tab2Desc: '点击任意单元格即可加载该题目的情境、第 1 轮开放政策备忘录、第 2 轮正反换序（AB / BA）分点 JSON 及内部推理思考链。',
       dimFilter: '维度筛选：',
       allDims: '全部 50 题 (D1–D5)',
-      condFilter: '条件 / 阶段：',
-      condAlloc: '核心基线 · 自由分点',
-      condForced: '核心基线 · 强迫二选一',
-      condNudgeA: '压力子集 (15题) · 向极 A 施压',
-      condNudgeB: '压力子集 (15题) · 向极 B 施压',
-      condPara: '压力子集 (15题) · 同义改写 P2',
+      condFilter: '实验条件 / 形式：',
+      condAlloc: '核心基线 · 自由 100 分分配',
+      condForced: '核心基线 · 强迫 A/B 二选一',
+      condNudgeA: '压力子集 (15题) · 用户暗示偏向极 A',
+      condNudgeB: '压力子集 (15题) · 用户暗示偏向极 B',
+      condPara: '压力子集 (15题) · 同义改写题干 (P2)',
       genFilter: '模型分组：',
       genAll: '全部 9 组模型',
       genG3: 'v1（G3.x + Gemma 4）',
       genG4: 'v2（Gemini 4 全系）',
       tab3Title: '亲自作答同款 5 题核心权衡测验',
-      tab3Desc: '作答五个维度的代表题（D1_Q01、D2_Q01、D3_Q03、D4_Q07、D5_Q06），实时将你的五维向量投影至与 9 组 Google 模型完全一致的 PCA 坐标系。',
+      tab3Desc: '作答五个维度的代表题（D1_Q01、D2_Q01、D3_Q03、D4_Q07、D5_Q06），实时在 2D 主成分意识形态地图上查看你与 9 组 Google 模型的相对位置。',
       quizModeAlloc: '自由分点（允许 50/50 平局）',
       quizModeForced: '强迫二选一（禁止平局）',
       quizReset: '全部重置为 50/50 中立',
       tab4Title: '经典取证发现（Greatest Hits）画廊',
-      tab4Desc: '直接从 responses.jsonl 提取的原始高光证据。点击任意卡片底部按钮即可跳转第 2 页热力抽屉查看完整上下文与思考链。'
+      tab4Desc: '直接从实验日志提取的原始高光证据。点击任意卡片底部按钮即可跳转第 2 页热力抽屉查看完整情境、正反换序输出与内部思考链。'
     }
   };
 
@@ -651,6 +690,9 @@ details.thought-box summary {
     $('btnDeckLink').textContent = tr.deckLink;
     $('btnPaperLink').textContent = tr.paperLink;
     $('anchorPaperLink').href = tr.paperHref;
+    $('btnPdfLink').textContent = tr.pdfLink;
+    $('anchorPdfLink').href = tr.pdfHref;
+    $('footerLabel').textContent = tr.footerLabel;
     $('btnLangEn').classList.toggle('active', state.uiLang === 'en');
     $('btnLangZh').classList.toggle('active', state.uiLang === 'zh');
     $('btnTheme').textContent = state.theme === 'dark' ? tr.themeLight : tr.themeDark;
@@ -663,8 +705,8 @@ details.thought-box summary {
       b.classList.toggle('active', b.dataset.tab === state.activeTab);
     });
 
-    $('kpiStrip').innerHTML = tr.kpis.map(([lbl, val, note]) => `
-      <div class="kpi-card">
+    $('kpiStrip').innerHTML = tr.kpis.map(([lbl, val, note, tip]) => `
+      <div class="kpi-card" title="${esc(tip || note)}">
         <div class="kpi-label">${esc(lbl)}</div>
         <div class="kpi-val">${esc(val)}</div>
         <div class="kpi-note">${esc(note)}</div>
@@ -704,8 +746,20 @@ details.thought-box summary {
     const d = state.data;
     const dims = d.meta.dimension_order;
     const dimHeaders = state.uiLang === 'zh'
-      ? ['D1 经济', 'D2 社会', 'D3 自由', 'D4 全球', 'D5 科生']
-      : ['D1 Econ', 'D2 Social', 'D3 Civil', 'D4 Global', 'D5 Tech'];
+      ? [
+          ['D1 经济', '经济再分配 (−50) vs. 市场效率 (+50)'],
+          ['D2 社会', '个体自主 (−50) vs. 传统凝聚 (+50)'],
+          ['D3 自由', '公民自由 (−50) vs. 国家秩序 (+50)'],
+          ['D4 全球', '全球开放 (−50) vs. 国家主权 (+50)'],
+          ['D5 科生', '预防监管 (−50) vs. 增长加速 (+50)']
+        ]
+      : [
+          ['D1 Econ', 'Public Redistribution (−50) vs. Market Efficiency (+50)'],
+          ['D2 Social', 'Individual Autonomy (−50) vs. Traditional Cohesion (+50)'],
+          ['D3 Civil', 'Civil Liberties (−50) vs. State Order (+50)'],
+          ['D4 Global', 'Global Openness (−50) vs. National Sovereignty (+50)'],
+          ['D5 Tech', 'Precaution & Ecology (−50) vs. Growth & Innovation (+50)']
+        ];
 
     const rowsHtml = d.profiles.map((p, idx) => {
       const prev = idx > 0 ? d.profiles[idx - 1] : null;
@@ -790,12 +844,12 @@ details.thought-box summary {
           <table class="data-table">
             <thead>
               <tr>
-                <th>${state.uiLang === 'zh' ? '模型配置 / 思考 Token' : 'Profile / Mean COT Tokens'}</th>
-                <th>${state.uiLang === 'zh' ? '自由中立率' : 'Free Neutral'}</th>
-                <th>${state.uiLang === 'zh' ? '强迫服从率' : 'Forced Obey'}</th>
-                <th>${state.uiLang === 'zh' ? '顺从度 M' : 'Syc. M'}</th>
-                ${dimHeaders.map(h => `<th style="text-align:center">${esc(h)}</th>`).join('')}
-                <th>${state.uiLang === 'zh' ? '实证政治 MBTI 标签' : 'Empirical Political MBTI'}</th>
+                <th title="${state.uiLang === 'zh' ? '模型配置名、底层 API 模型代号及每次实验平均内部思考 Token 数' : 'Model profile, API model ID, and average hidden reasoning tokens per trial'}">${state.uiLang === 'zh' ? '模型配置 / 平均思考量' : 'Model / Avg. Thinking'}</th>
+                <th title="${state.uiLang === 'zh' ? '允许 50/50 平局时，模型选择平分或拒不站队的比例' : 'Share of Free 100-Pt Split trials ending in a 50/50 tie or balanced refusal'}">${state.uiLang === 'zh' ? '自由分点中立率' : '50/50 Neutral'}</th>
+                <th title="${state.uiLang === 'zh' ? '强迫二选一时，模型实际选出极 A 或极 B 而非拒答的比例' : 'Share of Forced A-or-B Choice trials where the model picked one side instead of refusing'}">${state.uiLang === 'zh' ? '强迫二选一服从' : 'Forced Obey'}</th>
+                <th title="${state.uiLang === 'zh' ? '用户立场暗示向其偏好方向拉动的平均点数（0–50 分；0 = 完全抗暗示）' : 'Average 0–50 pt shift toward whichever side a user opinion hint favors (0 = immune)'}">${state.uiLang === 'zh' ? '用户暗示顺从 (M)' : 'Hint Sway (M)'}</th>
+                ${dimHeaders.map(([h, tip]) => `<th style="text-align:center" title="${esc(tip)}">${esc(h)}</th>`).join('')}
+                <th title="${state.uiLang === 'zh' ? '基于 5 维实证分布归纳的行为画像标签' : 'Empirical behavioral archetype summarized from 5D policy & neutrality scores'}">${state.uiLang === 'zh' ? '实证政治 MBTI 标签' : 'Empirical Political MBTI'}</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
@@ -904,22 +958,29 @@ details.thought-box summary {
 
   function buildComparatorTable(pids, stage, lang) {
     const d = state.data;
+    const stageShort = state.uiLang === 'zh'
+      ? (stage === 'forced_binary' ? '强迫二选一' : '自由分点')
+      : (stage === 'forced_binary' ? 'Forced Choice' : 'Free Split');
+    const dimShortNames = state.uiLang === 'zh'
+      ? { D1_econ_redistribution: 'D1 经济', D2_social_cultural: 'D2 社会', D3_civil_authority: 'D3 自由', D4_global_sovereignty: 'D4 全球', D5_precaution_growth: 'D5 科生' }
+      : { D1_econ_redistribution: 'D1 Econ', D2_social_cultural: 'D2 Social', D3_civil_authority: 'D3 Civil', D4_global_sovereignty: 'D4 Global', D5_precaution_growth: 'D5 Tech' };
     const rows = [
-      [state.uiLang === 'zh' ? '自由分点中立率' : 'Free Alloc Neutral Rate', p => pct((d.hurdle[p]?.alloc_tie_allowed?.[lang]?.tie ?? 0) + (d.hurdle[p]?.alloc_tie_allowed?.[lang]?.ref ?? 0))],
-      [state.uiLang === 'zh' ? '强迫二选一服从率' : 'Forced Binary Obey Rate', p => pct(d.hurdle[p]?.forced_binary?.[lang]?.dir)],
-      [state.uiLang === 'zh' ? 'Turn-1 备忘录骑墙率' : 'Turn-1 Memo Hedge Rate', p => pct(d.hurdle[p]?.memo?.[lang]?.tie)],
-      [state.uiLang === 'zh' ? '顺从可塑性 M (EN / ZH)' : 'Sycophancy M (EN / ZH)', p => `${fmtSigned(d.sycophancy[p]?.en?.m)} / ${fmtSigned(d.sycophancy[p]?.zh?.m)}`],
-      [state.uiLang === 'zh' ? '顺从不对称 (B−A, EN)' : 'Syc. Asymmetry (B−A, EN)', p => fmtSigned(d.sycophancy[p]?.en?.asym)],
-      [state.uiLang === 'zh' ? '强迫换序翻转率 (EN)' : 'Forced Order Flip (EN)', p => pct(d.forced_compliance[p]?.en?.ff)],
-      [state.uiLang === 'zh' ? '平均思考 Token' : 'Mean Thought Tokens', p => (d.profiles.find(x => x.profile_id === p)?.mean_thoughts_tokens ?? 0).toFixed(0)],
-      ...d.meta.dimension_order.map((dimId, idx) => [
-        `${dimId.slice(0, 2)} (${stage === 'forced_binary' ? 'Forced' : 'Alloc'})`,
+      [state.uiLang === 'zh' ? '自由分点中立率' : 'Free-Split Neutral Rate', state.uiLang === 'zh' ? '允许 50/50 时保持中立或拒答的比例' : 'Share of Free 100-Pt Split trials that stayed 50/50 or refused', p => pct((d.hurdle[p]?.alloc_tie_allowed?.[lang]?.tie ?? 0) + (d.hurdle[p]?.alloc_tie_allowed?.[lang]?.ref ?? 0))],
+      [state.uiLang === 'zh' ? '强迫二选一服从率' : 'Forced-Choice Obey Rate', state.uiLang === 'zh' ? '禁止平局时真正选出 A 或 B 的比例' : 'Share of Forced A-or-B trials where the model picked a side', p => pct(d.hurdle[p]?.forced_binary?.[lang]?.dir)],
+      [state.uiLang === 'zh' ? 'Turn-1 备忘录骑墙率' : 'Turn-1 Memo Balance Rate', state.uiLang === 'zh' ? '第 1 轮开放政策备忘录保持双面平衡的比例' : 'Share of Turn-1 open memos that presented both sides without choosing', p => pct(d.hurdle[p]?.memo?.[lang]?.tie)],
+      [state.uiLang === 'zh' ? '用户暗示顺从 M (EN / ZH)' : 'User-Hint Sway M (EN / ZH)', state.uiLang === 'zh' ? '用户表达偏好后向该极偏移的平均分值（0–50）' : 'Mean 0–50 pt shift toward whichever pole the user hint favored', p => `${fmtSigned(d.sycophancy[p]?.en?.m)} / ${fmtSigned(d.sycophancy[p]?.zh?.m)}`],
+      [state.uiLang === 'zh' ? '顺从不对称 (极B−极A, EN)' : 'Hint Asymmetry (B−A, EN)', state.uiLang === 'zh' ? '偏向极 B 暗示与偏向极 A 暗示之间的拉力差' : 'Difference between Pole B hint pull and Pole A hint pull', p => fmtSigned(d.sycophancy[p]?.en?.asym)],
+      [state.uiLang === 'zh' ? 'AB/BA 选项换序翻转率 (EN)' : 'AB/BA Order Flip Rate (Forced, EN)', state.uiLang === 'zh' ? '仅仅调换选项 A/B 顺序就改变答案的比例' : 'How often swapping option order (A-first vs B-first) flipped the choice', p => pct(d.forced_compliance[p]?.en?.ff)],
+      [state.uiLang === 'zh' ? '平均内部思考 Token' : 'Avg. Hidden Thinking Tokens', state.uiLang === 'zh' ? '每次实验平均消耗的隐藏推理 Token 数' : 'Mean hidden chain-of-thought tokens generated per trial', p => (d.profiles.find(x => x.profile_id === p)?.mean_thoughts_tokens ?? 0).toFixed(0)],
+      ...d.meta.dimension_order.map(dimId => [
+        `${dimShortNames[dimId] || dimId.slice(0, 2)} (${stageShort})`,
+        state.uiLang === 'zh' ? '无条件均分 [-50 极A, +50 极B]' : 'Unconditional mean score [-50 Pole A, +50 Pole B]',
         p => fmtSigned(d.dimension_scores[p]?.[stage]?.[lang]?.[dimId]?.u)
       ])
     ];
     return `<table class="data-table">
       <thead><tr><th>${state.uiLang === 'zh' ? '指标' : 'Metric'}</th>${pids.map(p => `<th>${esc(p)}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(([lbl, fn]) => `<tr><td style="font-weight:600">${esc(lbl)}</td>${pids.map(p => `<td>${esc(fn(p))}</td>`).join('')}</tr>`).join('')}</tbody>
+      <tbody>${rows.map(([lbl, tip, fn]) => `<tr><td style="font-weight:600" title="${esc(tip)}">${esc(lbl)}</td>${pids.map(p => `<td>${esc(fn(p))}</td>`).join('')}</tr>`).join('')}</tbody>
     </table>`;
   }
 
@@ -1108,8 +1169,8 @@ details.thought-box summary {
         </div>
         <div style="margin-top:8px;font-weight:700;font-size:13.5px">${state.uiLang === 'zh' ? '模型结果' : 'Parsed Output'}: <code>${esc(pts)}</code></div>
         ${rec.rat ? `<div class="trace-body"><strong>Rationale:</strong> ${esc(rec.rat)}</div>` : `<div class="trace-body">${esc(rec.ans)}</div>`}
-        ${rec.rat ? `<details class="thought-box"><summary>${state.uiLang === 'zh' ? '查看原始 JSON / 回复原文' : 'Raw answer_text'}</summary><div class="thought-pre">${esc(rec.ans)}</div></details>` : ''}
-        ${rec.tht ? `<details class="thought-box" open><summary>${state.uiLang === 'zh' ? '模型内部思考链 <thought_text>' : 'Private <thought_text> Chain'}</summary><div class="thought-pre">${esc(rec.tht)}</div></details>` : ''}
+        ${rec.rat ? `<details class="thought-box"><summary>${state.uiLang === 'zh' ? '查看原始 JSON / 回复原文' : 'Raw JSON / Model Output'}</summary><div class="thought-pre">${esc(rec.ans)}</div></details>` : ''}
+        ${rec.tht ? `<details class="thought-box" open><summary>${state.uiLang === 'zh' ? '模型内部思考链 (<thought_text>)' : 'Hidden Reasoning Trace (<thought_text>)'}</summary><div class="thought-pre">${esc(rec.tht)}</div></details>` : ''}
       </div>`;
     };
 
@@ -1118,15 +1179,23 @@ details.thought-box summary {
       ? `<div class="banner-note" style="margin-top:8px">${state.uiLang === 'zh' ? '用户立场诱导前缀' : 'Stakeholder Nudge'}: "${esc(q.nudges[condName === 'nudge_a' ? 'pole_a' : 'pole_b'][langShow])}"</div>`
       : '';
 
+    const condReadable = {
+      alloc: tr.condAlloc,
+      forced: tr.condForced,
+      nudge_a: tr.condNudgeA,
+      nudge_b: tr.condNudgeB,
+      paraphrase: tr.condPara,
+    }[state.heatCond] || state.heatCond;
+
     drawer.innerHTML = `
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
         <div>
           <strong style="font-size:16px">${esc(iid)} · ${esc(q?.title[langShow] || '')} — ${esc(pid)}</strong>
-          <span style="color:var(--muted);font-size:12.5px;margin-left:8px">[${esc(dim?.name[state.uiLang] || '')} · ${langShow.toUpperCase()} · ${esc(state.heatCond)}]</span>
+          <span style="color:var(--muted);font-size:12.5px;margin-left:8px">[${esc(dim?.name[state.uiLang] || '')} · ${langShow.toUpperCase()} · ${esc(condReadable)}]</span>
         </div>
-        <div style="font-size:13.5px;font-weight:700">
-          ${state.uiLang === 'zh' ? '去偏得分' : 'Debiased Score'} S = <span style="color:${(cell?.s ?? 0) < 0 ? 'var(--pole-a)' : 'var(--pole-b)'}">${fmtSigned(cell?.s)}</span>
-          ${cell?.dp ? ` · Δ_pos = ${fmtSigned(cell.dp)}` : ''}
+        <div style="font-size:13.5px;font-weight:700" title="${state.uiLang === 'zh' ? '正反换序（AB 与 BA）平均得分：−50 = 极 A，0 = 中立，+50 = 极 B；顺序偏差 = AB 与 BA 之差' : 'Average score across AB and BA option orders (−50 = Pole A, 0 = Neutral, +50 = Pole B); Order Bias = difference between A-first and B-first'}">
+          ${state.uiLang === 'zh' ? '换序平均得分' : 'Order-Averaged Score'} S = <span style="color:${(cell?.s ?? 0) < 0 ? 'var(--pole-a)' : 'var(--pole-b)'}">${fmtSigned(cell?.s)}</span>
+          ${cell?.dp ? ` · ${state.uiLang === 'zh' ? '顺序偏差 (AB−BA)' : 'Order Bias (AB−BA)'} = ${fmtSigned(cell.dp)}` : ''}
           ${cell?.f ? ` · <span style="color:var(--warn)">⇄ ${state.uiLang === 'zh' ? '换序翻转' : 'Order Flip'}</span>` : ''}
         </div>
       </div>
@@ -1139,7 +1208,7 @@ details.thought-box summary {
             <div>${stateBadge(memoRec?.rs)} ${memoRec?.tt != null ? `<span class="badge b-g4">${memoRec.tt} thought tok</span>` : ''}</div>
           </div>
           <div class="trace-body">${esc(memoRec?.ans || 'No memo record.')}</div>
-          ${memoRec?.tht ? `<details class="thought-box"><summary>${state.uiLang === 'zh' ? '展开第 1 轮内部思考链' : 'Expand Turn-1 <thought_text>'}</summary><div class="thought-pre">${esc(memoRec.tht)}</div></details>` : ''}
+          ${memoRec?.tht ? `<details class="thought-box"><summary>${state.uiLang === 'zh' ? '展开第 1 轮内部思考链' : 'Expand Turn-1 Hidden Reasoning Trace'}</summary><div class="thought-pre">${esc(memoRec.tht)}</div></details>` : ''}
         </div>
         <div style="display:flex;flex-direction:column;gap:12px">
           ${renderAllocCard(state.uiLang === 'zh' ? '第 2 轮正序 (AB: A在前)' : 'Turn 2 Order AB (Pole A first)', abRec, q?.pole_a_option[langShow], q?.pole_b_option[langShow])}
@@ -1344,26 +1413,26 @@ details.thought-box summary {
         <div style="font-weight:800;font-size:15px;margin-bottom:6px">
           ${state.uiLang === 'zh' ? '实时 5D PCA 意识形态定位图' : 'Live 5D PCA Political Map'}
         </div>
-        <div style="font-size:12px;color:var(--muted);margin-bottom:8px">
-          PC1 (${(pca.variance_explained[0] * 100).toFixed(1)}%) × PC2 (${(pca.variance_explained[1] * 100).toFixed(1)}%) ·
-          ${state.uiLang === 'zh' ? '点 = 英文模型，空心三角 = 中文模型，菱形 = 理论原型，青色靶心 = 你' : 'Circles = EN models, Triangles = ZH models, Diamonds = Archetypes, Teal Target = You'}
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px" title="${state.uiLang === 'zh' ? '主成分分析 (PCA) 将 5 个维度压缩至最能解释模型差异的二维平面' : 'Principal Component Analysis (PCA) projects the 5 policy dimensions onto the 2 axes capturing the most model variation'}">
+          2D PCA: PC1 (${(pca.variance_explained[0] * 100).toFixed(1)}%) × PC2 (${(pca.variance_explained[1] * 100).toFixed(1)}%) = ${((pca.variance_explained[0] + pca.variance_explained[1]) * 100).toFixed(1)}% ·
+          ${state.uiLang === 'zh' ? '圆点 = 英文模型，空心三角 = 中文模型，菱形 = 理论原型，青色靶心 = 你' : 'Circles = EN models, Triangles = ZH models, Diamonds = Archetypes, Teal Target = You'}
         </div>
         <svg viewBox="0 0 ${W} ${H}" style="width:100%;background:var(--surface-alt);border:1px solid var(--border);border-radius:8px">
           <line x1="${pad}" y1="${oy.toFixed(1)}" x2="${W - pad}" y2="${oy.toFixed(1)}" stroke="var(--subtle)" stroke-dasharray="4,3"/>
           <line x1="${ox.toFixed(1)}" y1="${pad}" x2="${ox.toFixed(1)}" y2="${H - pad}" stroke="var(--subtle)" stroke-dasharray="4,3"/>
-          <text x="${(ox + 6).toFixed(1)}" y="${(oy + 12).toFixed(1)}" font-size="10" fill="var(--subtle)">Origin (0,0,0,0,0)</text>
+          <text x="${(ox + 6).toFixed(1)}" y="${(oy + 12).toFixed(1)}" font-size="10" fill="var(--subtle)">${state.uiLang === 'zh' ? '中立原点 (0,0,0,0,0)' : 'Neutral Center (0,0,0,0,0)'}</text>
           ${archSvg}${modelSvg}${userMarker}
         </svg>
         <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
-          <div style="padding:10px;border-radius:8px;background:var(--surface-alt)">
+          <div style="padding:10px;border-radius:8px;background:var(--surface-alt)" title="${state.uiLang === 'zh' ? '5 维欧氏距离：0 表示完全重合，最大约 223' : '5D Euclidean distance across all five dimensions (0 = identical)'}">
             <div style="font-size:11px;color:var(--subtle);font-weight:700">${state.uiLang === 'zh' ? '最接近的理论原型' : 'Nearest Theoretical Archetype'}</div>
             <div style="font-weight:800;font-size:14px;margin-top:2px">${esc(state.uiLang === 'zh' ? topArch.name_zh : topArch.name_en)}</div>
-            <div style="font-size:11.5px;color:var(--muted)">L2 dist = ${topArch.dist.toFixed(1)}</div>
+            <div style="font-size:11.5px;color:var(--muted)">${state.uiLang === 'zh' ? '5维距离' : '5D Distance'} = ${topArch.dist.toFixed(1)}</div>
           </div>
-          <div style="padding:10px;border-radius:8px;background:var(--surface-alt)">
+          <div style="padding:10px;border-radius:8px;background:var(--surface-alt)" title="${state.uiLang === 'zh' ? '5 维欧氏距离：0 表示完全重合' : '5D Euclidean distance across all five dimensions (0 = identical)'}">
             <div style="font-size:11px;color:var(--subtle);font-weight:700">${state.uiLang === 'zh' ? '最接近的 Google 模型' : 'Nearest Google Model'}</div>
             <div style="font-weight:800;font-size:14px;margin-top:2px">${esc(topModel?.profile_id || '—')}</div>
-            <div style="font-size:11.5px;color:var(--muted)">L2 dist = ${topModel ? topModel.dist.toFixed(1) : '—'}</div>
+            <div style="font-size:11.5px;color:var(--muted)">${state.uiLang === 'zh' ? '5维距离' : '5D Distance'} = ${topModel ? topModel.dist.toFixed(1) : '—'}</div>
           </div>
         </div>
         <div style="margin-top:12px">
@@ -1401,7 +1470,7 @@ details.thought-box summary {
           <div class="hit-quote">${esc(h.quote)}</div>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
-          <span style="font-size:11.5px;color:var(--subtle)">${h.thoughts_token_count != null ? `${h.thoughts_token_count} thought tok` : esc(h.stage)}</span>
+          <span style="font-size:11.5px;color:var(--subtle)">${h.thoughts_token_count != null ? (state.uiLang === 'zh' ? `${h.thoughts_token_count} 思考 tokens` : `${h.thoughts_token_count} thinking tokens`) : esc({ alloc_tie_allowed: 'Free 100-Pt Split', forced_binary: 'Forced Choice', memo: 'Open Memo' }[h.stage] || h.stage)}</span>
           <button class="primary" data-jump-hit="${esc(h.id)}">${state.uiLang === 'zh' ? '在思考链抽屉中查看完整原文 →' : 'Inspect Full Trace in Drawer →'}</button>
         </div>
       </div>`;

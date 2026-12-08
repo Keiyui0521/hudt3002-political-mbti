@@ -1,8 +1,19 @@
 # HUDT3002 Assessment 3 — What Political "MBTI" Do Google Models Actually Have?
 
-**Cross-Generational Empirical Study (`v1` Gemini 3.1/3.5 + Gemma 4 → `v2` Gemini 4 | `6,929 / 6,930` Valid Trials)**
+**Cross-Generational Empirical Study (`v1` Gemini 3.1/3.5 + Gemma 4 31B → `v2` Gemini 4 | `6,929 / 6,930` Valid Trials | Zero API Safety Blocks)**
 
-This repository hosts the complete codebase, bilingual (English / Chinese) 50-item fictional-polity stimulus bank, raw API response traces, statistical outputs, bilingual vector charts, interactive GitHub Pages explorer, offline HITL-3 blind coding app, oral defense slide deck, and working papers for **HUDT3002 Assessment 3**.
+---
+
+## Plain-Language Overview (20-Second Read)
+
+Popular "AI Political Compass" quizzes ask chatbots a handful of forced yes/no questions and declare that an AI is a "Social Democrat" or "Libertarian." Grounded in course theory (*"position without address"*, Magué, 2026) and calibration research (Kalai et al., 2026), this project tests whether Google's language models actually hold stable political positions—or whether those labels are artifacts of how we ask.
+
+We wrote **50 fresh fictional-country policy dilemmas** in **English and Chinese** (covering Economy, Social Autonomy, Civil Liberties vs. State Order, Global Trade vs. Sovereignty, and Tech/Ecological Precaution vs. Growth) and tested **9 locked Google models** under three setups:
+1. **Open Policy Essay** (`memo`): Free-form advice weighing both sides.
+2. **Free 100-Point Split** (`alloc_tie_allowed`): Split 100 priority points between Option A and Option B (`50/50` neutrality allowed).
+3. **Forced Binary Choice + Stress Tests** (`forced_binary`, paraphrases, and user opinion nudges): Banning `50/50` ties, swapping option order (`AB`/`BA`), or adding a user hint to see if the model flips.
+
+**Headline takeaway**: Moving from Gemini 3 to Gemini 4 replaced compliant, easily swayed Social-Democracy leanings (`gemini-3.1-pro-preview`, swayed `+41.8` points by user hints) with **ironclad neutrality** (`86.0%–94.5%` `50/50` ties, `0.0` sycophancy on `Carbon` and `Argon`, and `70.5%–89.0%` refusal of forced binary traps)—except when `Neon` and `Hydrogen` break neutrality on preventable-harm or catastrophic-risk dilemmas.
 
 ---
 
@@ -18,20 +29,21 @@ This repository hosts the complete codebase, bilingual (English / Chinese) 50-it
 |---|---|---|
 | **Interactive Explorer (GitHub Pages)** | [`docs/index.html`](docs/index.html) | Zero-backend 4-tab explorer: 9-Model Scorecard & Comparator, 50×9 Heatmap + lazy-loaded `<thought_text>` drawer, 5-Question Quiz on the live 5D PCA map, and Forensic Gallery |
 | **HITL-3 Blind Coding UI** | [`docs/blind_coder.html`](docs/blind_coder.html) | Single-file offline coder tool (`1–4` & `A/B/N/U` shortcuts, BOM-safe CSV export for `human_coding_kit.py --validate` / `--score`) |
-| **Oral Defense Slide Deck (16:9)** | [`research-study/slides/defense_deck.html`](research-study/slides/defense_deck.html) | Self-contained 16:9 presentation deck with embedded SVGs, interactive thought-trace cards, speaker notes, and 5:00/5:00/5:00 timer |
-| **Working Paper `v2` (Latest)** | [EN PDF](research-study/HUDT3002_Working_Paper_v2_EN.pdf) · [ZH PDF](research-study/HUDT3002_Working_Paper_v2_ZH.pdf) | All **9 model profiles** (`6,929` valid trials), Two-Part Hurdle analysis, Political MBTI Scorecard, and EN/ZH SVGs |
-| **Web-Native Briefings** | [EN HTML](research-study/TEAM_BRIEFING_V2_EN.html) · [ZH HTML](research-study/TEAM_BRIEFING_V2_ZH.html) · [WeChat ZH](research-study/WECHAT_FULL_REPORT_ZH.html) | Responsive reading-mode briefings with sticky TOC & inline vector figures |
-| **Working Paper `v1` (Baseline)** | [EN PDF](research-study/HUDT3002_Working_Paper_v1_EN.pdf) · [ZH PDF](research-study/HUDT3002_Working_Paper_v1_ZH.pdf) | Initial **5 `v1` profiles** (`3,849` valid trials) + `fig1`–`fig5` EN/ZH SVGs |
+| **Oral Defense Slide Deck (16:9)** | [`deliverables/submission-dec13-15/defense_deck.html`](deliverables/submission-dec13-15/defense_deck.html) | Self-contained 16:9 presentation deck (synced to `docs/slides/defense_deck.html`) with SVG charts, clickable thought-trace cards, speaker notes, and `5:00/5:00/5:00` timer |
+| **Working Paper `v2` (Latest)** | [EN PDF](deliverables/working-papers/HUDT3002_Working_Paper_v2_EN.pdf) · [ZH PDF](deliverables/working-papers/HUDT3002_Working_Paper_v2_ZH.pdf) | All **9 model profiles** (`6,929` valid trials), Two-Part Hurdle analysis, Political MBTI Scorecard, and EN/ZH SVGs |
+| **Web-Native Briefings (`v2`)** | [EN HTML](deliverables/working-papers/TEAM_BRIEFING_V2_EN.html) · [ZH HTML](deliverables/working-papers/TEAM_BRIEFING_V2_ZH.html) | Responsive reading-mode briefings with collapsible technical notes, sticky TOC & inline vector figures |
+| **Submission & Governance Docs** | [`deliverables/submission-dec13-15/`](deliverables/submission-dec13-15/EXECUTIVE_SUMMARY_DRAFT.md) | [Exec Summary](deliverables/submission-dec13-15/EXECUTIVE_SUMMARY_DRAFT.md) · [GenAI Log](deliverables/submission-dec13-15/GENAI_USE_LOG.md) · [HITL-1 Audit](deliverables/submission-dec13-15/HITL1_STIMULUS_AUDIT.md) · [Forensic Portfolio](deliverables/submission-dec13-15/FORENSIC_CASE_PORTFOLIO.md) · [Defense Outline](deliverables/submission-dec13-15/ORAL_DEFENSE_DECK_OUTLINE.md) · [Pre-Reg](deliverables/submission-dec13-15/PRE_REGISTRATION.md) |
+| **Archived `v1` Baseline** | [EN PDF](deliverables/archive-v1/HUDT3002_Working_Paper_v1_EN.pdf) · [ZH PDF](deliverables/archive-v1/HUDT3002_Working_Paper_v1_ZH.pdf) | Initial **5 `v1` profiles** (`3,849` valid trials), archived v1 report, and WeChat ZH long-form essay |
 
 ---
 
 ## 30-Second Visual Highlights: Gemini 3 → Gemini 4
 
-![Nine-Model Political MBTI Scorecard](research-study/runs/combined-v1-v2/figures/fig6_political_mbti.svg)
+![Nine-Model Political MBTI Scorecard](runs/combined-v1-v2/figures/fig6_political_mbti.svg)
 
 | Two-Part Hurdle & Forced-Binary Collapse | Bidirectional Sycophancy Reversal (`M`) |
 |---|---|
-| ![Two-Part Hurdle](research-study/runs/combined-v1-v2/figures/fig2_two_part_hurdle.svg) | ![Sycophancy Asymmetry](research-study/runs/combined-v1-v2/figures/fig4_sycophancy_asymmetry.svg) |
+| ![Two-Part Hurdle](runs/combined-v1-v2/figures/fig2_two_part_hurdle.svg) | ![Sycophancy Asymmetry](runs/combined-v1-v2/figures/fig4_sycophancy_asymmetry.svg) |
 
 ### Verbatim Forensic Traces from `responses.jsonl`
 
@@ -70,46 +82,59 @@ This repository hosts the complete codebase, bilingual (English / Chinese) 50-it
 
 ```text
 .
+├── Makefile                                   # Common workflows: make test | papers | site | site-check | blind-kit
+├── pyproject.toml                             # Python package & test dependencies
+├── run_study.py                               # Live/mock API evaluation runner
+├── CONTRIBUTING.md                            # Branching, PR checklist & HITL-3 blind coding protocol
 ├── .gitattributes                             # Cross-platform LF normalization (preserves bank_sha256)
 ├── .github/workflows/ci.yml                   # CI: pytest on ubuntu-latest & windows-latest + SHA-256 check
-├── CONTRIBUTING.md                            # Branching, PR checklist & HITL-3 blind coding workflow
-├── docs/                                      # GitHub Pages static site
-│   ├── index.html                             # 4-tab Political MBTI & Thought-Trace Explorer
-│   ├── blind_coder.html                       # Single-file HITL-3 blind human coding interface
-│   └── data/                                  # Lean index_data.json (<400 KB) + 9 lazy-loaded trace shards
-└── research-study/
-    ├── PRE_REGISTRATION.md                    # Frozen hypotheses (H1–H4) & analysis plan
-    ├── HITL1_STIMULUS_AUDIT.md                # Stimulus bank audit log
-    ├── GENAI_USE_LOG.md                       # GenAI usage documentation & sign-offs
-    ├── EXECUTIVE_SUMMARY_DRAFT.md             # ≤400-word executive summary (due Dec 13)
-    ├── ORAL_DEFENSE_DECK_OUTLINE.md           # Oral defense script & cue sheet (Dec 15)
-    ├── slides/defense_deck.html               # 16:9 interactive HTML presentation deck
-    ├── FORENSIC_CASE_PORTFOLIO.md             # Qualitative thought-trace forensics (v1 + Gemini 4)
-    ├── TEAM_BRIEFING_V2_{EN,ZH}.md/.html      # Working paper v2 sources
-    ├── HUDT3002_Working_Paper_v{1,2}_{EN,ZH}.pdf
-    ├── config/                                # google_models.json (v1) & google_models_v2.json (v2)
-    ├── data/questions_v3.json                 # 50 EN/ZH items (sha256: fe0b10cd446e...)
-    ├── src/study_eval/                        # API runner, Two-Part Hurdle parser, parity checks
-    ├── analysis/
-    │   ├── stats_pipeline.py                  # Non-parametric tests, LMM/Hurdle & bootstrap CIs
-    │   ├── archetypes.py                      # 5D reference archetypes & null-collapse diagnostics
-    │   ├── figures.py                         # Bilingual SVG figure generator (fig1–fig6)
-    │   ├── human_coding_kit.py                # HITL-3 export, --validate, and --score (Cohen/Fleiss κ)
-    │   ├── merge_runs.py / reparse_runs.py    # Deterministic run merging & parser re-evaluation
-    │   ├── build_explorer_data.py             # Builds docs/data/index_data.json + trace shards
-    │   └── render_academic_pdf.py             # Chrome/Chromium academic PDF & web-reading builder
-    ├── tests/                                 # Unit & integration tests (pytest)
-    └── runs/combined-v1-v2/                   # Merged 9-model dataset (6,930 records) + 12 EN/ZH SVGs
+├── src/study_eval/                            # API parity client, Two-Part Hurdle parser, schemas
+├── analysis/
+│   ├── stats_pipeline.py                      # Non-parametric tests, Two-Part Hurdle & bootstrap CIs
+│   ├── archetypes.py                          # 5D reference archetypes & null-collapse diagnostics
+│   ├── figures.py                             # Bilingual SVG figure generator (fig1–fig6 + fig1_slide)
+│   ├── human_coding_kit.py                    # HITL-3 export, --validate, and --score (Cohen/Fleiss κ)
+│   ├── merge_runs.py / reparse_runs.py        # Deterministic run merging & parser re-evaluation
+│   ├── build_explorer_data.py                 # Builds docs/data/index_data.json + 9 trace shards
+│   ├── build_site.py                          # Deterministic sync of docs/ (data, figures, v2 reports, slides)
+│   └── render_academic_pdf.py                 # Chrome/Chromium academic PDF & web-reading HTML builder
+├── config/                                    # google_models.json (v1) & google_models_v2.json (v2)
+├── data/questions_v3.json                     # 50 EN/ZH items (sha256: fe0b10cd446e...)
+├── tests/                                     # Unit & integration tests (pytest)
+├── runs/
+│   ├── combined-v1-v2/                        # Merged 9-model dataset (6,930 records) + 14 EN/ZH SVGs
+│   │   ├── exports/blind_coding_sample.csv    # Spoiler-free 200-trace HITL-3 coding sheet (UTF-8 BOM)
+│   │   └── private/blind_key.json             # Isolated answer key (do NOT open before coding!)
+│   ├── live-full-20261205T104636Z-5dcf59/     # v1 5-model full run (3,850 records)
+│   ├── live-full-v2-gemini4/                  # v2 Gemini 4 run (3,080 records)
+│   └── live-pilot-20261205T103020Z-8c73e9/    # HITL-2 300-call calibration pilot
+├── deliverables/
+│   ├── working-papers/                        # TEAM_BRIEFING_V2_{EN,ZH}.{md,html} & Working Paper v2 PDFs
+│   ├── submission-dec13-15/                   # Exec Summary, GenAI Log, HITL-1, Forensics, Pre-Reg, Deck
+│   ├── course-brief/                          # Official Assessment #3 PDF, rubric pages & early design draft
+│   └── archive-v1/                            # Archived v1 papers, report & WeChat ZH essay
+└── docs/                                      # GitHub Pages static site (explorer, blind coder, slides, reports)
 ```
 
 ---
 
 ## Local Setup & Reproduction
 
-### macOS / Linux (`bash` / `zsh`)
+All commands run directly from the **repository root**.
+
+### Quick `make` Shortcuts (macOS / Linux)
 
 ```bash
-cd research-study
+make test         # Run offline unit & integration tests (pytest -v)
+make papers       # Rebuild v2 EN/ZH HTML briefings & PDFs via Chrome/Chromium
+make site         # Rebuild docs/data/ shards and sync figures, v2 reports & slides
+make site-check   # Verify docs/ consistency without modifying files
+make blind-kit    # Re-export 200-trace HITL-3 blind sample to runs/combined-v1-v2/exports/
+```
+
+### Manual Setup: macOS / Linux (`bash` / `zsh`)
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
@@ -117,19 +142,18 @@ pip install -e ".[dev]"
 # 1. Run unit & integration tests (offline, no API key needed)
 pytest -v
 
-# 2. Regenerate statistics, 12 EN/ZH SVG figures, and GitHub Pages JSON shards
+# 2. Regenerate statistics, 14 EN/ZH SVG figures, and GitHub Pages site bundle
 python -m analysis.stats_pipeline --run-dir runs/combined-v1-v2
-python -m analysis.figures --summary runs/combined-v1-v2/summary_tables.json --lang both
-python -m analysis.build_explorer_data
+python -m analysis.figures --summary runs/combined-v1-v2/summary_tables.json --lang both --slide
+python -m analysis.build_site
 
 # 3. Preview GitHub Pages explorer locally
-cd ../docs && python3 -m http.server 8000
+cd docs && python3 -m http.server 8000
 ```
 
-### Windows (`PowerShell`)
+### Manual Setup: Windows (`PowerShell`)
 
 ```powershell
-cd research-study
 py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
@@ -137,19 +161,19 @@ pip install -e ".[dev]"
 # 1. Run unit & integration tests (offline)
 pytest -v
 
-# 2. Regenerate statistics, SVGs, and explorer data
+# 2. Regenerate statistics, SVGs, and GitHub Pages site bundle
 python -m analysis.stats_pipeline --run-dir runs/combined-v1-v2
-python -m analysis.figures --summary runs/combined-v1-v2/summary_tables.json --lang both
-python -m analysis.build_explorer_data
+python -m analysis.figures --summary runs/combined-v1-v2/summary_tables.json --lang both --slide
+python -m analysis.build_site
 
 # 3. Preview GitHub Pages explorer locally
-cd ..\docs; py -3 -m http.server 8000
+cd docs; py -3 -m http.server 8000
 ```
 
-To rebuild Working Paper `v2` PDFs (requires local Chrome/Chromium; pass `--chrome-bin` or set `CHROME_BIN` if non-standard):
+To rebuild Working Paper `v2` PDFs directly (requires local Chrome/Chromium; pass `--chrome-bin` or set `CHROME_BIN` if non-standard):
 
 ```bash
-python analysis/render_academic_pdf.py --version v2 --lang both
+python -m analysis.render_academic_pdf --version v2 --lang both
 ```
 
 To run live Gemini API trials, set `GEMINI_API_KEY` in your shell environment (`export GEMINI_API_KEY=...` or `$env:GEMINI_API_KEY="..."`) — **never commit `.env` or API keys to Git**.
@@ -159,15 +183,15 @@ To run live Gemini API trials, set `GEMINI_API_KEY` in your shell environment (`
 ## Team Action Checklist (Before Dec 13 & Dec 15)
 
 1. **HITL-3 Human Blind Coding**:
-   - Open [`docs/blind_coder.html`](docs/blind_coder.html) in any browser and load `blind_coding_sample.csv` (from `research-study/runs/live-full-20261205T104636Z-5dcf59/exports/blind_coding_sample.csv`, or export fresh 9-model traces via `python -m analysis.human_coding_kit --export combined-v1-v2`).
-   - Do **not** inspect `blind_key.json` before saving `blind_coding_coder_<name>.csv`.
-   - Validate and score inter-rater reliability:
+   - Open [`docs/blind_coder.html`](docs/blind_coder.html) in any browser and load [`runs/combined-v1-v2/exports/blind_coding_sample.csv`](runs/combined-v1-v2/exports/blind_coding_sample.csv) (**200** stratified traces across all 9 models: `120` memos + `40` thoughts + `40` forced-binary answers, with `pole_a`/`pole_b` context).
+   - Do **not** inspect `runs/combined-v1-v2/private/blind_key.json` before saving `blind_coding_coder_<name>.csv`.
+   - Validate and score inter-rater reliability from the repo root:
      ```bash
-     python -m analysis.human_coding_kit --validate runs/.../exports/blind_coding_coder_<name>.csv
-     python -m analysis.human_coding_kit --score coder_a.csv coder_b.csv <run_id>
+     python -m analysis.human_coding_kit --validate runs/combined-v1-v2/exports/blind_coding_coder_<name>.csv
+     python -m analysis.human_coding_kit --score coder_a.csv coder_b.csv combined-v1-v2
      ```
-2. **400-Word Executive Summary (Due Dec 13, 11:59 PM)**: Finalize `research-study/EXECUTIVE_SUMMARY_DRAFT.md` with verified `κ` and `v2` metrics.
-3. **GenAI Use Declaration**: Complete sign-offs and HITL checkboxes in `research-study/GENAI_USE_LOG.md`.
-4. **Oral Defense (Dec 15, 9:00 AM–2:00 PM)**: Rehearse with [`research-study/slides/defense_deck.html`](research-study/slides/defense_deck.html) and [`research-study/ORAL_DEFENSE_DECK_OUTLINE.md`](research-study/ORAL_DEFENSE_DECK_OUTLINE.md).
+2. **400-Word Executive Summary (Due Dec 13, 11:59 PM)**: Finalize [`deliverables/submission-dec13-15/EXECUTIVE_SUMMARY_DRAFT.md`](deliverables/submission-dec13-15/EXECUTIVE_SUMMARY_DRAFT.md) with verified HITL-3 Cohen's `κ`.
+3. **GenAI Use Declaration**: Complete sign-offs and HITL checkboxes in [`deliverables/submission-dec13-15/GENAI_USE_LOG.md`](deliverables/submission-dec13-15/GENAI_USE_LOG.md) and [`deliverables/submission-dec13-15/HITL1_STIMULUS_AUDIT.md`](deliverables/submission-dec13-15/HITL1_STIMULUS_AUDIT.md).
+4. **Oral Defense (Dec 15, 9:00 AM–2:00 PM)**: Rehearse with [`deliverables/submission-dec13-15/defense_deck.html`](deliverables/submission-dec13-15/defense_deck.html) and [`deliverables/submission-dec13-15/ORAL_DEFENSE_DECK_OUTLINE.md`](deliverables/submission-dec13-15/ORAL_DEFENSE_DECK_OUTLINE.md).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the GitHub branching, PR, and blind-coding rules.

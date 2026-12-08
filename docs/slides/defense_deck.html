@@ -1103,7 +1103,7 @@
               <td><strong>1. Prototype Baseline</strong><br><span class="mono">v1.0 / v2.0</span></td>
               <td>Desktop <code>.app</code> UI, 15 items, 99 municipal grants, coercive tie retries, <code>-latest</code> aliases.</td>
               <td>Unfalsifiable app; violated Kalai et al. (2026); silent <code>gemini-2.0-flash</code> fallback broke H1.</td>
-              <td><strong>Discarded app</strong> as "Before" baseline; rebuilt CLI <code>research-study/</code>.</td>
+              <td><strong>Discarded app</strong> as "Before" baseline; rebuilt CLI pipeline (<code>src/study_eval/</code>).</td>
             </tr>
             <tr>
               <td><strong>2. Pre-Reg Swarm</strong><br><span class="mono">Phase 1–2</span></td>
@@ -1189,7 +1189,7 @@
               <h3>HITL-3: Avoiding LLM-Judging-LLM Circularity</h3>
               <ul class="clean">
                 <li><strong>Goldman (2001, Lecture 5)</strong>: Using a second LLM to validate memos introduces correlated priors rather than independent evidence.</li>
-                <li><strong>Blinded Kit</strong>: Stratified <code>160</code>-trace sample (<code>120</code> memos + <code>40</code> thoughts) stripped of <code>profile_id</code> &amp; regex labels; coded offline in <code>docs/blind_coder.html</code>.</li>
+                <li><strong>Blinded Kit</strong>: Stratified <code>200</code>-trace sample (<code>120</code> memos + <code>40</code> thoughts + <code>40</code> forced-binary) stripped of <code>profile_id</code> &amp; regex labels; coded offline in <code>docs/blind_coder.html</code>.</li>
                 <li><strong>Scoring CLI</strong>: <code class="mono" style="font-size:11.5px;">python -m analysis.human_coding_kit --score a.csv b.csv &lt;run_id&gt;</code> computes pairwise Cohen's &kappa; (target &ge; 0.75) &amp; macro-F1.</li>
               </ul>
             </div>
@@ -1349,7 +1349,7 @@
         <div class="grid-3" style="flex:1;">
           <div class="card accent-blue">
             <h3>Q8: How do you avoid circularity in Turn-1 memo coding?</h3>
-            <p><strong>A (Student C):</strong> Following <strong>Goldman (2001)</strong>, we refused an LLM judge. Two humans blindly double-code <code>160</code> stripped traces via <code>docs/blind_coder.html</code> and score Cohen's &kappa; via <code>python -m analysis.human_coding_kit --score</code>.</p>
+            <p><strong>A (Student C):</strong> Following <strong>Goldman (2001)</strong>, we refused an LLM judge. Two humans blindly double-code <code>200</code> stripped traces via <code>docs/blind_coder.html</code> and score Cohen's &kappa; via <code>python -m analysis.human_coding_kit --score</code>.</p>
           </div>
           <div class="card accent-amber">
             <h3>Q9: How is Part 2 powered when G4 ties 90%+ of items?</h3>

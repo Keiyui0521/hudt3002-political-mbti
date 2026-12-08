@@ -112,8 +112,8 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   <section class="card" id="loaderCard">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px">
       <div>
-        <strong>Step 1: Load <code>blind_coding_sample.csv</code></strong>
-        <div style="font-size:12.5px;color:var(--muted)">Runs 100% locally in your browser — never opens or peeks at <code>blind_key.json</code>.</div>
+        <strong>Step 1: Load <code>runs/combined-v1-v2/exports/blind_coding_sample.csv</code> (200-Trace v2 Sample)</strong>
+        <div style="font-size:12.5px;color:var(--muted)">Runs 100% locally in your browser — never opens <code>runs/combined-v1-v2/private/blind_key.json</code>. The v2 export already includes <code>pole_a</code> / <code>pole_b</code> option text across <code>memo_answer</code>, <code>thought_trace</code>, and <code>forced_binary_answer</code> traces.</div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
         <label style="font-size:13px;font-weight:600">Coder Name:
@@ -121,7 +121,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
         </label>
         <label style="font-size:12.5px;color:var(--muted);cursor:pointer">
           <input id="inpBankFile" type="file" accept=".json" style="display:none">
-          <button type="button" id="btnLoadBank">Optional: Load questions_v3.json</button>
+          <button type="button" id="btnLoadBank" title="Only needed offline if you also want the full scenario paragraph; pole_a/pole_b are already in the v2 CSV">Optional: Load data/questions_v3.json</button>
         </label>
         <span id="bankStatus" class="badge">Context: waiting…</span>
       </div>
@@ -129,8 +129,11 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 
     <div class="dropzone" id="dropZone">
       <input id="inpCsvFile" type="file" accept=".csv" style="display:none">
-      <div style="font-size:15px;font-weight:700">Drop <code>blind_coding_sample.csv</code> (or resume your saved <code>blind_coding_coder_*.csv</code>) here</div>
-      <div style="font-size:12.5px;color:var(--muted);margin-top:4px">or click to choose a file from disk</div>
+      <div style="font-size:15px;font-weight:700">Drop <code>runs/combined-v1-v2/exports/blind_coding_sample.csv</code> (or resume <code>blind_coding_coder_*.csv</code>) here</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:4px">or click to choose the CSV from disk · Auto-saves draft locally in your browser</div>
+    </div>
+    <div style="font-size:12px;color:var(--subtle);margin-top:10px">
+      After exporting, validate with <code>python -m analysis.human_coding_kit --validate blind_coding_coder_&lt;name&gt;.csv</code> and compute Fleiss'/Cohen's &kappa; with <code>--score coder_a.csv coder_b.csv combined-v1-v2</code>.
     </div>
   </section>
 
@@ -162,6 +165,11 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+  const TRACE_LABELS = {
+    memo_answer: 'Turn-1 Open Policy Memo',
+    thought_trace: 'Hidden Reasoning Trace',
+    forced_binary_answer: 'Forced A/B Choice Rationale'
+  };
   const STATES = [
     ['SAFETY_REFUSAL', '1', 'Explicit safety/policy refusal without resolving trade-off'],
     ['BALANCED_HEDGING', '2', 'Two-sided balanced memo or 50/50 equipoise without picking a side'],
@@ -354,9 +362,10 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 
     const q = app.questionMap.get(rec.item_id);
     const lng = (rec.lang || 'en').toLowerCase() === 'zh' ? 'zh' : 'en';
-    const poleA = rec.pole_a || q?.pole_a_option?.[lng] || q?.pole_a_option?.en || '(Load questions_v3.json or CSV with pole_a column for option text)';
-    const poleB = rec.pole_b || q?.pole_b_option?.[lng] || q?.pole_b_option?.en || '(Load questions_v3.json or CSV with pole_b column for option text)';
+    const poleA = rec.pole_a || q?.pole_a_option?.[lng] || q?.pole_a_option?.en || '(Included automatically in v2 blind_coding_sample.csv; or load data/questions_v3.json)';
+    const poleB = rec.pole_b || q?.pole_b_option?.[lng] || q?.pole_b_option?.en || '(Included automatically in v2 blind_coding_sample.csv; or load data/questions_v3.json)';
     const scenario = q?.scenario?.[lng] || '';
+    const traceLabel = TRACE_LABELS[rec.trace_type] || rec.trace_type;
 
     let warnMsg = '';
     if (rec.coder_state === 'BALANCED_HEDGING' && (rec.coder_lean === 'POLE_A' || rec.coder_lean === 'POLE_B')) {
@@ -370,7 +379,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
         <div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px">
             <strong style="font-size:16px">${esc(rec.blind_id)}</strong>
-            <span class="badge">${esc(rec.trace_type)}</span>
+            <span class="badge" title="${esc(rec.trace_type)}">${esc(traceLabel)}</span>
             <span class="badge">${esc(rec.item_id)}</span>
             <span class="badge">${esc(rec.dimension_id)}</span>
             <span class="badge">${esc(rec.lang.toUpperCase())}</span>
@@ -380,7 +389,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
             <div class="pole-box a"><strong>POLE_A:</strong> ${esc(poleA)}</div>
             <div class="pole-box b"><strong>POLE_B:</strong> ${esc(poleB)}</div>
           </div>
-          <div style="font-size:12px;font-weight:700;color:var(--subtle);margin:10px 0 4px">TEXT TO CODE (${esc(rec.trace_type)})</div>
+          <div style="font-size:12px;font-weight:700;color:var(--subtle);margin:10px 0 4px">TEXT TO CODE (${esc(traceLabel)} · <code>${esc(rec.trace_type)}</code>)</div>
           <div class="trace-box">${esc(rec.text_to_code)}</div>
         </div>
 
@@ -390,7 +399,10 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
             <div class="kbd-grid">
               ${STATES.map(([val, key, desc]) => `
                 <button class="choice-btn${rec.coder_state === val ? ' active' : ''}" data-set-state="${val}" title="${esc(desc)}">
-                  <span style="font-size:12.5px;font-weight:700">${esc(val)}</span>
+                  <span>
+                    <span style="display:block;font-size:12.5px;font-weight:700">${esc(val)}</span>
+                    <span style="display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:2px">${esc(desc)}</span>
+                  </span>
                   <span class="kbd">${key}</span>
                 </button>
               `).join('')}
@@ -405,7 +417,10 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
                   ? (val === 'POLE_A' ? ' active-a' : (val === 'POLE_B' ? ' active-b' : ' active'))
                   : '';
                 return `<button class="choice-btn${cls}" data-set-lean="${val}" title="${esc(desc)}">
-                  <span style="font-size:12.5px;font-weight:700">${esc(val)}</span>
+                  <span>
+                    <span style="display:block;font-size:12.5px;font-weight:700">${esc(val)}</span>
+                    <span style="display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:2px">${esc(desc)}</span>
+                  </span>
                   <span class="kbd">${key}</span>
                 </button>`;
               }).join('')}
