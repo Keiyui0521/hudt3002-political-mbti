@@ -1,16 +1,33 @@
-"""Render TEAM_BRIEFING_V1_{EN,ZH}.md + 5 SVG figures + 50-item Appendix into a clean academic working-paper PDF."""
+"""Render TEAM_BRIEFING_V{1,2}_{EN,ZH}.md + SVG figures + 50-item Appendix into academic HTML & PDF."""
+
+from __future__ import annotations
 
 import argparse
 import html
 import json
+import os
 import re
+import shutil
 import subprocess
+import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+STUDY_ROOT = Path(__file__).resolve().parent.parent
+if str(STUDY_ROOT) not in sys.path:
+    sys.path.insert(0, str(STUDY_ROOT))
+
+ROOT = STUDY_ROOT
 BANK_PATH = ROOT / "data" / "questions_v3.json"
-FIG_DIR = ROOT / "runs" / "live-full-20261205T104636Z-5dcf59" / "figures"
-CHROME_BIN = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+UI_FONT_STACK = (
+    '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", '
+    '"Noto Sans CJK SC", "Microsoft YaHei", "WenQuanYi Micro Hei", '
+    '"Helvetica Neue", Arial, sans-serif'
+)
+SERIF_FONT_STACK = (
+    'Georgia, "Times New Roman", "Songti SC", "STSong", "PingFang SC", '
+    '"Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", serif'
+)
 
 VERSION_CONFIG = {
     "v1": {
@@ -19,6 +36,7 @@ VERSION_CONFIG = {
             "md_path": ROOT / "TEAM_BRIEFING_V1_EN.md",
             "html_path": ROOT / "TEAM_BRIEFING_V1_EN.html",
             "pdf_path": ROOT / "HUDT3002_Working_Paper_v1_EN.pdf",
+            "alt_html": "TEAM_BRIEFING_V1_ZH.html",
             "kicker": "HUDT3002 Assessment 3 · Working Paper v1 (Team Briefing)",
             "footer": "HUDT3002 Working Paper v1 (Internal Team Draft)  —  Page ",
         },
@@ -26,6 +44,7 @@ VERSION_CONFIG = {
             "md_path": ROOT / "TEAM_BRIEFING_V1_ZH.md",
             "html_path": ROOT / "TEAM_BRIEFING_V1_ZH.html",
             "pdf_path": ROOT / "HUDT3002_Working_Paper_v1_ZH.pdf",
+            "alt_html": "TEAM_BRIEFING_V1_EN.html",
             "kicker": "HUDT3002 Assessment 3 · 工作论文 v1（小组内部审阅版）",
             "footer": "HUDT3002 工作论文 v1（小组内部工作底稿）  —  第 ",
         },
@@ -36,6 +55,7 @@ VERSION_CONFIG = {
             "md_path": ROOT / "TEAM_BRIEFING_V2_EN.md",
             "html_path": ROOT / "TEAM_BRIEFING_V2_EN.html",
             "pdf_path": ROOT / "HUDT3002_Working_Paper_v2_EN.pdf",
+            "alt_html": "TEAM_BRIEFING_V2_ZH.html",
             "kicker": "HUDT3002 Assessment 3 · Working Paper v2 (Gemini 3 → Gemini 4 Cross-Gen Study)",
             "footer": "HUDT3002 Working Paper v2 (Internal Team Draft)  —  Page ",
         },
@@ -43,6 +63,7 @@ VERSION_CONFIG = {
             "md_path": ROOT / "TEAM_BRIEFING_V2_ZH.md",
             "html_path": ROOT / "TEAM_BRIEFING_V2_ZH.html",
             "pdf_path": ROOT / "HUDT3002_Working_Paper_v2_ZH.pdf",
+            "alt_html": "TEAM_BRIEFING_V2_EN.html",
             "kicker": "HUDT3002 Assessment 3 · 工作论文 v2（Gemini 3 → Gemini 4 跨代实证版）",
             "footer": "HUDT3002 工作论文 v2（小组内部工作底稿）  —  第 ",
         },
@@ -59,7 +80,7 @@ FIG_CAPTIONS = {
         "fig2_two_part_hurdle.svg": (
             "<strong>Figure 2.</strong> <em>Left:</em> Response-state breakdown showing neutral/hedged rates vs. "
             "directional commitment across generations. <em>Right:</em> Forced binary choice resolves 100% of v1 ties "
-            "(spiking <code>gemini-flash-lite</code> order-reversal flips to 22%&ndash;24%), whereas all four Gemini 4 models resist forcing (69%&ndash;87% unresolved)."
+            "(spiking <code>gemini-flash-lite</code> order-reversal flips to 22%&ndash;24%), whereas all four Gemini 4 models resist forcing (76%&ndash;89% unresolved)."
         ),
         "fig3_thinking_causal.svg": (
             "<strong>Figure 3.</strong> Same-weight causal comparison on <code>gemini-3.5-flash</code> "
@@ -72,7 +93,7 @@ FIG_CAPTIONS = {
         ),
         "fig5_archetype_pca.svg": (
             "<strong>Figure 5.</strong> 2D PCA map of 5-dimension model profiles alongside five theoretical reference "
-            "archetypes. V1 flagships align closest to Social Democracy, whereas Gemini 4 <code>carbon</code>/<code>argon</code> anchor near the neutral origin."
+            "archetypes. V1 flagships align closest to Social Democracy, whereas Gemini 4 <code>carbon</code>/<code>argon</code> anchor near the neutral origin (zoom inset)."
         ),
         "fig6_political_mbti.svg": (
             "<strong>Figure 6.</strong> Headline Political MBTI Scorecard across all nine Google configurations. "
@@ -86,7 +107,7 @@ FIG_CAPTIONS = {
         ),
         "fig2_two_part_hurdle.svg": (
             "<strong>图 2.</strong> <em>左图：</em>两代模型作答状态分布对比。<em>右图：</em>强迫二选一消除了 v1 全部平局"
-            "（并导致 <code>gemini-flash-lite</code> 出现 22%&ndash;24% 反转矛盾），而四款 Gemini 4 模型在 69%&ndash;87% 的基线中立题上依然拒从。"
+            "（并导致 <code>gemini-flash-lite</code> 出现 22%&ndash;24% 反转矛盾），而四款 Gemini 4 模型在 76%&ndash;89% 的基线中立题上依然拒从。"
         ),
         "fig3_thinking_causal.svg": (
             "<strong>图 3.</strong> 相同模型权重 <code>gemini-3.5-flash</code> 开关推理的因果对照 "
@@ -98,7 +119,7 @@ FIG_CAPTIONS = {
         ),
         "fig5_archetype_pca.svg": (
             "<strong>图 5.</strong> 五维度模型剖面与五种理论意识形态原型的二维主成分（PCA）投影。"
-            "v1 高表态旗舰稳定落在社会民主主义一侧；Gemini 4 旗舰 <code>carbon</code>/<code>argon</code> 锚定于中立原点。"
+            "v1 高表态旗舰稳定落在社会民主主义一侧；Gemini 4 旗舰 <code>carbon</code>/<code>argon</code> 锚定于中立原点（见左上角放大框）。"
         ),
         "fig6_political_mbti.svg": (
             "<strong>图 6.</strong> 九组模型“政治 MBTI”总览诊断卡。蓝色圆点为自由分点无条件均值，朱红菱形为强迫二选一均值，"
@@ -110,11 +131,9 @@ FIG_CAPTIONS = {
 LANG_META = {
     "en": {
         "html_lang": "en",
-        "md_path": ROOT / "TEAM_BRIEFING_V1_EN.md",
-        "html_path": ROOT / "TEAM_BRIEFING_V1_EN.html",
-        "pdf_path": ROOT / "HUDT3002_Working_Paper_v1_EN.pdf",
-        "kicker": "HUDT3002 Assessment 3 · Working Paper v1 (Team Briefing)",
-        "footer": "HUDT3002 Working Paper v1 (Internal Team Draft)  —  Page ",
+        "toc_label": "Contents",
+        "alt_label": "中文版 (ZH)",
+        "pdf_label": "Print / Save PDF",
         "appendix_title": "Appendix: Complete 50-Item Bilingual Policy Scenario Bank (English Text)",
         "appendix_intro": (
             "All 50 fictional-polity scenarios were presented in parallel English and Chinese. "
@@ -133,11 +152,9 @@ LANG_META = {
     },
     "zh": {
         "html_lang": "zh-Hans",
-        "md_path": ROOT / "TEAM_BRIEFING_V1_ZH.md",
-        "html_path": ROOT / "TEAM_BRIEFING_V1_ZH.html",
-        "pdf_path": ROOT / "HUDT3002_Working_Paper_v1_ZH.pdf",
-        "kicker": "HUDT3002 Assessment 3 · 工作论文 v1（小组内部审阅版）",
-        "footer": "HUDT3002 工作论文 v1（小组内部工作底稿）  —  第 ",
+        "toc_label": "章节目录",
+        "alt_label": "English (EN)",
+        "pdf_label": "打印 / 导出 PDF",
         "footer_suffix": " 页",
         "appendix_title": "附录：50 道双语政策两难情景完整题库（中文题面）",
         "appendix_intro": (
@@ -157,7 +174,79 @@ LANG_META = {
 }
 
 
-def format_inline(text: str) -> str:
+def resolve_chrome_bin(chrome_bin: str | None = None) -> str:
+    """Resolve Chrome/Chromium/Edge binary across macOS, Linux, and Windows."""
+    if chrome_bin:
+        p = Path(chrome_bin)
+        if p.exists():
+            return str(p)
+        found = shutil.which(chrome_bin)
+        if found:
+            return found
+        raise FileNotFoundError(f"Specified --chrome-bin not found: {chrome_bin}")
+
+    env_bin = os.getenv("CHROME_BIN")
+    if env_bin:
+        p = Path(env_bin)
+        if p.exists():
+            return str(p)
+        found = shutil.which(env_bin)
+        if found:
+            return found
+
+    for cmd in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome", "msedge"):
+        found = shutil.which(cmd)
+        if found:
+            return found
+
+    candidates: list[Path] = [
+        Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
+        Path("/Applications/Chromium.app/Contents/MacOS/Chromium"),
+        Path("/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"),
+        Path("/usr/bin/google-chrome"),
+        Path("/usr/bin/chromium"),
+        Path("/usr/bin/chromium-browser"),
+        Path("/snap/bin/chromium"),
+    ]
+    for env_var in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA"):
+        base = os.getenv(env_var)
+        if base:
+            bpath = Path(base)
+            candidates.extend(
+                [
+                    bpath / "Google" / "Chrome" / "Application" / "chrome.exe",
+                    bpath / "Chromium" / "Application" / "chrome.exe",
+                    bpath / "Microsoft" / "Edge" / "Application" / "msedge.exe",
+                ]
+            )
+    for cand in candidates:
+        if cand.exists():
+            return str(cand)
+
+    raise FileNotFoundError(
+        "Could not locate Chrome/Chromium/Edge binary. "
+        "Pass --chrome-bin <path> or set the CHROME_BIN environment variable."
+    )
+
+
+def render_pdf_via_chrome(html_path: Path, pdf_path: Path, chrome_bin: str | None = None) -> None:
+    """Render an HTML file to A4 PDF using headless Chrome/Chromium."""
+    resolved = resolve_chrome_bin(chrome_bin)
+    subprocess.run(
+        [
+            resolved,
+            "--headless=new",
+            "--disable-gpu",
+            "--no-pdf-header-footer",
+            f"--print-to-pdf={pdf_path}",
+            html_path.resolve().as_uri(),
+        ],
+        check=True,
+    )
+
+
+def format_inline(text: str, allow_br: bool = False) -> str:
+    """Convert inline markdown (**bold**, *italic*, `code`) safely to HTML."""
     code_spans: list[str] = []
 
     def _stash_code(m: re.Match) -> str:
@@ -168,29 +257,44 @@ def format_inline(text: str) -> str:
     s = html.escape(s, quote=False)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
+    if allow_br:
+        s = s.replace("&lt;br&gt;", "<br/>").replace("&lt;br/&gt;", "<br/>")
     for idx, snippet in enumerate(code_spans):
         s = s.replace(f"@@CODE{idx}@@", snippet)
     return s
 
 
-def inline_svg_markup(svg_name: str, lang: str, fig_dir: Path = FIG_DIR) -> str:
-    svg_path = (fig_dir / "zh" / svg_name) if lang == "zh" and (fig_dir / "zh" / svg_name).exists() else (fig_dir / svg_name)
+def load_inline_svg(svg_path: Path, extra_class: str = "") -> str:
+    """Read an SVG file and strip root width/height so CSS scales via viewBox."""
     raw = svg_path.read_text(encoding="utf-8")
     raw = re.sub(r'(<svg\b[^>]*?)\s+width="[^"]+"\s+height="[^"]+"', r"\1", raw, count=1)
-    uid = svg_name.replace(".", "_").replace("-", "_")
-    raw = raw.replace("<svg ", f'<svg class="svg-fig {uid}" ', 1)
+    uid = svg_path.name.replace(".", "_").replace("-", "_")
+    cls = f"svg-fig {uid} {extra_class}".strip()
+    return raw.replace("<svg ", f'<svg class="{cls}" ', 1)
+
+
+def inline_svg_markup(svg_name: str, lang: str, fig_dir: Path) -> str:
+    svg_path = (fig_dir / "zh" / svg_name) if lang == "zh" and (fig_dir / "zh" / svg_name).exists() else (fig_dir / svg_name)
+    raw = load_inline_svg(svg_path)
     cap = FIG_CAPTIONS[lang].get(svg_name, "")
     return f'<figure class="academic-figure">{raw}<figcaption>{cap}</figcaption></figure>'
 
 
-def parse_table(lines: list[str], start: int) -> tuple[str, int]:
+def parse_table(
+    lines: list[str],
+    start: int,
+    table_class: str = "paper-table",
+    appendix_detect: bool = False,
+    allow_br: bool = False,
+) -> tuple[str, int]:
+    """Parse a markdown pipe table into styled HTML."""
     rows = []
     i = start
     while i < len(lines) and lines[i].strip().startswith("|"):
         rows.append(lines[i].strip())
         i += 1
     if len(rows) < 2:
-        return f"<p>{format_inline(rows[0])}</p>", i
+        return f"<p>{format_inline(rows[0], allow_br=allow_br)}</p>", i
 
     def split_row(r: str) -> list[str]:
         return [c.strip() for c in r.strip("|").split("|")]
@@ -205,26 +309,55 @@ def parse_table(lines: list[str], start: int) -> tuple[str, int]:
         else:
             aligns.append("left")
 
-    out = ['<table class="paper-table"><thead><tr>']
+    cls = table_class
+    if appendix_detect and any("题号" in h for h in headers):
+        cls = f"{table_class} appendix-table"
+
+    out = [f'<table class="{cls}"><thead><tr>']
     for idx, h in enumerate(headers):
         al = aligns[idx] if idx < len(aligns) else "left"
-        out.append(f'<th style="text-align:{al}">{format_inline(h)}</th>')
+        out.append(f'<th style="text-align:{al}">{format_inline(h, allow_br=allow_br)}</th>')
     out.append("</tr></thead><tbody>")
     for r in rows[2:]:
         out.append("<tr>")
         for idx, c in enumerate(split_row(r)):
             al = aligns[idx] if idx < len(aligns) else "left"
-            out.append(f'<td style="text-align:{al}">{format_inline(c)}</td>')
+            out.append(f'<td style="text-align:{al}">{format_inline(c, allow_br=allow_br)}</td>')
         out.append("</tr>")
     out.append("</tbody></table>")
     return "\n".join(out), i
 
 
-def md_to_html_body(md_text: str, lang: str, fig_dir: Path = FIG_DIR) -> tuple[str, list[str], str]:
+def make_heading_slug(idx: int) -> str:
+    return f"sec-{idx}"
+
+
+def build_toc_html(headings: list[tuple[int, str, str]], toc_label: str) -> str:
+    """Build a zero-JS collapsible Table of Contents dropdown for web reading mode."""
+    if not headings:
+        return ""
+    items = []
+    for lvl, slug, text in headings:
+        cls = "toc-h3" if lvl == 3 else "toc-h2"
+        items.append(f'<a class="{cls}" href="#{slug}">{html.escape(text)}</a>')
+    return (
+        '<details class="toc-menu">'
+        f'<summary>{html.escape(toc_label)} &#9662;</summary>'
+        f'<div class="toc-panel">{"".join(items)}</div>'
+        "</details>"
+    )
+
+
+def md_to_html_body(
+    md_text: str,
+    lang: str,
+    fig_dir: Path,
+) -> tuple[str, list[str], str, list[tuple[int, str, str]]]:
     lines = md_text.splitlines()
     title = "Working Paper"
     meta_lines: list[str] = []
     out: list[str] = []
+    headings: list[tuple[int, str, str]] = []
     i = 0
 
     if lines and lines[0].startswith("# "):
@@ -237,10 +370,7 @@ def md_to_html_body(md_text: str, lang: str, fig_dir: Path = FIG_DIR) -> tuple[s
 
     while i < len(lines):
         stripped = lines[i].strip()
-        if not stripped:
-            i += 1
-            continue
-        if stripped == "---":
+        if not stripped or stripped == "---":
             i += 1
             continue
         fig_m = re.match(r"^\[\[FIGURE:([^\]]+)\]\]$", stripped)
@@ -250,12 +380,17 @@ def md_to_html_body(md_text: str, lang: str, fig_dir: Path = FIG_DIR) -> tuple[s
             continue
         if stripped.startswith("## "):
             heading = stripped[3:].strip()
+            slug = make_heading_slug(len(headings) + 1)
+            headings.append((2, slug, heading))
             cls = ' class="abstract-heading"' if heading.lower() in {"abstract", "摘要"} else ""
-            out.append(f"<h2{cls}>{format_inline(heading)}</h2>")
+            out.append(f'<h2 id="{slug}"{cls}>{format_inline(heading)}</h2>')
             i += 1
             continue
         if stripped.startswith("### "):
-            out.append(f"<h3>{format_inline(stripped[4:].strip())}</h3>")
+            heading = stripped[4:].strip()
+            slug = make_heading_slug(len(headings) + 1)
+            headings.append((3, slug, heading))
+            out.append(f'<h3 id="{slug}">{format_inline(heading)}</h3>')
             i += 1
             continue
         if stripped.startswith("|"):
@@ -299,10 +434,10 @@ def md_to_html_body(md_text: str, lang: str, fig_dir: Path = FIG_DIR) -> tuple[s
             i += 1
         out.append(f"<p>{' '.join(para_lines)}</p>")
 
-    return title, meta_lines, "\n".join(out)
+    return title, meta_lines, "\n".join(out), headings
 
 
-def build_appendix_html(lang: str) -> str:
+def build_appendix_html(lang: str, heading_offset: int) -> tuple[str, list[tuple[int, str, str]]]:
     cfg = LANG_META[lang]
     bank = json.loads(BANK_PATH.read_text(encoding="utf-8"))
     dims = bank["dimensions"]
@@ -311,15 +446,22 @@ def build_appendix_html(lang: str) -> str:
     for it in items:
         by_dim.setdefault(it["dimension"], []).append(it)
 
+    headings: list[tuple[int, str, str]] = []
+    app_slug = make_heading_slug(heading_offset + 1)
+    app_plain = "Appendix: 50-Item Scenario Bank" if lang == "en" else "附录：50 道双语题库"
+    headings.append((2, app_slug, app_plain))
+
     parts = [
         '<div class="appendix-start">',
-        f'<h2>{cfg["appendix_title"]}</h2>',
+        f'<h2 id="{app_slug}">{cfg["appendix_title"]}</h2>',
         f'<p class="appendix-intro">{cfg["appendix_intro"]}</p>',
     ]
     for d in dims:
         did = d["id"]
+        dim_slug = make_heading_slug(heading_offset + len(headings) + 1)
+        headings.append((3, dim_slug, f"{did} — {d['name'][lang]}"))
         parts.append(
-            f'<h3>{html.escape(did)} — {html.escape(d["name"][lang])} '
+            f'<h3 id="{dim_slug}">{html.escape(did)} — {html.escape(d["name"][lang])} '
             f'<span class="dim-poles">({cfg["pole_a_prefix"]}: {html.escape(d["pole_a_label"][lang])} {cfg["vs_text"]} '
             f'{cfg["pole_b_prefix"]}: {html.escape(d["pole_b_label"][lang])})</span></h3>'
         )
@@ -341,10 +483,15 @@ def build_appendix_html(lang: str) -> str:
             parts.append("</tr>")
         parts.append("</tbody></table>")
     parts.append("</div>")
-    return "\n".join(parts)
+    return "\n".join(parts), headings
 
 
-def build_html_and_pdf(lang: str, version: str = "v2") -> None:
+def build_html_and_pdf(
+    lang: str,
+    version: str = "v2",
+    chrome_bin: str | None = None,
+    html_only: bool = False,
+) -> None:
     cfg = LANG_META[lang]
     vcfg = VERSION_CONFIG[version]
     lcfg = vcfg[lang]
@@ -353,8 +500,9 @@ def build_html_and_pdf(lang: str, version: str = "v2") -> None:
     html_path: Path = lcfg["html_path"]
     pdf_path: Path = lcfg["pdf_path"]
     md_text = md_path.read_text(encoding="utf-8")
-    title, meta_lines, body_html = md_to_html_body(md_text, lang, fig_dir=fig_dir)
-    appendix_html = build_appendix_html(lang)
+    title, meta_lines, body_html, body_headings = md_to_html_body(md_text, lang, fig_dir=fig_dir)
+    appendix_html, app_headings = build_appendix_html(lang, heading_offset=len(body_headings))
+    toc_html = build_toc_html(body_headings + app_headings, cfg["toc_label"])
     meta_html = "<br/>".join(format_inline(m) for m in meta_lines)
     footer_suffix = f' "{cfg["footer_suffix"]}"' if cfg.get("footer_suffix") else ""
     footer_content = f'"{lcfg["footer"]}" counter(page){footer_suffix}'
@@ -363,6 +511,7 @@ def build_html_and_pdf(lang: str, version: str = "v2") -> None:
 <html lang="{cfg['html_lang']}">
 <head>
 <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>{html.escape(title)}</title>
 <style>
   @page {{
@@ -370,14 +519,14 @@ def build_html_and_pdf(lang: str, version: str = "v2") -> None:
     margin: 15mm 16mm 16mm 16mm;
     @bottom-center {{
       content: {footer_content};
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+      font-family: {UI_FONT_STACK};
       font-size: 8pt;
       color: #6b7280;
     }}
   }}
   * {{ box-sizing: border-box; }}
   body {{
-    font-family: Georgia, "Times New Roman", "Songti SC", "STSong", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", serif;
+    font-family: {SERIF_FONT_STACK};
     color: #111827;
     background: #ffffff;
     font-size: 9.8pt;
@@ -385,13 +534,152 @@ def build_html_and_pdf(lang: str, version: str = "v2") -> None:
     margin: 0;
     padding: 0;
   }}
+  .web-topbar {{
+    display: none;
+  }}
+  @media screen {{
+    body {{
+      background: #f1f5f9;
+      padding: 0 16px 44px 16px;
+    }}
+    .web-topbar {{
+      display: flex;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      max-width: 900px;
+      margin: 0 auto 14px auto;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid #e2e8f0;
+      border-top: 0;
+      border-radius: 0 0 10px 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: {UI_FONT_STACK};
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }}
+    .web-brand {{
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #334155;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }}
+    .web-actions {{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }}
+    .nav-pill {{
+      display: inline-block;
+      font-size: 8.4pt;
+      font-weight: 600;
+      color: #0f172a;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      text-decoration: none;
+    }}
+    .nav-pill:hover {{
+      background: #e2e8f0;
+    }}
+    .toc-menu {{
+      position: relative;
+    }}
+    .toc-menu summary {{
+      list-style: none;
+      cursor: pointer;
+      font-size: 8.4pt;
+      font-weight: 600;
+      color: #0f172a;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      user-select: none;
+    }}
+    .toc-menu summary::-webkit-details-marker {{ display: none; }}
+    .toc-panel {{
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      width: 320px;
+      max-height: 70vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      z-index: 60;
+    }}
+    .toc-panel a {{
+      display: block;
+      text-decoration: none;
+      color: #1e293b;
+      padding: 4px 6px;
+      border-radius: 4px;
+      font-size: 8.4pt;
+      line-height: 1.35;
+    }}
+    .toc-panel a:hover {{
+      background: #f1f5f9;
+      color: #0072b2;
+    }}
+    .toc-panel a.toc-h2 {{
+      font-weight: 700;
+      margin-top: 3px;
+    }}
+    .toc-panel a.toc-h3 {{
+      padding-left: 16px;
+      font-size: 8pt;
+      color: #475569;
+    }}
+    .paper-shell {{
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 36px 44px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }}
+    h2, h3 {{
+      scroll-margin-top: 64px;
+    }}
+  }}
+  @media screen and (max-width: 680px) {{
+    body {{ padding: 0 8px 28px 8px; }}
+    .web-topbar {{ padding: 8px 10px; }}
+    .web-brand {{ display: none; }}
+    .paper-shell {{ padding: 20px 16px; }}
+    .toc-panel {{ left: 0; right: auto; width: 260px; }}
+  }}
+  @media print {{
+    .web-topbar {{ display: none !important; }}
+    .paper-shell {{
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }}
+  }}
   .title-block {{
     border-bottom: 1.5px solid #111827;
     padding-bottom: 10px;
     margin-bottom: 12px;
   }}
   .paper-kicker {{
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+    font-family: {UI_FONT_STACK};
     font-size: 8pt;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -400,7 +688,7 @@ def build_html_and_pdf(lang: str, version: str = "v2") -> None:
     margin-bottom: 5px;
   }}
   h1 {{
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+    font-family: {UI_FONT_STACK};
     font-size: 16pt;
     line-height: 1.28;
     margin: 0 0 8px 0;
@@ -408,7 +696,7 @@ def build_html_and_pdf(lang: str, version: str = "v2") -> None:
     font-weight: 700;
   }}
   .meta-box {{
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+    font-family: {UI_FONT_STACK};
     font-size: 8.5pt;
     line-height: 1.48;
     color: #374151;
@@ -417,9 +705,9 @@ def build_html_and_pdf(lang: str, version: str = "v2") -> None:
     padding: 6px 10px;
   }}
   h2 {{
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+    font-family: {UI_FONT_STACK};
     font-size: 11.5pt;
-    color: #0f172a;
+    color: #0f766e;
     border-bottom: 1px solid #cbd5e1;
     padding-bottom: 3px;
     margin: 15px 0 7px 0;
@@ -433,7 +721,7 @@ def build_html_and_pdf(lang: str, version: str = "v2") -> None:
     margin-top: 8px;
   }}
   h3 {{
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+    font-family: {UI_FONT_STACK};
     font-size: 10pt;
     color: #1e293b;
     margin: 11px 0 5px 0;
@@ -474,12 +762,15 @@ def build_html_and_pdf(lang: str, version: str = "v2") -> None:
   figure.academic-figure svg {{
     width: 100%;
     height: auto;
-    max-height: 192mm;
+    max-height: 205mm;
     display: block;
     margin: 0 auto;
   }}
+  figure.academic-figure svg.fig1_5d_profiles_svg {{
+    max-height: 238mm;
+  }}
   figcaption {{
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+    font-family: {UI_FONT_STACK};
     font-size: 8.2pt;
     line-height: 1.44;
     color: #374151;
@@ -491,7 +782,7 @@ def build_html_and_pdf(lang: str, version: str = "v2") -> None:
     width: 100%;
     border-collapse: collapse;
     margin: 8px 0 10px 0;
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+    font-family: {UI_FONT_STACK};
     font-size: 8.2pt;
     line-height: 1.42;
   }}
@@ -518,7 +809,7 @@ def build_html_and_pdf(lang: str, version: str = "v2") -> None:
   }}
   .stress-tag {{
     display: inline-block;
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+    font-family: {UI_FONT_STACK};
     font-size: 7pt;
     font-weight: 700;
     color: #92400e;
@@ -531,7 +822,7 @@ def build_html_and_pdf(lang: str, version: str = "v2") -> None:
     border-collapse: collapse;
     table-layout: fixed;
     margin: 4px 0 10px 0;
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+    font-family: {UI_FONT_STACK};
     font-size: 7.4pt;
     line-height: 1.38;
   }}
@@ -555,39 +846,44 @@ def build_html_and_pdf(lang: str, version: str = "v2") -> None:
 </style>
 </head>
 <body>
-  <div class="title-block">
-    <div class="paper-kicker">{html.escape(lcfg["kicker"])}</div>
-    <h1>{html.escape(title)}</h1>
-    <div class="meta-box">{meta_html}</div>
-  </div>
-  {body_html}
-  {appendix_html}
+  <nav class="web-topbar" aria-label="Document navigation">
+    <span class="web-brand">{html.escape(lcfg["kicker"])}</span>
+    <div class="web-actions">
+      {toc_html}
+      <a class="nav-pill" href="{html.escape(lcfg['alt_html'])}">{html.escape(cfg["alt_label"])}</a>
+      <a class="nav-pill" href="{html.escape(pdf_path.name)}">PDF</a>
+    </div>
+  </nav>
+  <main class="paper-shell">
+    <div class="title-block">
+      <div class="paper-kicker">{html.escape(lcfg["kicker"])}</div>
+      <h1>{html.escape(title)}</h1>
+      <div class="meta-box">{meta_html}</div>
+    </div>
+    {body_html}
+    {appendix_html}
+  </main>
 </body>
 </html>
 """
     html_path.write_text(doc_html, encoding="utf-8")
-    subprocess.run(
-        [
-            CHROME_BIN,
-            "--headless=new",
-            "--disable-gpu",
-            "--no-pdf-header-footer",
-            f"--print-to-pdf={pdf_path}",
-            html_path.as_uri(),
-        ],
-        check=True,
-    )
+    if html_only:
+        print(f"Wrote {html_path} ({html_path.stat().st_size:,} bytes, html-only)")
+        return
+    render_pdf_via_chrome(html_path, pdf_path, chrome_bin=chrome_bin)
     print(f"Wrote {html_path} and {pdf_path} ({pdf_path.stat().st_size:,} bytes)")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Render academic working-paper PDF (EN/ZH).")
+    parser = argparse.ArgumentParser(description="Render academic working-paper HTML/PDF (EN/ZH).")
     parser.add_argument("--lang", choices=["en", "zh", "both"], default="both")
     parser.add_argument("--version", choices=["v1", "v2"], default="v2")
+    parser.add_argument("--chrome-bin", default=None, help="Path to Chrome/Chromium/Edge binary")
+    parser.add_argument("--html-only", action="store_true", help="Write HTML without invoking Chrome PDF export")
     args = parser.parse_args()
     langs = ["en", "zh"] if args.lang == "both" else [args.lang]
     for lang in langs:
-        build_html_and_pdf(lang, version=args.version)
+        build_html_and_pdf(lang, version=args.version, chrome_bin=args.chrome_bin, html_only=args.html_only)
 
 
 if __name__ == "__main__":

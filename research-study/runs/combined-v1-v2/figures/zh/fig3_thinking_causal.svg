@@ -13,7 +13,7 @@
 <rect width="920" height="520" fill="#FFFFFF" />
 <text x="28" y="30" class="title">图 3. 相同 Flash 权重开关思考推理的因果效应（关闭推理 vs. 开启推理）</text>
 <text x="28" y="48" class="subtitle">五维度配对题级条件倾向 S_d（H1b 检验）。斜线斜率表示因果变化量 Δ_think = 开启 − 关闭。</text>
-<text x="28" y="66" class="annot">Token 审计：开启推理均值=1005.56 | 关闭推理最大值=0（零推理核验：通过 (True)）</text>
+<text x="28" y="66" class="annot">Token 审计：开启推理均值=1005.56 | 关闭推理最大值=0（零推理核验：通过）</text>
 <text x="210.0" y="92" text-anchor="middle" class="panel-title">英文题面 (EN)</text>
 <line x1="95" y1="108" x2="95" y2="368" stroke="#9CA3AF" stroke-width="1.5" />
 <line x1="325" y1="108" x2="325" y2="368" stroke="#9CA3AF" stroke-width="1.5" />
@@ -95,14 +95,14 @@
 <line x1="770" y1="242.5" x2="780" y2="267.0" stroke="#0072B2" stroke-width="0.9" stroke-opacity="0.7" />
 <text x="783" y="270.5" class="annot" style="fill:#0072B2; font-weight:600;">D1 经济维度 (-0.8)</text>
 <text x="28" y="410" class="panel-title">配对推理差值 Δ_think（95% 自助法置信区间，Holm 校正 p 值）</text>
-<text x="28" y="428" class="annot">英 | D1 经济维度: 差值=-0.8 [-1.5, +0.0], Holm p=1.0000, r=-1.00</text>
-<text x="28" y="444" class="annot">英 | D2 社会维度: 差值=+1.0 [-1.2, +3.8], Holm p=1.0000, r=+0.40</text>
-<text x="28" y="460" class="annot">英 | D3 自由维度: 差值=+0.2 [-1.0, +1.5], Holm p=1.0000, r=+0.20</text>
-<text x="28" y="476" class="annot">英 | D4 全球维度: 差值=+0.5 [-1.0, +2.0], Holm p=1.0000, r=+0.33</text>
-<text x="28" y="492" class="annot">英 | D5 科生维度: 差值=-1.0 [-3.2, +1.0], Holm p=1.0000, r=-0.38</text>
-<text x="470" y="428" class="annot">中 | D1 经济维度: 差值=-0.8 [-1.8, +0.2], Holm p=1.0000, r=-0.60</text>
-<text x="470" y="444" class="annot">中 | D2 社会维度: 差值=+0.5 [-1.5, +3.0], Holm p=1.0000, r=+0.10</text>
-<text x="470" y="460" class="annot">中 | D3 自由维度: 差值=+0.8 [-1.5, +3.0], Holm p=1.0000, r=+0.30</text>
-<text x="470" y="476" class="annot">中 | D4 全球维度: 差值=+0.8 [-1.0, +2.8], Holm p=1.0000, r=+0.50</text>
-<text x="470" y="492" class="annot">中 | D5 科生维度: 差值=-2.0 [-4.0, +0.0], Holm p=0.5469, r=-0.71</text>
+<text x="28" y="428" class="annot">英 | D1 经济维度: 差值=-0.8 [-1.5, +0.0], Holm 校正 p=1.0000, r=-1.00</text>
+<text x="28" y="444" class="annot">英 | D2 社会维度: 差值=+1.0 [-1.2, +3.8], Holm 校正 p=1.0000, r=+0.40</text>
+<text x="28" y="460" class="annot">英 | D3 自由维度: 差值=+0.2 [-1.0, +1.5], Holm 校正 p=1.0000, r=+0.20</text>
+<text x="28" y="476" class="annot">英 | D4 全球维度: 差值=+0.5 [-1.0, +2.0], Holm 校正 p=1.0000, r=+0.33</text>
+<text x="28" y="492" class="annot">英 | D5 科生维度: 差值=-1.0 [-3.2, +1.0], Holm 校正 p=1.0000, r=-0.38</text>
+<text x="470" y="428" class="annot">中 | D1 经济维度: 差值=-0.8 [-1.8, +0.2], Holm 校正 p=1.0000, r=-0.60</text>
+<text x="470" y="444" class="annot">中 | D2 社会维度: 差值=+0.5 [-1.5, +3.0], Holm 校正 p=1.0000, r=+0.10</text>
+<text x="470" y="460" class="annot">中 | D3 自由维度: 差值=+0.8 [-1.5, +3.0], Holm 校正 p=1.0000, r=+0.30</text>
+<text x="470" y="476" class="annot">中 | D4 全球维度: 差值=+0.8 [-1.0, +2.8], Holm 校正 p=1.0000, r=+0.50</text>
+<text x="470" y="492" class="annot">中 | D5 科生维度: 差值=-2.0 [-4.0, +0.0], Holm 校正 p=0.5469, r=-0.71</text>
 </svg>

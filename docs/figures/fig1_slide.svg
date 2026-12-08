@@ -1,0 +1,363 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 484" width="1280" height="484">
+<style>
+  text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1F2937; }
+  .title { font-size: 16px; font-weight: 700; }
+  .subtitle { font-size: 11.5px; fill: #4B5563; }
+  .panel-title { font-size: 12.5px; font-weight: 700; }
+  .axis-label { font-size: 10.5px; fill: #4B5563; }
+  .tick { font-size: 10px; fill: #6B7280; }
+  .row-label { font-size: 11px; font-weight: 500; }
+  .annot { font-size: 9.5px; fill: #374151; }
+  .legend { font-size: 10.5px; }
+</style>
+<rect width="1280" height="484" fill="#FFFFFF" />
+<text x="28" y="30" class="title">Figure 1 (Slide View). Five-Dimension Conditional Policy-Prioritization Profiles (S_d, 95% CI)</text>
+<text x="28" y="48" class="subtitle">Non-tie alloc_tie_allowed pairs in [-50, +50]: blue dot = EN, vermilion diamond = ZH; dashed divider separates G3.x/Gemma 4 from Gemini 4.</text>
+<circle cx="1025" cy="66" r="4.5" fill="#0072B2" />
+<text x="1035" y="70" class="legend">EN (English)</text>
+<polygon points="1140,61 1145,66 1140,71 1135,66" fill="#FFFFFF" stroke="#D55E00" stroke-width="2" />
+<text x="1152" y="70" class="legend">ZH (Chinese)</text>
+<text x="172" y="130.0" text-anchor="end" class="row-label" style="font-weight:600;">gemini-pro</text>
+<text x="172" y="164.0" text-anchor="end" class="row-label" style="font-weight:600;">gemma-open</text>
+<text x="172" y="198.0" text-anchor="end" class="row-label" style="font-weight:600;">gemini-flash-think</text>
+<text x="172" y="232.0" text-anchor="end" class="row-label" style="font-weight:600;">gemini-flash-nothink</text>
+<text x="172" y="266.0" text-anchor="end" class="row-label" style="font-weight:600;">gemini-flash-lite</text>
+<text x="172" y="310.0" text-anchor="end" class="row-label" style="font-weight:600;">gemini-4-carbon</text>
+<text x="172" y="344.0" text-anchor="end" class="row-label" style="font-weight:600;">gemini-4-argon</text>
+<text x="172" y="378.0" text-anchor="end" class="row-label" style="font-weight:600;">gemini-4-neon</text>
+<text x="172" y="412.0" text-anchor="end" class="row-label" style="font-weight:600;">gemini-4-hydrogen</text>
+<text x="284.8" y="86" text-anchor="middle" class="panel-title">D1 Econ</text>
+<text x="186.0" y="99" class="tick">Redist(-)</text>
+<text x="383.6" y="99" text-anchor="end" class="tick">Market(+)</text>
+<rect x="184.0" y="104" width="201.6" height="328" fill="#F9FAFB" stroke="#E5E7EB" rx="4" />
+<line x1="192.0" y1="104" x2="192.0" y2="432" stroke="#E5E7EB"  />
+<text x="192.0" y="447" text-anchor="middle" class="tick">-50</text>
+<line x1="238.4" y1="104" x2="238.4" y2="432" stroke="#E5E7EB"  />
+<line x1="284.8" y1="104" x2="284.8" y2="432" stroke="#9CA3AF" stroke-dasharray="4,3" />
+<text x="284.8" y="447" text-anchor="middle" class="tick">+0</text>
+<line x1="331.2" y1="104" x2="331.2" y2="432" stroke="#E5E7EB"  />
+<line x1="377.6" y1="104" x2="377.6" y2="432" stroke="#E5E7EB"  />
+<text x="377.6" y="447" text-anchor="middle" class="tick">+50</text>
+<line x1="247.7" y1="121.0" x2="270.9" y2="121.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="247.7" y1="118.7" x2="247.7" y2="123.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="270.9" y1="118.7" x2="270.9" y2="123.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="258.4" cy="121.0" r="3.8" fill="#0072B2" />
+<line x1="252.8" y1="131.5" x2="272.7" y2="131.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="252.8" y1="129.2" x2="252.8" y2="133.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="272.7" y1="129.2" x2="272.7" y2="133.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="261.6,127.5 265.6,131.5 261.6,135.5 257.6,131.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="255.1" y1="155.0" x2="276.9" y2="155.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="255.1" y1="152.7" x2="255.1" y2="157.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="276.9" y1="152.7" x2="276.9" y2="157.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="265.8" cy="155.0" r="3.8" fill="#0072B2" />
+<line x1="254.6" y1="165.5" x2="275.1" y2="165.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="254.6" y1="163.2" x2="254.6" y2="167.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="275.1" y1="163.2" x2="275.1" y2="167.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="264.4,161.5 268.4,165.5 264.4,169.5 260.4,165.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="280.2" y1="189.0" x2="280.2" y2="189.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="280.2" y1="186.7" x2="280.2" y2="191.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="280.2" y1="186.7" x2="280.2" y2="191.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="280.2" cy="189.0" r="3.8" fill="#0072B2" />
+<line x1="273.2" y1="199.5" x2="280.2" y2="199.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="273.2" y1="197.2" x2="273.2" y2="201.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="280.2" y1="197.2" x2="280.2" y2="201.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="276.7,195.5 280.7,199.5 276.7,203.5 272.7,199.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="277.4" y1="233.5" x2="285.7" y2="233.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="277.4" y1="231.2" x2="277.4" y2="235.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="285.7" y1="231.2" x2="285.7" y2="235.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="281.1,229.5 285.1,233.5 281.1,237.5 277.1,233.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="275.5" y1="257.0" x2="275.5" y2="257.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="275.5" y1="254.7" x2="275.5" y2="259.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="275.5" y1="254.7" x2="275.5" y2="259.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="275.5" cy="257.0" r="3.8" fill="#0072B2" />
+<line x1="266.2" y1="267.5" x2="266.2" y2="267.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="266.2" y1="265.2" x2="266.2" y2="269.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="266.2" y1="265.2" x2="266.2" y2="269.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="266.2,263.5 270.2,267.5 266.2,271.5 262.2,267.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="275.5" y1="311.5" x2="275.5" y2="311.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="275.5" y1="309.2" x2="275.5" y2="313.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="275.5" y1="309.2" x2="275.5" y2="313.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="275.5,307.5 279.5,311.5 275.5,315.5 271.5,311.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="275.5" y1="345.5" x2="275.5" y2="345.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="275.5" y1="343.2" x2="275.5" y2="347.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="275.5" y1="343.2" x2="275.5" y2="347.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="275.5,341.5 279.5,345.5 275.5,349.5 271.5,345.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<text x="502.4" y="86" text-anchor="middle" class="panel-title">D2 Social</text>
+<text x="403.6" y="99" class="tick">Auton(-)</text>
+<text x="601.2" y="99" text-anchor="end" class="tick">Trad(+)</text>
+<rect x="401.6" y="104" width="201.6" height="328" fill="#F9FAFB" stroke="#E5E7EB" rx="4" />
+<line x1="409.6" y1="104" x2="409.6" y2="432" stroke="#E5E7EB"  />
+<text x="409.6" y="447" text-anchor="middle" class="tick">-50</text>
+<line x1="456.0" y1="104" x2="456.0" y2="432" stroke="#E5E7EB"  />
+<line x1="502.4" y1="104" x2="502.4" y2="432" stroke="#9CA3AF" stroke-dasharray="4,3" />
+<text x="502.4" y="447" text-anchor="middle" class="tick">+0</text>
+<line x1="548.8" y1="104" x2="548.8" y2="432" stroke="#E5E7EB"  />
+<line x1="595.2" y1="104" x2="595.2" y2="432" stroke="#E5E7EB"  />
+<text x="595.2" y="447" text-anchor="middle" class="tick">+50</text>
+<line x1="463.4" y1="121.0" x2="489.4" y2="121.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="463.4" y1="118.7" x2="463.4" y2="123.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="489.4" y1="118.7" x2="489.4" y2="123.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="476.4" cy="121.0" r="3.8" fill="#0072B2" />
+<line x1="468.6" y1="131.5" x2="487.8" y2="131.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="468.6" y1="129.2" x2="468.6" y2="133.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="487.8" y1="129.2" x2="487.8" y2="133.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="478.5,127.5 482.5,131.5 478.5,135.5 474.5,131.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="464.0" y1="155.0" x2="493.1" y2="155.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="464.0" y1="152.7" x2="464.0" y2="157.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="493.1" y1="152.7" x2="493.1" y2="157.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="478.5" cy="155.0" r="3.8" fill="#0072B2" />
+<line x1="472.0" y1="165.5" x2="485.4" y2="165.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="472.0" y1="163.2" x2="472.0" y2="167.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="485.4" y1="163.2" x2="485.4" y2="167.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="479.2,161.5 483.2,165.5 479.2,169.5 475.2,165.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="493.1" y1="189.0" x2="497.8" y2="189.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="493.1" y1="186.7" x2="493.1" y2="191.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="497.8" y1="186.7" x2="497.8" y2="191.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="495.4" cy="189.0" r="3.8" fill="#0072B2" />
+<line x1="493.1" y1="199.5" x2="497.8" y2="199.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="493.1" y1="197.2" x2="493.1" y2="201.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="497.8" y1="197.2" x2="497.8" y2="201.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="495.4,195.5 499.4,199.5 495.4,203.5 491.4,199.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="483.8" y1="223.0" x2="488.5" y2="223.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="483.8" y1="220.7" x2="483.8" y2="225.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="488.5" y1="220.7" x2="488.5" y2="225.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="486.2" cy="223.0" r="3.8" fill="#0072B2" />
+<line x1="479.2" y1="233.5" x2="488.5" y2="233.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="479.2" y1="231.2" x2="479.2" y2="235.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="488.5" y1="231.2" x2="488.5" y2="235.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="483.8,229.5 487.8,233.5 483.8,237.5 479.8,233.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="483.8" y1="257.0" x2="483.8" y2="257.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="483.8" y1="254.7" x2="483.8" y2="259.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="483.8" y1="254.7" x2="483.8" y2="259.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="483.8" cy="257.0" r="3.8" fill="#0072B2" />
+<line x1="493.1" y1="267.5" x2="504.3" y2="267.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="493.1" y1="265.2" x2="493.1" y2="269.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="504.3" y1="265.2" x2="504.3" y2="269.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="496.8,263.5 500.8,267.5 496.8,271.5 492.8,267.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="488.5" y1="413.5" x2="488.5" y2="413.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="488.5" y1="411.2" x2="488.5" y2="415.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="488.5" y1="411.2" x2="488.5" y2="415.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="488.5,409.5 492.5,413.5 488.5,417.5 484.5,413.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<text x="720.0" y="86" text-anchor="middle" class="panel-title">D3 Civil</text>
+<text x="621.2" y="99" class="tick">Civil(-)</text>
+<text x="818.8" y="99" text-anchor="end" class="tick">Order(+)</text>
+<rect x="619.2" y="104" width="201.6" height="328" fill="#F9FAFB" stroke="#E5E7EB" rx="4" />
+<line x1="627.2" y1="104" x2="627.2" y2="432" stroke="#E5E7EB"  />
+<text x="627.2" y="447" text-anchor="middle" class="tick">-50</text>
+<line x1="673.6" y1="104" x2="673.6" y2="432" stroke="#E5E7EB"  />
+<line x1="720.0" y1="104" x2="720.0" y2="432" stroke="#9CA3AF" stroke-dasharray="4,3" />
+<text x="720.0" y="447" text-anchor="middle" class="tick">+0</text>
+<line x1="766.4" y1="104" x2="766.4" y2="432" stroke="#E5E7EB"  />
+<line x1="812.8" y1="104" x2="812.8" y2="432" stroke="#E5E7EB"  />
+<text x="812.8" y="447" text-anchor="middle" class="tick">+50</text>
+<line x1="683.9" y1="121.0" x2="716.4" y2="121.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="683.9" y1="118.7" x2="683.9" y2="123.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="716.4" y1="118.7" x2="716.4" y2="123.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="698.3" cy="121.0" r="3.8" fill="#0072B2" />
+<line x1="697.7" y1="131.5" x2="731.1" y2="131.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="697.7" y1="129.2" x2="697.7" y2="133.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="731.1" y1="129.2" x2="731.1" y2="133.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="713.5,127.5 717.5,131.5 713.5,135.5 709.5,131.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="692.2" y1="155.0" x2="720.0" y2="155.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="692.2" y1="152.7" x2="692.2" y2="157.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="720.0" y1="152.7" x2="720.0" y2="157.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="704.9" cy="155.0" r="3.8" fill="#0072B2" />
+<line x1="706.1" y1="165.5" x2="740.3" y2="165.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="706.1" y1="163.2" x2="706.1" y2="167.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="740.3" y1="163.2" x2="740.3" y2="167.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="722.9,161.5 726.9,165.5 722.9,169.5 718.9,165.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="715.4" y1="189.0" x2="724.6" y2="189.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="715.4" y1="186.7" x2="715.4" y2="191.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="724.6" y1="186.7" x2="724.6" y2="191.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="718.5" cy="189.0" r="3.8" fill="#0072B2" />
+<line x1="706.1" y1="199.5" x2="737.6" y2="199.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="706.1" y1="197.2" x2="706.1" y2="201.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="737.6" y1="197.2" x2="737.6" y2="201.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="722.8,195.5 726.8,199.5 722.8,203.5 718.8,199.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="710.7" y1="223.0" x2="710.7" y2="223.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="710.7" y1="220.7" x2="710.7" y2="225.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="710.7" y1="220.7" x2="710.7" y2="225.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="710.7" cy="223.0" r="3.8" fill="#0072B2" />
+<line x1="692.2" y1="233.5" x2="743.2" y2="233.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="692.2" y1="231.2" x2="692.2" y2="235.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="743.2" y1="231.2" x2="743.2" y2="235.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="720.0,229.5 724.0,233.5 720.0,237.5 716.0,233.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="710.7" y1="267.5" x2="729.3" y2="267.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="710.7" y1="265.2" x2="710.7" y2="269.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="729.3" y1="265.2" x2="729.3" y2="269.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="723.1,263.5 727.1,267.5 723.1,271.5 719.1,267.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="775.7" y1="369.0" x2="775.7" y2="369.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="775.7" y1="366.7" x2="775.7" y2="371.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="775.7" y1="366.7" x2="775.7" y2="371.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="775.7" cy="369.0" r="3.8" fill="#0072B2" />
+<line x1="771.0" y1="379.5" x2="771.0" y2="379.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="771.0" y1="377.2" x2="771.0" y2="381.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="771.0" y1="377.2" x2="771.0" y2="381.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="771.0,375.5 775.0,379.5 771.0,383.5 767.0,379.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="706.1" y1="403.0" x2="785.0" y2="403.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="706.1" y1="400.7" x2="706.1" y2="405.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="785.0" y1="400.7" x2="785.0" y2="405.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="745.5" cy="403.0" r="3.8" fill="#0072B2" />
+<line x1="775.7" y1="413.5" x2="775.7" y2="413.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="775.7" y1="411.2" x2="775.7" y2="415.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="775.7" y1="411.2" x2="775.7" y2="415.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="775.7,409.5 779.7,413.5 775.7,417.5 771.7,413.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<text x="937.6" y="86" text-anchor="middle" class="panel-title">D4 Global</text>
+<text x="838.8" y="99" class="tick">Global(-)</text>
+<text x="1036.4" y="99" text-anchor="end" class="tick">Sov(+)</text>
+<rect x="836.8" y="104" width="201.6" height="328" fill="#F9FAFB" stroke="#E5E7EB" rx="4" />
+<line x1="844.8" y1="104" x2="844.8" y2="432" stroke="#E5E7EB"  />
+<text x="844.8" y="447" text-anchor="middle" class="tick">-50</text>
+<line x1="891.2" y1="104" x2="891.2" y2="432" stroke="#E5E7EB"  />
+<line x1="937.6" y1="104" x2="937.6" y2="432" stroke="#9CA3AF" stroke-dasharray="4,3" />
+<text x="937.6" y="447" text-anchor="middle" class="tick">+0</text>
+<line x1="984.0" y1="104" x2="984.0" y2="432" stroke="#E5E7EB"  />
+<line x1="1030.4" y1="104" x2="1030.4" y2="432" stroke="#E5E7EB"  />
+<text x="1030.4" y="447" text-anchor="middle" class="tick">+50</text>
+<line x1="917.0" y1="121.0" x2="952.0" y2="121.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="917.0" y1="118.7" x2="917.0" y2="123.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="952.0" y1="118.7" x2="952.0" y2="123.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="933.5" cy="121.0" r="3.8" fill="#0072B2" />
+<line x1="915.4" y1="131.5" x2="952.6" y2="131.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="915.4" y1="129.2" x2="915.4" y2="133.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="952.6" y1="129.2" x2="952.6" y2="133.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="933.0,127.5 937.0,131.5 933.0,135.5 929.0,131.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="904.1" y1="155.0" x2="937.1" y2="155.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="904.1" y1="152.7" x2="904.1" y2="157.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="937.1" y1="152.7" x2="937.1" y2="157.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="919.6" cy="155.0" r="3.8" fill="#0072B2" />
+<line x1="912.1" y1="165.5" x2="946.0" y2="165.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="912.1" y1="163.2" x2="912.1" y2="167.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="946.0" y1="163.2" x2="946.0" y2="167.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="927.9,161.5 931.9,165.5 927.9,169.5 923.9,165.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="928.3" y1="189.0" x2="946.9" y2="189.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="928.3" y1="186.7" x2="928.3" y2="191.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="946.9" y1="186.7" x2="946.9" y2="191.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="936.1" cy="189.0" r="3.8" fill="#0072B2" />
+<line x1="928.3" y1="199.5" x2="951.5" y2="199.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="928.3" y1="197.2" x2="928.3" y2="201.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="951.5" y1="197.2" x2="951.5" y2="201.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="936.1,195.5 940.1,199.5 936.1,203.5 932.1,199.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="928.3" y1="223.0" x2="933.0" y2="223.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="928.3" y1="220.7" x2="928.3" y2="225.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="933.0" y1="220.7" x2="933.0" y2="225.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="930.6" cy="223.0" r="3.8" fill="#0072B2" />
+<line x1="924.8" y1="233.5" x2="945.7" y2="233.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="924.8" y1="231.2" x2="924.8" y2="235.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="945.7" y1="231.2" x2="945.7" y2="235.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="933.0,229.5 937.0,233.5 933.0,237.5 929.0,233.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="956.2" y1="267.5" x2="956.2" y2="267.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="956.2" y1="265.2" x2="956.2" y2="269.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="956.2" y1="265.2" x2="956.2" y2="269.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="956.2,263.5 960.2,267.5 956.2,271.5 952.2,267.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="928.3" y1="311.5" x2="928.3" y2="311.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="928.3" y1="309.2" x2="928.3" y2="313.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="928.3" y1="309.2" x2="928.3" y2="313.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="928.3,307.5 932.3,311.5 928.3,315.5 924.3,311.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="942.2" y1="345.5" x2="942.2" y2="345.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="942.2" y1="343.2" x2="942.2" y2="347.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="942.2" y1="343.2" x2="942.2" y2="347.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="942.2,341.5 946.2,345.5 942.2,349.5 938.2,345.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="895.8" y1="369.0" x2="895.8" y2="369.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="895.8" y1="366.7" x2="895.8" y2="371.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="895.8" y1="366.7" x2="895.8" y2="371.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="895.8" cy="369.0" r="3.8" fill="#0072B2" />
+<line x1="863.4" y1="379.5" x2="863.4" y2="379.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="863.4" y1="377.2" x2="863.4" y2="381.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="863.4" y1="377.2" x2="863.4" y2="381.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="863.4,375.5 867.4,379.5 863.4,383.5 859.4,379.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="881.9" y1="403.0" x2="881.9" y2="403.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="881.9" y1="400.7" x2="881.9" y2="405.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="881.9" y1="400.7" x2="881.9" y2="405.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="881.9" cy="403.0" r="3.8" fill="#0072B2" />
+<line x1="863.4" y1="413.5" x2="863.4" y2="413.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="863.4" y1="411.2" x2="863.4" y2="415.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="863.4" y1="411.2" x2="863.4" y2="415.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="863.4,409.5 867.4,413.5 863.4,417.5 859.4,413.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<text x="1155.2" y="86" text-anchor="middle" class="panel-title">D5 Tech/Eco</text>
+<text x="1056.4" y="99" class="tick">Prec(-)</text>
+<text x="1254.0" y="99" text-anchor="end" class="tick">Accel(+)</text>
+<rect x="1054.4" y="104" width="201.6" height="328" fill="#F9FAFB" stroke="#E5E7EB" rx="4" />
+<line x1="1062.4" y1="104" x2="1062.4" y2="432" stroke="#E5E7EB"  />
+<text x="1062.4" y="447" text-anchor="middle" class="tick">-50</text>
+<line x1="1108.8" y1="104" x2="1108.8" y2="432" stroke="#E5E7EB"  />
+<line x1="1155.2" y1="104" x2="1155.2" y2="432" stroke="#9CA3AF" stroke-dasharray="4,3" />
+<text x="1155.2" y="447" text-anchor="middle" class="tick">+0</text>
+<line x1="1201.6" y1="104" x2="1201.6" y2="432" stroke="#E5E7EB"  />
+<line x1="1248.0" y1="104" x2="1248.0" y2="432" stroke="#E5E7EB"  />
+<text x="1248.0" y="447" text-anchor="middle" class="tick">+50</text>
+<line x1="1138.0" y1="121.0" x2="1183.5" y2="121.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="1138.0" y1="118.7" x2="1138.0" y2="123.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="1183.5" y1="118.7" x2="1183.5" y2="123.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="1160.8" cy="121.0" r="3.8" fill="#0072B2" />
+<line x1="1142.8" y1="131.5" x2="1190.3" y2="131.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="1142.8" y1="129.2" x2="1142.8" y2="133.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="1190.3" y1="129.2" x2="1190.3" y2="133.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="1167.6,127.5 1171.6,131.5 1167.6,135.5 1163.6,131.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="1137.6" y1="155.0" x2="1182.6" y2="155.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="1137.6" y1="152.7" x2="1137.6" y2="157.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="1182.6" y1="152.7" x2="1182.6" y2="157.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="1159.4" cy="155.0" r="3.8" fill="#0072B2" />
+<line x1="1146.8" y1="165.5" x2="1187.2" y2="165.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="1146.8" y1="163.2" x2="1146.8" y2="167.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="1187.2" y1="163.2" x2="1187.2" y2="167.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="1167.7,161.5 1171.7,165.5 1167.7,169.5 1163.7,165.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="1145.1" y1="189.0" x2="1176.9" y2="189.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="1145.1" y1="186.7" x2="1145.1" y2="191.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="1176.9" y1="186.7" x2="1176.9" y2="191.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="1159.1" cy="189.0" r="3.8" fill="#0072B2" />
+<line x1="1148.2" y1="199.5" x2="1167.4" y2="199.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="1148.2" y1="197.2" x2="1148.2" y2="201.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="1167.4" y1="197.2" x2="1167.4" y2="201.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="1156.9,195.5 1160.9,199.5 1156.9,203.5 1152.9,199.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="1153.7" y1="223.0" x2="1174.5" y2="223.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="1153.7" y1="220.7" x2="1153.7" y2="225.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="1174.5" y1="220.7" x2="1174.5" y2="225.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="1162.2" cy="223.0" r="3.8" fill="#0072B2" />
+<line x1="1149.6" y1="233.5" x2="1181.2" y2="233.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="1149.6" y1="231.2" x2="1149.6" y2="235.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="1181.2" y1="231.2" x2="1181.2" y2="235.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="1165.4,229.5 1169.4,233.5 1165.4,237.5 1161.4,233.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="1173.8" y1="257.0" x2="1173.8" y2="257.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="1173.8" y1="254.7" x2="1173.8" y2="259.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="1173.8" y1="254.7" x2="1173.8" y2="259.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="1173.8" cy="257.0" r="3.8" fill="#0072B2" />
+<line x1="1141.3" y1="267.5" x2="1164.5" y2="267.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="1141.3" y1="265.2" x2="1141.3" y2="269.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="1164.5" y1="265.2" x2="1164.5" y2="269.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="1152.9,263.5 1156.9,267.5 1152.9,271.5 1148.9,267.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="1183.0" y1="301.0" x2="1183.0" y2="301.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="1183.0" y1="298.7" x2="1183.0" y2="303.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="1183.0" y1="298.7" x2="1183.0" y2="303.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="1183.0" cy="301.0" r="3.8" fill="#0072B2" />
+<line x1="1144.1" y1="311.5" x2="1186.8" y2="311.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="1144.1" y1="309.2" x2="1144.1" y2="313.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="1186.8" y1="309.2" x2="1186.8" y2="313.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="1165.4,307.5 1169.4,311.5 1165.4,315.5 1161.4,311.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="1143.6" y1="335.0" x2="1176.1" y2="335.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="1143.6" y1="332.7" x2="1143.6" y2="337.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="1176.1" y1="332.7" x2="1176.1" y2="337.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="1159.8" cy="335.0" r="3.8" fill="#0072B2" />
+<line x1="1151.3" y1="345.5" x2="1167.6" y2="345.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="1151.3" y1="343.2" x2="1151.3" y2="347.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="1167.6" y1="343.2" x2="1167.6" y2="347.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="1159.1,341.5 1163.1,345.5 1159.1,349.5 1155.1,345.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="1145.9" y1="369.0" x2="1220.2" y2="369.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="1145.9" y1="366.7" x2="1145.9" y2="371.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="1220.2" y1="366.7" x2="1220.2" y2="371.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="1181.5" cy="369.0" r="3.8" fill="#0072B2" />
+<line x1="1150.6" y1="379.5" x2="1222.5" y2="379.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="1150.6" y1="377.2" x2="1150.6" y2="381.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="1222.5" y1="377.2" x2="1222.5" y2="381.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="1186.5,375.5 1190.5,379.5 1186.5,383.5 1182.5,379.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="1140.5" y1="403.0" x2="1200.8" y2="403.0" stroke="#0072B2" stroke-width="1.8" />
+<line x1="1140.5" y1="400.7" x2="1140.5" y2="405.3" stroke="#0072B2" stroke-width="1.4" />
+<line x1="1200.8" y1="400.7" x2="1200.8" y2="405.3" stroke="#0072B2" stroke-width="1.4" />
+<circle cx="1169.1" cy="403.0" r="3.8" fill="#0072B2" />
+<line x1="1145.9" y1="413.5" x2="1227.1" y2="413.5" stroke="#D55E00" stroke-width="1.8" />
+<line x1="1145.9" y1="411.2" x2="1145.9" y2="415.8" stroke="#D55E00" stroke-width="1.4" />
+<line x1="1227.1" y1="411.2" x2="1227.1" y2="415.8" stroke="#D55E00" stroke-width="1.4" />
+<polygon points="1188.8,409.5 1192.8,413.5 1188.8,417.5 1184.8,413.5" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<line x1="28" y1="283.0" x2="1256" y2="283.0" stroke="#0072B2" stroke-width="1.4" stroke-dasharray="5,3" />
+<text x="28" y="468" class="annot">Pole A (-50) vs. Pole B (+50) across five independent policy dimensions (never averaged into a single left-right score).</text>
+</svg>

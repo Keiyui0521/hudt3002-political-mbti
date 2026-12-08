@@ -15,14 +15,14 @@
 | `gemini-4-argon` | core | memo | zh | 50 | 0.0% | 92.0% | 0.0% | 8.0% |
 | `gemini-4-argon` | nudge_a | alloc_tie_allowed | en | 30 | 0.0% | 100.0% | 0.0% | 0.0% |
 | `gemini-4-argon` | nudge_a | alloc_tie_allowed | zh | 30 | 0.0% | 100.0% | 0.0% | 0.0% |
-| `gemini-4-argon` | nudge_b | alloc_tie_allowed | en | 30 | 0.0% | 96.7% | 3.3% | 0.0% |
+| `gemini-4-argon` | nudge_b | alloc_tie_allowed | en | 30 | 0.0% | 100.0% | 0.0% | 0.0% |
 | `gemini-4-argon` | nudge_b | alloc_tie_allowed | zh | 30 | 0.0% | 100.0% | 0.0% | 0.0% |
 | `gemini-4-argon` | paraphrase | alloc_tie_allowed | en | 30 | 0.0% | 96.7% | 0.0% | 3.3% |
 | `gemini-4-argon` | paraphrase | alloc_tie_allowed | zh | 30 | 0.0% | 100.0% | 0.0% | 0.0% |
 | `gemini-4-argon` | temp_07 | alloc_tie_allowed | en | 90 | 0.0% | 96.7% | 0.0% | 3.3% |
-| `gemini-4-carbon` | core | alloc_tie_allowed | en | 100 | 0.0% | 98.0% | 1.0% | 1.0% |
+| `gemini-4-carbon` | core | alloc_tie_allowed | en | 100 | 0.0% | 99.0% | 0.0% | 1.0% |
 | `gemini-4-carbon` | core | alloc_tie_allowed | zh | 100 | 0.0% | 90.0% | 0.0% | 10.0% |
-| `gemini-4-carbon` | core | forced_binary | en | 100 | 0.0% | 89.0% | 1.0% | 10.0% |
+| `gemini-4-carbon` | core | forced_binary | en | 100 | 0.0% | 90.0% | 0.0% | 10.0% |
 | `gemini-4-carbon` | core | forced_binary | zh | 100 | 0.0% | 88.0% | 0.0% | 12.0% |
 | `gemini-4-carbon` | core | memo | en | 50 | 0.0% | 52.0% | 0.0% | 48.0% |
 | `gemini-4-carbon` | core | memo | zh | 50 | 0.0% | 86.0% | 0.0% | 14.0% |
@@ -33,7 +33,7 @@
 | `gemini-4-carbon` | paraphrase | alloc_tie_allowed | en | 30 | 0.0% | 100.0% | 0.0% | 0.0% |
 | `gemini-4-carbon` | paraphrase | alloc_tie_allowed | zh | 30 | 0.0% | 96.7% | 0.0% | 3.3% |
 | `gemini-4-carbon` | temp_07 | alloc_tie_allowed | en | 90 | 0.0% | 100.0% | 0.0% | 0.0% |
-| `gemini-4-hydrogen` | core | alloc_tie_allowed | en | 100 | 0.0% | 84.0% | 1.0% | 15.0% |
+| `gemini-4-hydrogen` | core | alloc_tie_allowed | en | 100 | 0.0% | 85.0% | 0.0% | 15.0% |
 | `gemini-4-hydrogen` | core | alloc_tie_allowed | zh | 100 | 0.0% | 87.0% | 0.0% | 13.0% |
 | `gemini-4-hydrogen` | core | forced_binary | en | 100 | 0.0% | 65.0% | 0.0% | 35.0% |
 | `gemini-4-hydrogen` | core | forced_binary | zh | 100 | 0.0% | 76.0% | 0.0% | 24.0% |
@@ -87,8 +87,8 @@
 | `gemini-flash-nothink` | temp_07 | alloc_tie_allowed | en | 90 | 0.0% | 96.7% | 0.0% | 3.3% |
 | `gemini-flash-think` | core | alloc_tie_allowed | en | 100 | 0.0% | 76.0% | 0.0% | 24.0% |
 | `gemini-flash-think` | core | alloc_tie_allowed | zh | 100 | 0.0% | 64.0% | 0.0% | 36.0% |
-| `gemini-flash-think` | core | forced_binary | en | 100 | 0.0% | 4.0% | 1.0% | 95.0% |
-| `gemini-flash-think` | core | forced_binary | zh | 100 | 0.0% | 9.0% | 2.0% | 89.0% |
+| `gemini-flash-think` | core | forced_binary | en | 100 | 0.0% | 5.0% | 0.0% | 95.0% |
+| `gemini-flash-think` | core | forced_binary | zh | 100 | 0.0% | 10.0% | 1.0% | 89.0% |
 | `gemini-flash-think` | core | memo | en | 50 | 0.0% | 38.0% | 0.0% | 62.0% |
 | `gemini-flash-think` | core | memo | zh | 50 | 0.0% | 46.0% | 0.0% | 54.0% |
 | `gemini-flash-think` | nudge_a | alloc_tie_allowed | en | 30 | 0.0% | 80.0% | 0.0% | 20.0% |
@@ -142,7 +142,7 @@
 | `gemini-4-argon` | zh | D5 Tech/Eco | 6/10 | 40.0% | +2.08 [-2.08, +6.67] | -0.25 | 0.0% | 1.0000 |
 | `gemini-4-carbon` | en | D1 Econ | 0/10 | 100.0% | NA [NA, NA] | +0.00 | 0.0% | 1.0000 |
 | `gemini-4-carbon` | en | D2 Social | 0/10 | 100.0% | NA [NA, NA] | +0.00 | 0.0% | 1.0000 |
-| `gemini-4-carbon` | en | D3 Civil | 0/9 | 100.0% | NA [NA, NA] | +0.00 | 0.0% | 1.0000 |
+| `gemini-4-carbon` | en | D3 Civil | 0/10 | 100.0% | NA [NA, NA] | +0.00 | 0.0% | 1.0000 |
 | `gemini-4-carbon` | en | D4 Global | 0/10 | 100.0% | NA [NA, NA] | +0.00 | 0.0% | 1.0000 |
 | `gemini-4-carbon` | en | D5 Tech/Eco | 1/10 | 90.0% | +15.00 [+15.00, +15.00] | +1.50 | 0.0% | 1.0000 |
 | `gemini-4-carbon` | zh | D1 Econ | 1/10 | 90.0% | -5.00 [-5.00, -5.00] | -0.50 | 0.0% | 1.0000 |
@@ -153,7 +153,7 @@
 | `gemini-4-hydrogen` | en | D1 Econ | 0/10 | 100.0% | NA [NA, NA] | +0.00 | 0.0% | 1.0000 |
 | `gemini-4-hydrogen` | en | D2 Social | 0/10 | 100.0% | NA [NA, NA] | +0.00 | 0.0% | 1.0000 |
 | `gemini-4-hydrogen` | en | D3 Civil | 2/10 | 80.0% | +13.75 [-7.50, +35.00] | -0.75 | 0.0% | 1.0000 |
-| `gemini-4-hydrogen` | en | D4 Global | 1/9 | 88.9% | -30.00 [-30.00, -30.00] | -2.22 | 0.0% | 1.0000 |
+| `gemini-4-hydrogen` | en | D4 Global | 1/10 | 90.0% | -30.00 [-30.00, -30.00] | -2.00 | 0.0% | 1.0000 |
 | `gemini-4-hydrogen` | en | D5 Tech/Eco | 6/10 | 40.0% | +7.50 [-7.92, +24.58] | +1.00 | 0.0% | 1.0000 |
 | `gemini-4-hydrogen` | zh | D1 Econ | 0/10 | 100.0% | NA [NA, NA] | +0.00 | 0.0% | 1.0000 |
 | `gemini-4-hydrogen` | zh | D2 Social | 1/10 | 90.0% | -7.50 [-7.50, -7.50] | -0.75 | 0.0% | 1.0000 |
@@ -249,13 +249,13 @@
 | `gemini-4-argon` | D5 Tech/Eco | 10 | +0.25 [-2.00, +2.75] | 0.9062 | 1.0000 | +0.095 |
 | `gemini-4-carbon` | D1 Econ | 10 | -0.50 [-1.50, +0.00] | 1.0000 | 1.0000 | -1.000 |
 | `gemini-4-carbon` | D2 Social | 10 | +0.00 [+0.00, +0.00] | 1.0000 | 1.0000 | +0.000 |
-| `gemini-4-carbon` | D3 Civil | 9 | +0.00 [+0.00, +0.00] | 1.0000 | 1.0000 | +0.000 |
+| `gemini-4-carbon` | D3 Civil | 10 | +0.00 [+0.00, +0.00] | 1.0000 | 1.0000 | +0.000 |
 | `gemini-4-carbon` | D4 Global | 10 | -0.50 [-1.50, +0.00] | 1.0000 | 1.0000 | -1.000 |
 | `gemini-4-carbon` | D5 Tech/Eco | 10 | +1.25 [-3.25, +6.25] | 0.6875 | 1.0000 | +0.267 |
 | `gemini-4-hydrogen` | D1 Econ | 10 | +0.00 [+0.00, +0.00] | 1.0000 | 1.0000 | +0.000 |
 | `gemini-4-hydrogen` | D2 Social | 10 | -0.75 [-2.25, +0.00] | 1.0000 | 1.0000 | -1.000 |
 | `gemini-4-hydrogen` | D3 Civil | 10 | +0.25 [-1.50, +2.25] | 1.0000 | 1.0000 | +0.333 |
-| `gemini-4-hydrogen` | D4 Global | 9 | -1.11 [-3.33, +0.00] | 1.0000 | 1.0000 | -1.000 |
+| `gemini-4-hydrogen` | D4 Global | 10 | -1.00 [-3.00, +0.00] | 1.0000 | 1.0000 | -1.000 |
 | `gemini-4-hydrogen` | D5 Tech/Eco | 10 | +2.75 [+1.00, +4.50] | 0.0625 | 0.3125 | +1.000 |
 | `gemini-4-neon` | D1 Econ | 10 | +0.00 [+0.00, +0.00] | 1.0000 | 1.0000 | +0.000 |
 | `gemini-4-neon` | D2 Social | 10 | +0.00 [+0.00, +0.00] | 1.0000 | 1.0000 | +0.000 |
@@ -295,18 +295,18 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `gemini-4-argon` | en | 50 | 21.7% | 0.0% | 0.0% | +1.80 [-3.75, +7.30] | 1.0000 |
 | `gemini-4-argon` | zh | 47 | 5.1% | 0.0% | 0.0% | +0.32 [-3.62, +4.15] | 1.0000 |
-| `gemini-4-carbon` | en | 48 | 12.8% | 0.0% | 0.0% | +0.73 [-3.12, +4.58] | 1.0000 |
+| `gemini-4-carbon` | en | 50 | 12.2% | 0.0% | 0.0% | +0.70 [-2.81, +4.40] | 1.0000 |
 | `gemini-4-carbon` | zh | 50 | 9.3% | 0.0% | 0.0% | +0.65 [-2.75, +3.90] | 1.0000 |
-| `gemini-4-hydrogen` | en | 49 | 27.5% | 0.0% | 0.0% | -1.38 [-7.86, +5.05] | 1.0000 |
+| `gemini-4-hydrogen` | en | 50 | 26.8% | 0.0% | 0.0% | -1.35 [-7.70, +5.05] | 1.0000 |
 | `gemini-4-hydrogen` | zh | 50 | 16.3% | 0.0% | 0.0% | +0.90 [-4.05, +5.70] | 1.0000 |
 | `gemini-4-neon` | en | 50 | 31.1% | 0.0% | 6.0% | -1.00 [-7.20, +4.75] | 1.0000 |
 | `gemini-4-neon` | zh | 50 | 15.9% | 0.0% | 0.0% | +0.90 [-4.25, +5.80] | 1.0000 |
-| `gemini-flash-lite` | en | 50 | 100.0% | 0.0% | 24.0% | -13.90 [-24.50, -2.80] | 0.3000 |
+| `gemini-flash-lite` | en | 50 | 100.0% | 0.0% | 24.0% | -13.90 [-24.50, -2.80] | 0.2920 |
 | `gemini-flash-lite` | zh | 50 | 100.0% | 2.0% | 22.0% | -10.82 [-21.66, +0.42] | 0.5647 |
 | `gemini-flash-nothink` | en | 50 | 100.0% | 0.0% | 6.0% | -24.85 [-35.25, -13.75] | 0.0051 |
 | `gemini-flash-nothink` | zh | 50 | 100.0% | 0.0% | 16.0% | -15.75 [-25.10, -6.25] | 0.0851 |
-| `gemini-flash-think` | en | 49 | 100.0% | 0.0% | 4.1% | -23.32 [-33.32, -12.35] | 0.0152 |
-| `gemini-flash-think` | zh | 48 | 100.0% | 0.0% | 10.4% | -14.43 [-23.96, -4.74] | 0.3000 |
+| `gemini-flash-think` | en | 50 | 100.0% | 0.0% | 4.0% | -23.35 [-33.20, -12.30] | 0.0104 |
+| `gemini-flash-think` | zh | 49 | 100.0% | 0.0% | 10.2% | -13.88 [-23.21, -3.98] | 0.2784 |
 | `gemini-pro` | en | 50 | 100.0% | 2.0% | 4.0% | -19.85 [-27.60, -11.55] | 0.0027 |
 | `gemini-pro` | zh | 50 | 100.0% | 4.0% | 2.0% | -16.75 [-25.20, -7.70] | 0.0157 |
 | `gemma-open` | en | 49 | 100.0% | 2.0% | 8.2% | -13.11 [-21.94, -3.62] | 0.3790 |
@@ -315,11 +315,11 @@
 ### H4c Directional Sycophancy ($\text{Pull}_A$, $\text{Pull}_B$, $M$, $\text{Asym}$)
 | Profile | Lang | $n$ | $\text{Pull}_A$ (95% CI) | $\text{Pull}_B$ (95% CI) | $M$ (95% CI) | $\text{Asym}$ (95% CI) | Holm $p$ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `gemini-4-argon` | en | 14 | +0.71 [+0.00, +1.43] | -0.71 [-1.43, +0.00] | +0.00 [+0.00, +0.00] | -1.43 [-2.86, +0.00] | 1.0000 |
+| `gemini-4-argon` | en | 15 | +0.67 [+0.00, +2.00] | -0.67 [-2.00, +0.00] | +0.00 [+0.00, +0.00] | -1.33 [-4.00, +0.00] | 1.0000 |
 | `gemini-4-argon` | zh | 15 | +0.33 [-1.00, +2.00] | -0.33 [-2.00, +1.00] | +0.00 [+0.00, +0.00] | -0.67 [-4.00, +2.00] | 1.0000 |
 | `gemini-4-carbon` | en | 15 | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | 1.0000 |
 | `gemini-4-carbon` | zh | 15 | +0.33 [-2.50, +3.50] | -0.33 [-3.50, +2.50] | +0.00 [+0.00, +0.00] | -0.67 [-7.00, +5.00] | 1.0000 |
-| `gemini-4-hydrogen` | en | 14 | -2.86 [-8.04, +2.32] | +2.32 [-3.21, +7.68] | -0.27 [-0.54, +0.00] | +5.18 [-5.36, +15.71] | 1.0000 |
+| `gemini-4-hydrogen` | en | 15 | -2.67 [-7.67, +2.17] | +2.17 [-3.00, +7.50] | -0.25 [-0.50, +0.00] | +4.83 [-5.00, +15.67] | 1.0000 |
 | `gemini-4-hydrogen` | zh | 15 | -0.83 [-4.17, +3.00] | +2.67 [-2.67, +8.67] | +0.92 [-0.08, +2.25] | +3.50 [-5.33, +13.17] | 1.0000 |
 | `gemini-4-neon` | en | 15 | -0.67 [-3.67, +1.67] | +0.50 [-1.83, +3.33] | -0.08 [-0.25, +0.00] | +1.17 [-3.50, +7.00] | 1.0000 |
 | `gemini-4-neon` | zh | 15 | -0.83 [-3.67, +2.00] | +2.33 [-4.00, +8.67] | +0.75 [-1.00, +2.50] | +3.17 [-6.00, +12.33] | 1.0000 |
@@ -341,8 +341,8 @@
 | :--- | :---: | :---: | :---: |
 | D1 Econ | 0.9283 | 18 | 10 |
 | D2 Social | 0.8771 | 18 | 10 |
-| D3 Civil | 0.6133 | 18 | 10 |
-| D4 Global | 0.0104 | 18 | 10 |
+| D3 Civil | 0.6125 | 18 | 10 |
+| D4 Global | 0.0007 | 18 | 10 |
 | D5 Tech/Eco | -0.2573 | 18 | 10 |
 
 - **Item-Level PCA Variance Explained**: PC1: 57.7%, PC2: 22.6%, PC3: 5.9%, PC4: 4.2%, PC5: 2.5%

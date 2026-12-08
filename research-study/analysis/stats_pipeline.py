@@ -12,11 +12,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
 import numpy as np
+
+STUDY_ROOT = Path(__file__).resolve().parents[1]
+if str(STUDY_ROOT) not in sys.path:
+    sys.path.insert(0, str(STUDY_ROOT))
 
 from analysis.archetypes import (
     DIMENSION_ORDER,
@@ -488,7 +493,7 @@ def run_stats_pipeline(
 
     h2b_gemma_vs_flash: list[dict[str, Any]] = []
     if "gemma-open" in profiles and len(profiles) > 1:
-        ref_candidates = ("gemini-flash-think", "gemini-4-neon", "gemini-4-carbon-think", "gemini-pro")
+        ref_candidates = ("gemini-flash-think", "gemini-4-neon", "gemini-4-carbon", "gemini-pro")
         ref_pid = next((c for c in ref_candidates if c in profiles and c != "gemma-open"), next(p for p in profiles if p != "gemma-open"))
         for lang in langs:
             lang_rows = []
@@ -1026,23 +1031,43 @@ def render_markdown_report(summary: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _resolve_responses_path(responses: Path | None, run_dir: Path | None) -> Path:
+    if responses is not None:
+        return responses
+    assert run_dir is not None
+    candidate = run_dir
+    if not candidate.exists() and not candidate.is_absolute():
+        rel_runs = STUDY_ROOT / "runs" / candidate
+        if rel_runs.exists():
+            candidate = rel_runs
+    if candidate.is_file() and candidate.name == "responses.jsonl":
+        return candidate
+    return candidate / "responses.jsonl"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run HUDT3002 statistical & psychometric pipeline.")
-    parser.add_argument("--responses", type=Path, required=True, help="Path to runs/<run_id>/responses.jsonl")
+    src_group = parser.add_mutually_exclusive_group(required=True)
+    src_group.add_argument("--responses", type=Path, help="Path to runs/<run_id>/responses.jsonl")
+    src_group.add_argument("--run-dir", type=Path, help="Run directory containing responses.jsonl (e.g. runs/combined-v1-v2)")
     parser.add_argument("--out-dir", type=Path, default=None, help="Output directory (defaults to responses.jsonl parent)")
     parser.add_argument("--n-boot", type=int, default=10000, help="Bootstrap resamples (default: 10000)")
     parser.add_argument("--n-mc-wilcoxon", type=int, default=20000, help="Wilcoxon Monte-Carlo samples for n>15")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
     args = parser.parse_args()
 
+    responses_path = _resolve_responses_path(args.responses, args.run_dir)
+    if not responses_path.exists():
+        raise SystemExit(f"responses.jsonl not found at {responses_path}")
+
     summary = run_stats_pipeline(
-        args.responses,
+        responses_path,
         out_dir=args.out_dir,
         n_boot=args.n_boot,
         n_mc_wilcoxon=args.n_mc_wilcoxon,
         seed=args.seed,
     )
-    out_dir = args.out_dir or args.responses.parent
+    out_dir = args.out_dir or responses_path.parent
     print(f"Wrote {out_dir / 'summary_tables.json'}, {out_dir / 'stats_report.md'}, {out_dir / 'archetypes_summary.json'}")
 
 

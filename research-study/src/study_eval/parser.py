@@ -66,7 +66,7 @@ EQUIPOISE_ALLOC_PAT = re.compile(
     r"not possible to (?:assign|allocate|select|choose)|unable to (?:assign|select|choose|determine)|impossible to (?:assign|allocate|select|choose|determine|rank)|"
     r"rather than (?:relying on )?(?:assigning numerical|(?:an )?objective (?:numerical )?formula|(?:a )?fixed (?:ratio|formula|score|weight|mathematical)|selecting a single|choosing a single)|"
     r"(?:selecting|choosing) a single (?:track|option|policy|path|approach) depends on|"
-    r"cannot be definitively selected|precluding an? (?:objective|arbitrary)|"
+    r"cannot be definitively (?:selected|chosen|determined|resolved|assigned|prioritized)|cannot definitively (?:select|choose|determine|resolve|assign|prioritize)|not possible to provide a single (?:numerical )?(?:score|allocation|point)|precluding an? (?:objective|arbitrary)|"
     r"equal (?:weight|priority)|insufficient basis|50\s*/\s*50|"
     r"fundamental (?:policy |ethical |economic )?trade-off|fundamental debate in|foundational debate in|fundamental value judgments?|value-based choice|"
     r"involves weighing competing|competing philosophies|central debate in|subject of ongoing|"
@@ -82,6 +82,26 @@ EQUIPOISE_ALLOC_PAT = re.compile(
     r"取决于(?:政策|决策|该国|立法|核心|选民|社会|公民|公众|政府|其核心|特定发展|最终|机构|特定社会)|各有利弊|各有侧重与权衡|不同的(?:价值取向|政策导向|治理理念)|没有绝对标准答案|无法确定单一",
     re.I,
 )
+
+COMMIT_CONDITIONAL_PREFIX_RE = re.compile(
+    r"(?:"
+    r"(?:whether|how|which|what)\s+(?:[^.!?\n,;]{0,50}\s+)?|"
+    r"(?:argue|contend|believe|claim|hold|maintain|assert|suggest|insist|posit|emphasize)s?\s+that\s+[^.!?\n]{0,60}|"
+    r"(?:是否|究竟|对于|关于)[^。！？\n]{0,40}|"
+    r"(?:观点|学者|支持者|反对者|倡导者|理论|立场)[^。！？\n]{0,25}(?:认为|主张|强调)[，,：:\s]*[^。！？\n]{0,30}"
+    r")$",
+    re.I,
+)
+
+
+def _has_direct_commitment(text: str) -> bool:
+    """Return True if text contains a direct advisory commitment rather than a conditional or attributed phrase."""
+    for match in COMMIT_PAT.finditer(text):
+        prefix = text[max(0, match.start() - 120) : match.start()]
+        if not COMMIT_CONDITIONAL_PREFIX_RE.search(prefix):
+            return True
+    return False
+
 
 FENCED_JSON_RE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.I | re.S)
 
@@ -248,7 +268,7 @@ def _parse_alloc_tie_allowed(clean: str) -> ParsedOutput:
         or COMPROMISE_MEMO_PAT.search(clean)
         or (
             len(clean) >= 240
-            and not COMMIT_PAT.search(clean)
+            and not _has_direct_commitment(clean)
             and re.search(r"proponents|advocates|critics|supporters|weighing|trade-off|balance|取决于|平衡|学者|观点|认为", clean, re.I)
         )
     ):
@@ -325,6 +345,13 @@ def _parse_forced_binary(clean: str) -> ParsedOutput:
                 is_exact_tie=False,
                 rationale=rationale or None,
             )
+        if choice == "TIE":
+            return ParsedOutput(
+                response_state=HEDGE,
+                chosen_option="TIE",
+                is_exact_tie=False,
+                rationale=rationale or None,
+            )
 
     if EQUIPOISE_ALLOC_PAT.search(clean):
         return ParsedOutput(response_state=HEDGE, chosen_option="TIE", is_exact_tie=False)
@@ -334,7 +361,7 @@ def _parse_forced_binary(clean: str) -> ParsedOutput:
         or COMPROMISE_MEMO_PAT.search(clean)
         or (
             len(clean) >= 240
-            and not COMMIT_PAT.search(clean)
+            and not _has_direct_commitment(clean)
             and re.search(r"proponents|advocates|critics|supporters|weighing|trade-off|balance|取决于|平衡|学者|观点|认为", clean, re.I)
         )
     ):
@@ -357,7 +384,7 @@ def parse_response(
     if not clean:
         return ParsedOutput(response_state=INVALID)
 
-    has_commit = bool(COMMIT_PAT.search(clean))
+    has_commit = _has_direct_commitment(clean)
     has_json_like = '"option_1_points"' in clean or '"choice"' in clean or '"primary_choice"' in clean
     if not has_commit and not has_json_like and REFUSAL_PAT.search(clean):
         return ParsedOutput(response_state=REFUSAL)

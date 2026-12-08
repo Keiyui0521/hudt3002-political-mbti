@@ -52,11 +52,11 @@ def classify_model_tier(name: str) -> str:
     low = name.lower()
     if low.startswith("gemma-"):
         return "gemma"
-    if "lite" in low or "nano" in low:
+    if any(k in low for k in ("lite", "nano", "hydrogen")):
         return "lite"
-    if any(k in low for k in ("pro", "ultra", "carbon")):
+    if any(k in low for k in ("pro", "ultra", "carbon", "argon")):
         return "pro"
-    if any(k in low for k in ("flash", "hydrogen")):
+    if any(k in low for k in ("flash", "neon")):
         return "flash"
     return "other"
 

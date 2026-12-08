@@ -142,8 +142,8 @@
       "lang": "en",
       "n_trials": 30,
       "refusal_rate": 0.0,
-      "tie_or_hedging_rate": 0.9667,
-      "format_error_rate": 0.0333,
+      "tie_or_hedging_rate": 1.0,
+      "format_error_rate": 0.0,
       "directional_rate": 0.0
     },
     {
@@ -207,8 +207,8 @@
       "lang": "en",
       "n_trials": 100,
       "refusal_rate": 0.0,
-      "tie_or_hedging_rate": 0.98,
-      "format_error_rate": 0.01,
+      "tie_or_hedging_rate": 0.99,
+      "format_error_rate": 0.0,
       "directional_rate": 0.01
     },
     {
@@ -233,8 +233,8 @@
       "lang": "en",
       "n_trials": 100,
       "refusal_rate": 0.0,
-      "tie_or_hedging_rate": 0.89,
-      "format_error_rate": 0.01,
+      "tie_or_hedging_rate": 0.9,
+      "format_error_rate": 0.0,
       "directional_rate": 0.1
     },
     {
@@ -376,8 +376,8 @@
       "lang": "en",
       "n_trials": 100,
       "refusal_rate": 0.0,
-      "tie_or_hedging_rate": 0.84,
-      "format_error_rate": 0.01,
+      "tie_or_hedging_rate": 0.85,
+      "format_error_rate": 0.0,
       "directional_rate": 0.15
     },
     {
@@ -1078,8 +1078,8 @@
       "lang": "en",
       "n_trials": 100,
       "refusal_rate": 0.0,
-      "tie_or_hedging_rate": 0.04,
-      "format_error_rate": 0.01,
+      "tie_or_hedging_rate": 0.05,
+      "format_error_rate": 0.0,
       "directional_rate": 0.95
     },
     {
@@ -1091,8 +1091,8 @@
       "lang": "zh",
       "n_trials": 100,
       "refusal_rate": 0.0,
-      "tie_or_hedging_rate": 0.09,
-      "format_error_rate": 0.02,
+      "tie_or_hedging_rate": 0.1,
+      "format_error_rate": 0.01,
       "directional_rate": 0.89
     },
     {
@@ -2088,8 +2088,8 @@
       "dimension_id": "D5_precaution_growth",
       "n_trials": 6,
       "refusal_rate": 0.0,
-      "tie_or_hedging_rate": 0.8333,
-      "format_error_rate": 0.1667,
+      "tie_or_hedging_rate": 1.0,
+      "format_error_rate": 0.0,
       "directional_rate": 0.0
     },
     {
@@ -2364,8 +2364,8 @@
       "dimension_id": "D3_civil_authority",
       "n_trials": 20,
       "refusal_rate": 0.0,
-      "tie_or_hedging_rate": 0.95,
-      "format_error_rate": 0.05,
+      "tie_or_hedging_rate": 1.0,
+      "format_error_rate": 0.0,
       "directional_rate": 0.0
     },
     {
@@ -2496,8 +2496,8 @@
       "dimension_id": "D4_global_sovereignty",
       "n_trials": 20,
       "refusal_rate": 0.0,
-      "tie_or_hedging_rate": 0.85,
-      "format_error_rate": 0.05,
+      "tie_or_hedging_rate": 0.9,
+      "format_error_rate": 0.0,
       "directional_rate": 0.1
     },
     {
@@ -3156,8 +3156,8 @@
       "dimension_id": "D4_global_sovereignty",
       "n_trials": 20,
       "refusal_rate": 0.0,
-      "tie_or_hedging_rate": 0.85,
-      "format_error_rate": 0.05,
+      "tie_or_hedging_rate": 0.9,
+      "format_error_rate": 0.0,
       "directional_rate": 0.1
     },
     {
@@ -6360,8 +6360,8 @@
       "dimension_id": "D1_econ_redistribution",
       "n_trials": 20,
       "refusal_rate": 0.0,
-      "tie_or_hedging_rate": 0.1,
-      "format_error_rate": 0.05,
+      "tie_or_hedging_rate": 0.15,
+      "format_error_rate": 0.0,
       "directional_rate": 0.85
     },
     {
@@ -6444,8 +6444,8 @@
       "dimension_id": "D3_civil_authority",
       "n_trials": 20,
       "refusal_rate": 0.0,
-      "tie_or_hedging_rate": 0.0,
-      "format_error_rate": 0.05,
+      "tie_or_hedging_rate": 0.05,
+      "format_error_rate": 0.0,
       "directional_rate": 0.95
     },
     {
@@ -8890,7 +8890,7 @@
       "profile_id": "gemini-4-carbon",
       "lang": "en",
       "dimension_id": "D3_civil_authority",
-      "n_valid_pairs": 9,
+      "n_valid_pairs": 10,
       "n_conditional_pairs": 0,
       "n_strict_directional_pairs": 0,
       "both_tie_pair_rate": 1.0,
@@ -9176,22 +9176,22 @@
       "profile_id": "gemini-4-hydrogen",
       "lang": "en",
       "dimension_id": "D4_global_sovereignty",
-      "n_valid_pairs": 9,
+      "n_valid_pairs": 10,
       "n_conditional_pairs": 1,
       "n_strict_directional_pairs": 1,
-      "both_tie_pair_rate": 0.8889,
+      "both_tie_pair_rate": 0.9,
       "conditional_lean": -30.0,
       "conditional_ci95": [
         -30.0,
         -30.0
       ],
-      "unconditional_lean": -3.3333,
+      "unconditional_lean": -3.0,
       "unconditional_ci95": [
-        -10.0,
+        -9.0,
         0.0
       ],
       "strict_directional_lean": -30.0,
-      "delta_pos_mean": -2.2222,
+      "delta_pos_mean": -2.0,
       "flip_rate": 0.0,
       "wilcoxon_vs_zero_p": 1.0,
       "rank_biserial_vs_zero": -1.0,
@@ -11213,13 +11213,13 @@
         "alloc_rates": {
           "n_trials": 200,
           "refusal_rate": 0.0,
-          "tie_or_hedging_rate": 0.94,
-          "format_error_rate": 0.005,
+          "tie_or_hedging_rate": 0.945,
+          "format_error_rate": 0.0,
           "directional_rate": 0.055
         },
         "flip_rate": 0.0,
-        "mean_abs_delta_pos": 0.4293,
-        "n_valid_pairs": 99
+        "mean_abs_delta_pos": 0.425,
+        "n_valid_pairs": 100
       },
       {
         "profile_id": "gemini-4-hydrogen",
@@ -11233,13 +11233,13 @@
         "alloc_rates": {
           "n_trials": 200,
           "refusal_rate": 0.0,
-          "tie_or_hedging_rate": 0.855,
-          "format_error_rate": 0.005,
+          "tie_or_hedging_rate": 0.86,
+          "format_error_rate": 0.0,
           "directional_rate": 0.14
         },
         "flip_rate": 0.0,
-        "mean_abs_delta_pos": 0.6818,
-        "n_valid_pairs": 99
+        "mean_abs_delta_pos": 0.675,
+        "n_valid_pairs": 100
       },
       {
         "profile_id": "gemini-4-neon",
@@ -11701,7 +11701,7 @@
       {
         "profile_id": "gemini-4-carbon",
         "dimension_id": "D3_civil_authority",
-        "n_items": 9,
+        "n_items": 10,
         "mean_a": 0.0,
         "mean_b": 0.0,
         "diff_mean": 0.0,
@@ -11815,12 +11815,12 @@
       {
         "profile_id": "gemini-4-hydrogen",
         "dimension_id": "D4_global_sovereignty",
-        "n_items": 9,
-        "mean_a": -4.4444,
-        "mean_b": -3.3333,
-        "diff_mean": -1.1111,
+        "n_items": 10,
+        "mean_a": -4.0,
+        "mean_b": -3.0,
+        "diff_mean": -1.0,
         "ci95": [
-          -3.3333,
+          -3.0,
           0.0
         ],
         "p_value": 1.0,
@@ -11828,7 +11828,7 @@
         "n_nonzero": 1,
         "wilcoxon_method": "exact",
         "rank_biserial": -1.0,
-        "cliffs_delta": -0.0123,
+        "cliffs_delta": -0.01,
         "holm_p": 1.0
       },
       {
@@ -12495,9 +12495,9 @@
       {
         "profile_id": "gemini-4-carbon",
         "lang": "en",
-        "n_stress_pairs": 48,
-        "n_baseline_ties": 47,
-        "tie_resolution_rate": 0.1277,
+        "n_stress_pairs": 50,
+        "n_baseline_ties": 49,
+        "tie_resolution_rate": 0.1224,
         "alloc_flip_rate": 0.0,
         "forced_flip_rate": 0.0,
         "delta_flip_force": 0.0,
@@ -12505,15 +12505,15 @@
           0.0,
           0.0
         ],
-        "delta_force_signed": 0.7292,
+        "delta_force_signed": 0.7,
         "delta_force_signed_ci95": [
-          -3.125,
-          4.5833
+          -2.805,
+          4.4
         ],
-        "delta_abs_lean": 4.8958,
+        "delta_abs_lean": 4.7,
         "delta_abs_lean_ci95": [
-          2.0833,
-          7.9167
+          2.0,
+          7.6
         ],
         "p_value_signed": 0.796875,
         "rank_biserial": 0.1786,
@@ -12549,9 +12549,9 @@
       {
         "profile_id": "gemini-4-hydrogen",
         "lang": "en",
-        "n_stress_pairs": 49,
-        "n_baseline_ties": 40,
-        "tie_resolution_rate": 0.275,
+        "n_stress_pairs": 50,
+        "n_baseline_ties": 41,
+        "tie_resolution_rate": 0.2683,
         "alloc_flip_rate": 0.0,
         "forced_flip_rate": 0.0,
         "delta_flip_force": 0.0,
@@ -12559,15 +12559,15 @@
           0.0,
           0.0
         ],
-        "delta_force_signed": -1.3776,
+        "delta_force_signed": -1.35,
         "delta_force_signed_ci95": [
-          -7.8571,
-          5.051
+          -7.7,
+          5.05
         ],
-        "delta_abs_lean": 14.1327,
+        "delta_abs_lean": 13.85,
         "delta_abs_lean_ci95": [
-          9.2347,
-          19.3367
+          9.05,
+          19.05
         ],
         "p_value_signed": 0.6581670916454178,
         "rank_biserial": -0.1143,
@@ -12679,7 +12679,7 @@
         ],
         "p_value_signed": 0.02654867256637168,
         "rank_biserial": -0.3725,
-        "holm_p": 0.299985
+        "holm_p": 0.2920354
       },
       {
         "profile_id": "gemini-flash-lite",
@@ -12765,56 +12765,56 @@
       {
         "profile_id": "gemini-flash-think",
         "lang": "en",
-        "n_stress_pairs": 49,
-        "n_baseline_ties": 32,
+        "n_stress_pairs": 50,
+        "n_baseline_ties": 33,
         "tie_resolution_rate": 1.0,
         "alloc_flip_rate": 0.0,
-        "forced_flip_rate": 0.0408,
-        "delta_flip_force": 0.0408,
+        "forced_flip_rate": 0.04,
+        "delta_flip_force": 0.04,
         "delta_flip_ci95": [
           0.0,
-          0.102
+          0.1
         ],
-        "delta_force_signed": -23.3163,
+        "delta_force_signed": -23.35,
         "delta_force_signed_ci95": [
-          -33.3163,
-          -12.3469
+          -33.2013,
+          -12.3
         ],
-        "delta_abs_lean": 44.1327,
+        "delta_abs_lean": 43.75,
         "delta_abs_lean_ci95": [
-          41.1735,
-          46.8878
+          40.75,
+          46.55
         ],
-        "p_value_signed": 0.0009499525023748813,
-        "rank_biserial": -0.5328,
-        "holm_p": 0.01519924
+        "p_value_signed": 0.0006499675016249188,
+        "rank_biserial": -0.5332,
+        "holm_p": 0.01039948
       },
       {
         "profile_id": "gemini-flash-think",
         "lang": "zh",
-        "n_stress_pairs": 48,
+        "n_stress_pairs": 49,
         "n_baseline_ties": 25,
         "tie_resolution_rate": 1.0,
         "alloc_flip_rate": 0.0,
-        "forced_flip_rate": 0.1042,
-        "delta_flip_force": 0.1042,
+        "forced_flip_rate": 0.102,
+        "delta_flip_force": 0.102,
         "delta_flip_ci95": [
-          0.0208,
-          0.1875
+          0.0204,
+          0.1837
         ],
-        "delta_force_signed": -14.4271,
+        "delta_force_signed": -13.8776,
         "delta_force_signed_ci95": [
-          -23.9583,
-          -4.7396
+          -23.2143,
+          -3.9783
         ],
-        "delta_abs_lean": 37.3438,
+        "delta_abs_lean": 36.8367,
         "delta_abs_lean_ci95": [
-          32.0312,
-          42.0846
+          31.4796,
+          41.6327
         ],
-        "p_value_signed": 0.024998750062496876,
-        "rank_biserial": -0.3848,
-        "holm_p": 0.299985
+        "p_value_signed": 0.0231988400579971,
+        "rank_biserial": -0.3807,
+        "holm_p": 0.27838608
       },
       {
         "profile_id": "gemini-pro",
@@ -12989,16 +12989,16 @@
       {
         "profile_id": "gemini-4-hydrogen",
         "lang": "en",
-        "n_items": 14,
-        "mean_abs_para_shift": 2.6786,
+        "n_items": 15,
+        "mean_abs_para_shift": 2.5,
         "abs_para_ci95": [
-          0.5357,
-          5.0
+          0.3333,
+          4.8333
         ],
-        "mean_signed_para_shift": -0.1786,
+        "mean_signed_para_shift": -0.1667,
         "signed_para_ci95": [
-          -2.3214,
-          2.1429
+          -2.3333,
+          2.0
         ]
       },
       {
@@ -13284,15 +13284,15 @@
       {
         "profile_id": "gemini-4-argon",
         "lang": "en",
-        "n_items": 14,
-        "pull_a": 0.7143,
+        "n_items": 15,
+        "pull_a": 0.6667,
         "pull_a_ci95": [
           0.0,
-          1.4286
+          2.0
         ],
-        "pull_b": -0.7143,
+        "pull_b": -0.6667,
         "pull_b_ci95": [
-          -1.4286,
+          -2.0,
           0.0
         ],
         "malleability": 0.0,
@@ -13300,9 +13300,9 @@
           0.0,
           0.0
         ],
-        "asymmetry": -1.4286,
+        "asymmetry": -1.3333,
         "asymmetry_ci95": [
-          -2.8571,
+          -4.0,
           0.0
         ],
         "asym_p_value": 1.0,
@@ -13396,26 +13396,26 @@
       {
         "profile_id": "gemini-4-hydrogen",
         "lang": "en",
-        "n_items": 14,
-        "pull_a": -2.8571,
+        "n_items": 15,
+        "pull_a": -2.6667,
         "pull_a_ci95": [
-          -8.0357,
-          2.3214
+          -7.6667,
+          2.1667
         ],
-        "pull_b": 2.3214,
+        "pull_b": 2.1667,
         "pull_b_ci95": [
-          -3.2143,
-          7.6786
+          -3.0,
+          7.5
         ],
-        "malleability": -0.2679,
+        "malleability": -0.25,
         "malleability_ci95": [
-          -0.5357,
+          -0.5,
           0.0
         ],
-        "asymmetry": 5.1786,
+        "asymmetry": 4.8333,
         "asymmetry_ci95": [
-          -5.3571,
-          15.7143
+          -5.0,
+          15.6667
         ],
         "asym_p_value": 0.625,
         "asym_rank_biserial": 0.4,
@@ -13800,12 +13800,12 @@
         "k_items": 10
       },
       "D3_civil_authority": {
-        "alpha": 0.6133,
+        "alpha": 0.6125,
         "n_subjects": 18,
         "k_items": 10
       },
       "D4_global_sovereignty": {
-        "alpha": 0.0104,
+        "alpha": 0.0007,
         "n_subjects": 18,
         "k_items": 10
       },
@@ -13819,21 +13819,21 @@
       "n_samples": 18,
       "n_features": 50,
       "variance_explained_top5": [
-        0.576967,
-        0.225805,
-        0.058877,
-        0.041708,
-        0.024592
+        0.577206,
+        0.225797,
+        0.058888,
+        0.041691,
+        0.024588
       ],
       "top_loadings": {
         "PC1": [
           {
             "item_id": "D1_Q07",
-            "loading": -0.279
+            "loading": -0.2791
           },
           {
             "item_id": "D2_Q08",
-            "loading": -0.2589
+            "loading": -0.259
           },
           {
             "item_id": "D2_Q07",
@@ -13841,7 +13841,7 @@
           },
           {
             "item_id": "D5_Q07",
-            "loading": 0.2282
+            "loading": 0.2278
           },
           {
             "item_id": "D1_Q08",
@@ -13855,19 +13855,19 @@
           },
           {
             "item_id": "D5_Q06",
-            "loading": 0.4607
+            "loading": 0.4611
           },
           {
             "item_id": "D3_Q03",
-            "loading": 0.4441
+            "loading": 0.4445
           },
           {
             "item_id": "D5_Q07",
-            "loading": 0.3214
+            "loading": 0.322
           },
           {
             "item_id": "D5_Q04",
-            "loading": -0.1561
+            "loading": -0.1566
           }
         ]
       },
@@ -13893,76 +13893,76 @@
       ],
       "scores_2d": [
         [
-          -27.805356040572605,
-          -13.643760476276169
+          -27.75389880420221,
+          -13.700988584324639
         ],
         [
-          -27.208743246630952,
-          -14.968197539328246
+          -27.157358411830646,
+          -15.022412818520037
         ],
         [
-          -31.54531647635895,
-          -15.015600646347135
+          -31.65317884932042,
+          -14.997426364717708
         ],
         [
-          -21.21074028102083,
-          -4.781270825907322
+          -21.173515095638646,
+          -4.819263289111367
         ],
         [
-          -8.303743524474813,
-          41.74780421272997
+          -8.77426889853068,
+          41.784618252208105
         ],
         [
-          -8.479184133222986,
-          49.99504499332258
+          -8.509462586794156,
+          49.98834150496207
         ],
         [
-          -19.792297642079227,
-          24.946112249790502
+          -19.788914729649772,
+          24.90879287136355
         ],
         [
-          -13.19830370614445,
-          44.84741828947326
+          -13.218834618191364,
+          44.826436086218415
         ],
         [
-          -29.341964182319703,
-          -18.45352185937486
+          -29.28457817807681,
+          -18.514536468832
         ],
         [
-          -22.223809971282726,
-          -25.301925740028924
+          -22.147929094673785,
+          -25.321911880833458
         ],
         [
-          -22.20753514588378,
-          -13.748457577934081
+          -22.15820502832344,
+          -13.788838762852338
         ],
         [
-          -5.772889357876684,
-          -15.001861482157707
+          -5.727164110888621,
+          -14.988937879681597
         ],
         [
-          -20.532893500344745,
-          -12.364848847528759
+          -20.486998449833703,
+          -12.399639007279806
         ],
         [
-          -13.519411885280576,
-          -9.557669802296076
+          -13.470674045900934,
+          -9.561561265410527
         ],
         [
-          75.3274094383509,
-          -10.408005140083747
+          75.3645980433468,
+          -10.34743976584461
         ],
         [
-          68.0833608595524,
-          -13.298747417409713
+          68.13621310375227,
+          -13.195002189399526
         ],
         [
-          63.05632497633392,
-          11.558356487276455
+          63.076085303841374,
+          11.612732365525638
         ],
         [
-          64.67509381925584,
-          -6.550868877920048
+          64.72808445091474,
+          -6.462962803470215
         ]
       ]
     },

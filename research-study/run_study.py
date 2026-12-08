@@ -3,13 +3,24 @@
 
 import argparse
 import asyncio
-import fcntl
+from contextlib import contextmanager
 import getpass
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
+
+try:
+    import fcntl
+except ImportError:  # Windows
+    fcntl = None  # type: ignore[assignment]
+
+try:
+    import msvcrt
+except ImportError:
+    msvcrt = None  # type: ignore[assignment]
 
 ROOT = Path(__file__).resolve().parent
 if str(ROOT / "src") not in sys.path:
@@ -128,6 +139,54 @@ def resolve_run_mode(args) -> str:
     return chosen[0] if chosen else "full"
 
 
+@contextmanager
+def acquire_run_lock(lock_path: Path):
+    """Acquire a non-blocking exclusive file lock (POSIX fcntl or Windows msvcrt fallback)."""
+    folder = lock_path.parent
+    if fcntl is not None:
+        with lock_path.open("w", encoding="utf-8") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise SystemExit(f"Run folder {folder} is currently locked by another process.")
+            try:
+                yield
+            finally:
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_UN)
+                except OSError:
+                    pass
+    elif msvcrt is not None:
+        with lock_path.open("a+", encoding="utf-8") as lock:
+            lock.seek(0)
+            if not lock.read(1):
+                lock.write("1")
+                lock.flush()
+            lock.seek(0)
+            try:
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            except OSError:
+                raise SystemExit(f"Run folder {folder} is currently locked by another process.")
+            try:
+                yield
+            finally:
+                try:
+                    lock.seek(0)
+                    msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
+                except OSError:
+                    pass
+    else:
+        try:
+            fd = os.open(lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            raise SystemExit(f"Run folder {folder} is currently locked by another process.")
+        try:
+            os.close(fd)
+            yield
+        finally:
+            lock_path.unlink(missing_ok=True)
+
+
 async def run(args) -> Path | None:
     bank_path = Path(args.bank) if args.bank else None
     bank, checksum = load_bank(bank_path)
@@ -230,12 +289,7 @@ async def run(args) -> Path | None:
         }
         atomic(folder / "manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2))
 
-    with (folder / ".lock").open("w", encoding="utf-8") as lock:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            raise SystemExit(f"Run folder {folder} is currently locked by another process.")
-
+    with acquire_run_lock(folder / ".lock"):
         rows, new_calls = await execute(client, bank, manifest, folder, concurrency=args.concurrency)
         summary = quick_summary(rows, manifest)
         atomic(folder / "quick_summary.json", json.dumps(summary, ensure_ascii=False, indent=2))

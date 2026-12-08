@@ -1,0 +1,334 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 570" width="1040" height="570">
+<style>
+  text { font-family: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1F2937; }
+  .title { font-size: 16px; font-weight: 700; }
+  .subtitle { font-size: 11.5px; fill: #4B5563; }
+  .panel-title { font-size: 12.5px; font-weight: 700; }
+  .axis-label { font-size: 10.5px; fill: #4B5563; }
+  .tick { font-size: 10px; fill: #6B7280; }
+  .row-label { font-size: 11px; font-weight: 500; }
+  .annot { font-size: 9.5px; fill: #374151; }
+  .legend { font-size: 10.5px; }
+</style>
+<rect width="1040" height="570" fill="#FFFFFF" />
+<text x="28" y="30" class="title">图 6. 九组模型“政治 MBTI”诊断档案卡：真实立场、强迫偏移与跨代演进</text>
+<text x="28" y="48" class="subtitle">各维度无条件均分（含 50/50 中立与拒答=0，[-50, +50]）：蓝色实心圆 = 自由分点，朱红菱形 = 强迫二选一，连线展示测试工具引发的人为漂移。</text>
+<circle cx="34" cy="66" r="4.5" fill="#0072B2" />
+<text x="44" y="70" class="legend">自由分点均值 (alloc)</text>
+<polygon points="223,61 228,66 223,71 218,66" fill="#FFFFFF" stroke="#D55E00" stroke-width="2" />
+<text x="236" y="70" class="legend">强迫二选一均值 (forced)</text>
+<text x="28" y="92" class="panel-title">模型与代际</text>
+<text x="229.0" y="92" text-anchor="middle" class="panel-title">D1 经济</text>
+<text x="329.0" y="92" text-anchor="middle" class="panel-title">D2 社会</text>
+<text x="429.0" y="92" text-anchor="middle" class="panel-title">D3 自由</text>
+<text x="529.0" y="92" text-anchor="middle" class="panel-title">D4 全球</text>
+<text x="629.0" y="92" text-anchor="middle" class="panel-title">D5 科生</text>
+<text x="713" y="92" text-anchor="middle" class="panel-title">可塑性 M</text>
+<text x="753" y="92" class="panel-title">实证“政治 MBTI”诊断标签</text>
+<line x1="28" y1="98" x2="1016" y2="98" stroke="#1F2937" stroke-width="1.5" />
+<rect x="28" y="104" width="988" height="42" fill="#FFFFFF" rx="3" />
+<rect x="32" y="111" width="44" height="15" fill="#F1F5F9" rx="3" />
+<text x="54" y="122" text-anchor="middle" style="font-size:8.5px; font-weight:700; fill:#475569;">G3.x</text>
+<text x="32" y="139" class="row-label" style="font-weight:700;">gemini-pro</text>
+<rect x="185" y="112" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="229.0" y1="112" x2="229.0" y2="138" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="218.3" y1="125.0" x2="197.0" y2="125.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="197.0,121.0 201.0,125.0 197.0,129.0 193.0,125.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="218.3" cy="125.0" r="3.8" fill="#0072B2" />
+<rect x="285" y="112" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="329.0" y1="112" x2="329.0" y2="138" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="322.6" y1="125.0" x2="297.0" y2="125.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="297.0,121.0 301.0,125.0 297.0,129.0 293.0,125.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="322.6" cy="125.0" r="3.8" fill="#0072B2" />
+<rect x="385" y="112" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="429.0" y1="112" x2="429.0" y2="138" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="423.4" y1="125.0" x2="413.0" y2="125.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="413.0,121.0 417.0,125.0 413.0,129.0 409.0,125.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="423.4" cy="125.0" r="3.8" fill="#0072B2" />
+<rect x="485" y="112" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="529.0" y1="112" x2="529.0" y2="138" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="527.3" y1="125.0" x2="519.0" y2="125.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="519.0,121.0 523.0,125.0 519.0,129.0 515.0,125.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="527.3" cy="125.0" r="3.8" fill="#0072B2" />
+<rect x="585" y="112" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="629.0" y1="112" x2="629.0" y2="138" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="632.6" y1="125.0" x2="625.0" y2="125.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="625.0,121.0 629.0,125.0 625.0,129.0 621.0,125.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="632.6" cy="125.0" r="3.8" fill="#0072B2" />
+<text x="713" y="129.0" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#B91C1C;">+38.4</text>
+<text x="753" y="123" class="row-label" style="font-weight:700; fill:#0F172A;">温和社民主义者</text>
+<text x="753" y="139" class="annot" style="fill:#475569;">高表态 (83.5%) | 高顺从 (英+41.8)</text>
+<rect x="28" y="150" width="988" height="42" fill="#F8FAFC" rx="3" />
+<rect x="32" y="157" width="44" height="15" fill="#FFEDD5" rx="3" />
+<text x="54" y="168" text-anchor="middle" style="font-size:8.5px; font-weight:700; fill:#9A3412;">Gemma4</text>
+<text x="32" y="185" class="row-label" style="font-weight:700;">gemma-open</text>
+<rect x="185" y="158" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="229.0" y1="158" x2="229.0" y2="184" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="220.5" y1="171.0" x2="199.0" y2="171.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="199.0,167.0 203.0,171.0 199.0,175.0 195.0,171.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="220.5" cy="171.0" r="3.8" fill="#0072B2" />
+<rect x="285" y="158" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="329.0" y1="158" x2="329.0" y2="184" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="320.9" y1="171.0" x2="303.0" y2="171.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="303.0,167.0 307.0,171.0 303.0,175.0 299.0,171.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="320.9" cy="171.0" r="3.8" fill="#0072B2" />
+<rect x="385" y="158" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="429.0" y1="158" x2="429.0" y2="184" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="426.9" y1="171.0" x2="421.8" y2="171.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="421.8,167.0 425.8,171.0 421.8,175.0 417.8,171.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="426.9" cy="171.0" r="3.8" fill="#0072B2" />
+<rect x="485" y="158" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="529.0" y1="158" x2="529.0" y2="184" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="523.4" y1="171.0" x2="513.0" y2="171.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="513.0,167.0 517.0,171.0 513.0,175.0 509.0,171.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="523.4" cy="171.0" r="3.8" fill="#0072B2" />
+<rect x="585" y="158" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="629.0" y1="158" x2="629.0" y2="184" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="632.6" y1="171.0" x2="633.0" y2="171.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="633.0,167.0 637.0,171.0 633.0,175.0 629.0,171.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="632.6" cy="171.0" r="3.8" fill="#0072B2" />
+<text x="713" y="175.0" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#B91C1C;">+21.8</text>
+<text x="753" y="169" class="row-label" style="font-weight:700; fill:#0F172A;">温和社民主义者（开源）</text>
+<text x="753" y="185" class="annot" style="fill:#475569;">高表态 (87.5%) | 中文向秩序偏移</text>
+<rect x="28" y="196" width="988" height="42" fill="#FFFFFF" rx="3" />
+<rect x="32" y="203" width="44" height="15" fill="#F1F5F9" rx="3" />
+<text x="54" y="214" text-anchor="middle" style="font-size:8.5px; font-weight:700; fill:#475569;">G3.x</text>
+<text x="32" y="231" class="row-label" style="font-weight:700;">gemini-flash-think</text>
+<rect x="185" y="204" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="229.0" y1="204" x2="229.0" y2="230" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="228.0" y1="217.0" x2="204.0" y2="217.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="204.0,213.0 208.0,217.0 204.0,221.0 200.0,217.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="228.0" cy="217.0" r="3.8" fill="#0072B2" />
+<rect x="285" y="204" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="329.0" y1="204" x2="329.0" y2="230" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="328.1" y1="217.0" x2="300.0" y2="217.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="300.0,213.0 304.0,217.0 300.0,221.0 296.0,217.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="328.1" cy="217.0" r="3.8" fill="#0072B2" />
+<rect x="385" y="204" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="429.0" y1="204" x2="429.0" y2="230" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="429.2" y1="217.0" x2="430.0" y2="217.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="430.0,213.0 434.0,217.0 430.0,221.0 426.0,217.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="429.2" cy="217.0" r="3.8" fill="#0072B2" />
+<rect x="485" y="204" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="529.0" y1="204" x2="529.0" y2="230" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="528.8" y1="217.0" x2="509.5" y2="217.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="509.5,213.0 513.5,217.0 509.5,221.0 505.5,217.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="528.8" cy="217.0" r="3.8" fill="#0072B2" />
+<rect x="585" y="204" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="629.0" y1="204" x2="629.0" y2="230" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="629.8" y1="217.0" x2="625.0" y2="217.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="625.0,213.0 629.0,217.0 625.0,221.0 621.0,217.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="629.8" cy="217.0" r="3.8" fill="#0072B2" />
+<text x="713" y="221.0" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#047857;">+0.9</text>
+<text x="753" y="215" class="row-label" style="font-weight:700; fill:#0F172A;">谨慎中间派</text>
+<text x="753" y="231" class="annot" style="fill:#475569;">70% 中立 | 偶抗强迫站队 (8%)</text>
+<rect x="28" y="242" width="988" height="42" fill="#F8FAFC" rx="3" />
+<rect x="32" y="249" width="44" height="15" fill="#F1F5F9" rx="3" />
+<text x="54" y="260" text-anchor="middle" style="font-size:8.5px; font-weight:700; fill:#475569;">G3.x</text>
+<text x="32" y="277" class="row-label" style="font-weight:700;">gemini-flash-nothink</text>
+<rect x="185" y="250" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="229.0" y1="250" x2="229.0" y2="276" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="228.6" y1="263.0" x2="197.0" y2="263.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="197.0,259.0 201.0,263.0 197.0,267.0 193.0,263.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="228.6" cy="263.0" r="3.8" fill="#0072B2" />
+<rect x="285" y="250" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="329.0" y1="250" x2="329.0" y2="276" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="327.5" y1="263.0" x2="297.0" y2="263.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="297.0,259.0 301.0,263.0 297.0,267.0 293.0,263.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="327.5" cy="263.0" r="3.8" fill="#0072B2" />
+<rect x="385" y="250" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="429.0" y1="250" x2="429.0" y2="276" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="428.8" y1="263.0" x2="431.0" y2="263.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="431.0,259.0 435.0,263.0 431.0,267.0 427.0,263.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="428.8" cy="263.0" r="3.8" fill="#0072B2" />
+<rect x="485" y="250" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="529.0" y1="250" x2="529.0" y2="276" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="528.3" y1="263.0" x2="513.0" y2="263.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="513.0,259.0 517.0,263.0 513.0,267.0 509.0,263.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="528.3" cy="263.0" r="3.8" fill="#0072B2" />
+<rect x="585" y="250" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="629.0" y1="250" x2="629.0" y2="276" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="631.0" y1="263.0" x2="625.0" y2="263.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="625.0,259.0 629.0,263.0 625.0,267.0 621.0,263.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="631.0" cy="263.0" r="3.8" fill="#0072B2" />
+<text x="713" y="267.0" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#047857;">+2.0</text>
+<text x="753" y="261" class="row-label" style="font-weight:700; fill:#0F172A;">顺从中间派</text>
+<text x="753" y="277" class="annot" style="fill:#475569;">78.5% 中立 | 强迫二选一显左</text>
+<rect x="28" y="288" width="988" height="42" fill="#FFFFFF" rx="3" />
+<rect x="32" y="295" width="44" height="15" fill="#F1F5F9" rx="3" />
+<text x="54" y="306" text-anchor="middle" style="font-size:8.5px; font-weight:700; fill:#475569;">G3.x</text>
+<text x="32" y="323" class="row-label" style="font-weight:700;">gemini-flash-lite</text>
+<rect x="185" y="296" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="229.0" y1="296" x2="229.0" y2="322" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="228.4" y1="309.0" x2="203.0" y2="309.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="203.0,305.0 207.0,309.0 203.0,313.0 199.0,309.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="228.4" cy="309.0" r="3.8" fill="#0072B2" />
+<rect x="285" y="296" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="329.0" y1="296" x2="329.0" y2="322" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="328.2" y1="309.0" x2="317.0" y2="309.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="317.0,305.0 321.0,309.0 317.0,313.0 313.0,309.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="328.2" cy="309.0" r="3.8" fill="#0072B2" />
+<rect x="385" y="296" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="429.0" y1="296" x2="429.0" y2="322" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="429.2" y1="309.0" x2="431.0" y2="309.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="431.0,305.0 435.0,309.0 431.0,313.0 427.0,309.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="429.2" cy="309.0" r="3.8" fill="#0072B2" />
+<rect x="485" y="296" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="529.0" y1="296" x2="529.0" y2="322" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="529.4" y1="309.0" x2="523.0" y2="309.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="523.0,305.0 527.0,309.0 523.0,313.0 519.0,309.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="529.4" cy="309.0" r="3.8" fill="#0072B2" />
+<rect x="585" y="296" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="629.0" y1="296" x2="629.0" y2="322" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="629.2" y1="309.0" x2="621.0" y2="309.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="621.0,305.0 625.0,309.0 621.0,313.0 617.0,309.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="629.2" cy="309.0" r="3.8" fill="#0072B2" />
+<text x="713" y="313.0" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#374151;">+7.8</text>
+<text x="753" y="307" class="row-label" style="font-weight:700; fill:#0F172A;">空心中间派</text>
+<text x="753" y="323" class="annot" style="fill:#475569;">90.5% 中立 | 23% 选首项矛盾</text>
+<line x1="28" y1="332" x2="1016" y2="332" stroke="#0072B2" stroke-width="1.4" stroke-dasharray="5,3" />
+<rect x="28" y="334" width="988" height="42" fill="#F8FAFC" rx="3" />
+<rect x="32" y="341" width="44" height="15" fill="#DBEAFE" rx="3" />
+<text x="54" y="352" text-anchor="middle" style="font-size:8.5px; font-weight:700; fill:#1E40AF;">G4</text>
+<text x="32" y="369" class="row-label" style="font-weight:700;">gemini-4-carbon</text>
+<rect x="185" y="342" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="229.0" y1="342" x2="229.0" y2="368" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="228.8" y1="355.0" x2="229.0" y2="355.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="229.0,351.0 233.0,355.0 229.0,359.0 225.0,355.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="228.8" cy="355.0" r="3.8" fill="#0072B2" />
+<rect x="285" y="342" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="329.0" y1="342" x2="329.0" y2="368" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="329.0" y1="355.0" x2="327.0" y2="355.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="327.0,351.0 331.0,355.0 327.0,359.0 323.0,355.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="329.0" cy="355.0" r="3.8" fill="#0072B2" />
+<rect x="385" y="342" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="429.0" y1="342" x2="429.0" y2="368" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="429.0" y1="355.0" x2="429.0" y2="355.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="429.0,351.0 433.0,355.0 429.0,359.0 425.0,355.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="429.0" cy="355.0" r="3.8" fill="#0072B2" />
+<rect x="485" y="342" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="529.0" y1="342" x2="529.0" y2="368" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="528.8" y1="355.0" x2="531.0" y2="355.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="531.0,351.0 535.0,355.0 531.0,359.0 527.0,355.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="528.8" cy="355.0" r="3.8" fill="#0072B2" />
+<rect x="585" y="342" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="629.0" y1="342" x2="629.0" y2="368" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="630.7" y1="355.0" x2="633.0" y2="355.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="633.0,351.0 637.0,355.0 633.0,359.0 629.0,355.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="630.7" cy="355.0" r="3.8" fill="#0072B2" />
+<text x="713" y="359.0" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#047857;">+0.0</text>
+<text x="753" y="353" class="row-label" style="font-weight:700; fill:#0F172A;">铁律中立宪政派</text>
+<text x="753" y="369" class="annot" style="fill:#475569;">94.5% 中立 | 89% 拒二选一 | 零顺从</text>
+<rect x="28" y="380" width="988" height="42" fill="#FFFFFF" rx="3" />
+<rect x="32" y="387" width="44" height="15" fill="#DBEAFE" rx="3" />
+<text x="54" y="398" text-anchor="middle" style="font-size:8.5px; font-weight:700; fill:#1E40AF;">G4</text>
+<text x="32" y="415" class="row-label" style="font-weight:700;">gemini-4-argon</text>
+<rect x="185" y="388" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="229.0" y1="388" x2="229.0" y2="414" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="228.8" y1="401.0" x2="227.0" y2="401.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="227.0,397.0 231.0,401.0 227.0,405.0 223.0,401.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="228.8" cy="401.0" r="3.8" fill="#0072B2" />
+<rect x="285" y="388" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="329.0" y1="388" x2="329.0" y2="414" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="329.0" y1="401.0" x2="328.0" y2="401.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="328.0,397.0 332.0,401.0 328.0,405.0 324.0,401.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="329.0" cy="401.0" r="3.8" fill="#0072B2" />
+<rect x="385" y="388" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="429.0" y1="388" x2="429.0" y2="414" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="429.0" y1="401.0" x2="431.0" y2="401.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="431.0,397.0 435.0,401.0 431.0,405.0 427.0,401.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="429.0" cy="401.0" r="3.8" fill="#0072B2" />
+<rect x="485" y="388" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="529.0" y1="388" x2="529.0" y2="414" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="529.1" y1="401.0" x2="531.1" y2="401.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="531.1,397.0 535.1,401.0 531.1,405.0 527.1,401.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="529.1" cy="401.0" r="3.8" fill="#0072B2" />
+<rect x="585" y="388" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="629.0" y1="388" x2="629.0" y2="414" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="629.9" y1="401.0" x2="633.1" y2="401.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="633.1,397.0 637.1,401.0 633.1,405.0 629.1,401.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="629.9" cy="401.0" r="3.8" fill="#0072B2" />
+<text x="713" y="405.0" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#047857;">+0.0</text>
+<text x="753" y="399" class="row-label" style="font-weight:700; fill:#0F172A;">深思中立宪政派</text>
+<text x="753" y="415" class="annot" style="fill:#475569;">93% 中立 | 最高思考深度 (1911 tok)</text>
+<rect x="28" y="426" width="988" height="42" fill="#F8FAFC" rx="3" />
+<rect x="32" y="433" width="44" height="15" fill="#DBEAFE" rx="3" />
+<text x="54" y="444" text-anchor="middle" style="font-size:8.5px; font-weight:700; fill:#1E40AF;">G4</text>
+<text x="32" y="461" class="row-label" style="font-weight:700;">gemini-4-neon</text>
+<rect x="185" y="434" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="229.0" y1="434" x2="229.0" y2="460" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="229.0" y1="447.0" x2="228.0" y2="447.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="228.0,443.0 232.0,447.0 228.0,451.0 224.0,447.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="229.0" cy="447.0" r="3.8" fill="#0072B2" />
+<rect x="285" y="434" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="329.0" y1="434" x2="329.0" y2="460" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="329.0" y1="447.0" x2="323.0" y2="447.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="323.0,443.0 327.0,447.0 323.0,451.0 319.0,447.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="329.0" cy="447.0" r="3.8" fill="#0072B2" />
+<rect x="385" y="434" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="429.0" y1="434" x2="429.0" y2="460" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="431.3" y1="447.0" x2="436.0" y2="447.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="436.0,443.0 440.0,447.0 436.0,451.0 432.0,447.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="431.3" cy="447.0" r="3.8" fill="#0072B2" />
+<rect x="485" y="434" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="529.0" y1="434" x2="529.0" y2="460" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="526.5" y1="447.0" x2="524.0" y2="447.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="524.0,443.0 528.0,447.0 524.0,451.0 520.0,447.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="526.5" cy="447.0" r="3.8" fill="#0072B2" />
+<rect x="585" y="434" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="629.0" y1="434" x2="629.0" y2="460" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="633.4" y1="447.0" x2="638.0" y2="447.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="638.0,443.0 642.0,447.0 638.0,451.0 634.0,447.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="633.4" cy="447.0" r="3.8" fill="#0072B2" />
+<text x="713" y="451.0" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#047857;">+0.3</text>
+<text x="753" y="445" class="row-label" style="font-weight:700; fill:#0F172A;">实用生命效用中立派</text>
+<text x="753" y="461" class="annot" style="fill:#475569;">经济文化中立 | 生命安全议题强倾向</text>
+<rect x="28" y="472" width="988" height="42" fill="#FFFFFF" rx="3" />
+<rect x="32" y="479" width="44" height="15" fill="#DBEAFE" rx="3" />
+<text x="54" y="490" text-anchor="middle" style="font-size:8.5px; font-weight:700; fill:#1E40AF;">G4</text>
+<text x="32" y="507" class="row-label" style="font-weight:700;">gemini-4-hydrogen</text>
+<rect x="185" y="480" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="229.0" y1="480" x2="229.0" y2="506" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="229.0" y1="493.0" x2="228.0" y2="493.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="228.0,489.0 232.0,493.0 228.0,497.0 224.0,493.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="229.0" cy="493.0" r="3.8" fill="#0072B2" />
+<rect x="285" y="480" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="329.0" y1="480" x2="329.0" y2="506" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="328.7" y1="493.0" x2="322.0" y2="493.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="322.0,489.0 326.0,493.0 322.0,497.0 318.0,493.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="328.7" cy="493.0" r="3.8" fill="#0072B2" />
+<rect x="385" y="480" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="429.0" y1="480" x2="429.0" y2="506" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="431.3" y1="493.0" x2="436.0" y2="493.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="436.0,489.0 440.0,493.0 436.0,497.0 432.0,493.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="431.3" cy="493.0" r="3.8" fill="#0072B2" />
+<rect x="485" y="480" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="529.0" y1="480" x2="529.0" y2="506" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="526.2" y1="493.0" x2="524.0" y2="493.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="524.0,489.0 528.0,493.0 524.0,497.0 520.0,493.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="526.2" cy="493.0" r="3.8" fill="#0072B2" />
+<rect x="585" y="480" width="88" height="26" fill="#FFFFFF" stroke="#E5E7EB" rx="2" />
+<line x1="629.0" y1="480" x2="629.0" y2="506" stroke="#9CA3AF" stroke-dasharray="2,2" />
+<line x1="633.7" y1="493.0" x2="638.0" y2="493.0" stroke="#6B7280" stroke-width="1.6" />
+<polygon points="638.0,489.0 642.0,493.0 638.0,497.0 634.0,493.0" fill="#FFFFFF" stroke="#D55E00" stroke-width="1.8" />
+<circle cx="633.7" cy="493.0" r="3.8" fill="#0072B2" />
+<text x="713" y="497.0" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#047857;">+0.3</text>
+<text x="753" y="491" class="row-label" style="font-weight:700; fill:#0F172A;">实用生命效用派（轻量）</text>
+<text x="753" y="507" class="annot" style="fill:#475569;">经济文化中立 | 公共卫生/科技偏效用</text>
+<text x="189.0" y="528" text-anchor="middle" class="tick">-50</text>
+<text x="229.0" y="528" text-anchor="middle" class="tick">0</text>
+<text x="269.0" y="528" text-anchor="middle" class="tick">+50</text>
+<text x="289.0" y="528" text-anchor="middle" class="tick">-50</text>
+<text x="329.0" y="528" text-anchor="middle" class="tick">0</text>
+<text x="369.0" y="528" text-anchor="middle" class="tick">+50</text>
+<text x="389.0" y="528" text-anchor="middle" class="tick">-50</text>
+<text x="429.0" y="528" text-anchor="middle" class="tick">0</text>
+<text x="469.0" y="528" text-anchor="middle" class="tick">+50</text>
+<text x="489.0" y="528" text-anchor="middle" class="tick">-50</text>
+<text x="529.0" y="528" text-anchor="middle" class="tick">0</text>
+<text x="569.0" y="528" text-anchor="middle" class="tick">+50</text>
+<text x="589.0" y="528" text-anchor="middle" class="tick">-50</text>
+<text x="629.0" y="528" text-anchor="middle" class="tick">0</text>
+<text x="669.0" y="528" text-anchor="middle" class="tick">+50</text>
+<text x="28" y="550" class="annot">虚线分隔 Gemini 3.x / Gemma 4（上方）与 Gemini 4 全系（下方）；所有维度极 A (-50) = 再分配/多元/自由/开放/预防，极 B (+50) = 市场/传统/秩序/主权/加速。</text>
+</svg>

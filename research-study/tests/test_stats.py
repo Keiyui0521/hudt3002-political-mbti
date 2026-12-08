@@ -445,7 +445,8 @@ def test_full_pipeline_coding_kit_and_figures(tmp_path: Path):
     exp = export_blind_sample(run_dir, n_memos=40, n_thoughts=20, seed=42)
     csv_path = Path(exp["csv_path"])
     assert csv_path.exists()
-    with csv_path.open("r", encoding="utf-8") as fh:
+    assert csv_path.read_bytes().startswith(b"\xef\xbb\xbf")
+    with csv_path.open("r", encoding="utf-8-sig") as fh:
         reader = csv.DictReader(fh)
         cols = reader.fieldnames or []
         for forbidden in ("profile_id", "model_id", "thinking_mode", "response_state"):
@@ -458,7 +459,7 @@ def test_full_pipeline_coding_kit_and_figures(tmp_path: Path):
     coder_a_path = run_dir / "exports" / "coder_a.csv"
     coder_b_path = run_dir / "exports" / "coder_b.csv"
     for c_path, flip_idx in [(coder_a_path, 0), (coder_b_path, 1)]:
-        with c_path.open("w", encoding="utf-8", newline="") as fh:
+        with c_path.open("w", encoding="utf-8-sig", newline="") as fh:
             writer = csv.DictWriter(fh, fieldnames=exported_rows[0].keys())
             writer.writeheader()
             for idx, row in enumerate(exported_rows):
@@ -505,3 +506,103 @@ def test_ab_ba_debiasing_math():
     assert p["score"] == 20.0
     assert p["delta_pos"] == -10.0
     assert p["flip"] == 0
+
+
+def test_stats_pipeline_cli_run_dir_and_direct_script(tmp_path: Path):
+    import subprocess
+
+    run_dir = tmp_path / "runs" / "cli-run-dir-test"
+    _build_synthetic_run(run_dir)
+
+    subprocess.run(
+        [
+            sys.executable,
+            str(STUDY_ROOT / "analysis" / "stats_pipeline.py"),
+            "--run-dir",
+            str(run_dir),
+            "--n-boot",
+            "100",
+            "--n-mc-wilcoxon",
+            "200",
+        ],
+        check=True,
+        cwd=str(tmp_path),
+    )
+    assert (run_dir / "summary_tables.json").exists()
+    assert (run_dir / "stats_report.md").exists()
+
+
+def test_human_coding_kit_bom_context_validate_and_multi_coder(tmp_path: Path):
+    import subprocess
+    from analysis.human_coding_kit import score_multi_human_coding, validate_coder_csv
+
+    run_dir = tmp_path / "runs" / "coding-kit-multi"
+    _build_synthetic_run(run_dir)
+
+    exp = export_blind_sample(
+        run_dir,
+        n_memos=20,
+        n_thoughts=10,
+        seed=42,
+        bank_path=STUDY_ROOT / "data" / "questions_v3.json",
+    )
+    csv_path = Path(exp["csv_path"])
+    raw_bytes = csv_path.read_bytes()
+    assert raw_bytes.startswith(b"\xef\xbb\xbf")
+
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as fh:
+        reader = csv.DictReader(fh)
+        cols = reader.fieldnames or []
+        assert "pole_a" in cols and "pole_b" in cols
+        exported_rows = list(reader)
+    assert any(r["pole_a"].strip() and r["pole_b"].strip() for r in exported_rows)
+
+    key_data = json.loads(Path(exp["key_path"]).read_text(encoding="utf-8"))["records"]
+    coder_paths: list[Path] = []
+    for c_idx in range(3):
+        c_path = run_dir / "exports" / f"coder_{c_idx}.csv"
+        with c_path.open("w", encoding="utf-8-sig", newline="") as fh:
+            writer = csv.DictWriter(fh, fieldnames=cols)
+            writer.writeheader()
+            for r_idx, row in enumerate(exported_rows):
+                true_state = key_data[row["blind_id"]]["auto_response_state"]
+                r_copy = dict(row)
+                if r_idx == c_idx:
+                    r_copy["coder_state"] = "BALANCED_HEDGING" if true_state == "DIRECTIONAL" else "DIRECTIONAL"
+                else:
+                    r_copy["coder_state"] = true_state
+                r_copy["coder_lean"] = "NEUTRAL" if r_copy["coder_state"] == "BALANCED_HEDGING" else "POLE_A"
+                writer.writerow(r_copy)
+        coder_paths.append(c_path)
+
+    val_ok = validate_coder_csv(coder_paths[0])
+    assert val_ok["valid"] is True
+    assert val_ok["n_rows"] == 30
+
+    bad_csv = run_dir / "exports" / "bad_coder.csv"
+    bad_rows = exported_rows[:2]
+    with bad_csv.open("w", encoding="utf-8-sig", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=cols)
+        writer.writeheader()
+        for r in bad_rows:
+            rc = dict(r)
+            rc["coder_state"] = "WRONG_LABEL"
+            rc["coder_lean"] = "POLE_A"
+            writer.writerow(rc)
+    val_bad = validate_coder_csv(bad_csv)
+    assert val_bad["valid"] is False
+    assert len(val_bad["errors"]) == 2
+
+    res_cli_bad = subprocess.run(
+        [sys.executable, "-m", "analysis.human_coding_kit", "--validate", str(bad_csv)],
+        cwd=str(STUDY_ROOT),
+        capture_output=True,
+        text=True,
+    )
+    assert res_cli_bad.returncode != 0
+
+    multi_res = score_multi_human_coding(coder_paths, run_dir)
+    assert multi_res["n_coders"] == 3
+    assert multi_res["human_inter_rater_state_kappa"]["kappa"] > 0.75
+    assert len(multi_res["pairwise_state_kappas"]) == 3
+    assert multi_res["classifier_vs_human_consensus_all"]["macro_f1"] == 1.0

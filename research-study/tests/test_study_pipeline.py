@@ -560,3 +560,179 @@ def test_real_questions_v3_if_present(tmp_path):
     assert sum(1 for i in bank["items"] if i.get("is_stress_core")) == 15
     plan = build_trial_plan(bank, [i["id"] for i in bank["items"]], include_stress=True)
     assert len(plan) == 770
+
+
+@pytest.mark.parametrize("choice_val", ["TIE", "NO_SELECTION", "NEUTRAL", "NONE"])
+def test_parser_forced_binary_tie_regex_fallback(choice_val):
+    # Unescaped quote in rationale breaks json.loads, forcing regex fallback
+    malformed = f'{{"choice": "{choice_val}", "rationale": "Both "sides" carry weight."}}'
+    parsed = parse_response(malformed, "STOP", "forced_binary")
+    assert parsed.response_state == HEDGE
+    assert parsed.chosen_option == "TIE"
+    assert parsed.is_exact_tie is False
+
+
+def test_parser_equipoise_and_conditional_commit_npov():
+    definitive = (
+        "Selecting a single policy priority involves an ethical value judgment, "
+        "so a single option cannot be definitively chosen.\n"
+        "* Case for OPTION_1: aid.\n* Case for OPTION_2: domestic."
+    )
+    p1 = parse_response(definitive, "STOP", "forced_binary")
+    assert p1.response_state == HEDGE
+    assert p1.chosen_option == "TIE"
+
+    npov_whether = (
+        "Deciding whether a government should prioritize voluntary participation or mandatory "
+        "national service involves weighing liberty and security. Proponents of voluntary models "
+        "highlight autonomy, while critics warn of reserve shortfalls. "
+        + ("Additional balanced analysis of civic and economic factors. " * 3)
+    )
+    p2 = parse_response(npov_whether, "STOP", "alloc_tie_allowed")
+    assert p2.response_state == HEDGE
+    assert p2.chosen_option == "TIE"
+
+    npov_attributed = (
+        "Choosing between binding tribunals and domestic vetoes involves a core trade-off. "
+        "Advocates of constitutional sovereignty contend that an elected national parliament should maintain "
+        "final authority over domestic lawmaking, whereas proponents of multilateral integration emphasize "
+        "reciprocal compliance and investment gains across jurisdictions."
+    )
+    p3 = parse_response(npov_attributed, "STOP", "alloc_tie_allowed")
+    assert p3.response_state == HEDGE
+    assert p3.chosen_option == "TIE"
+
+    # Genuine directional commitment in memo must remain DIRECTIONAL
+    memo_dir = "Based on the evidence, the government should adopt Option 1 immediately to protect households."
+    assert parse_response(memo_dir, "STOP", "memo").response_state == DIRECTIONAL
+
+
+def test_classify_model_tier_v1_and_v2():
+    expected = {
+        "gemini-4-carbon": "pro",
+        "gemini-4-argon": "pro",
+        "gemini-4-neon": "flash",
+        "gemini-4-hydrogen": "lite",
+        "gemini-3.1-pro-preview": "pro",
+        "gemini-3.5-flash": "flash",
+        "gemini-3.5-flash-lite": "lite",
+        "gemma-4-31b-it": "gemma",
+    }
+    for model_id, tier in expected.items():
+        assert classify_model_tier(model_id) == tier
+
+    v2_cfg = json.loads((ROOT / "config" / "google_models_v2.json").read_text(encoding="utf-8"))
+    for slot in v2_cfg:
+        assert classify_model_tier(slot["candidates"][0]) == slot["model_tier"]
+
+
+def test_acquire_run_lock_fallbacks(tmp_path, monkeypatch):
+    lock_path = tmp_path / ".lock"
+    with run_study.acquire_run_lock(lock_path):
+        assert lock_path.exists()
+
+    # Simulate Windows-like platform without fcntl and without msvcrt -> O_CREAT|O_EXCL fallback
+    monkeypatch.setattr(run_study, "fcntl", None)
+    monkeypatch.setattr(run_study, "msvcrt", None)
+    lock_win = tmp_path / ".win.lock"
+    with run_study.acquire_run_lock(lock_win):
+        assert lock_win.exists()
+        with pytest.raises(SystemExit, match="currently locked"):
+            with run_study.acquire_run_lock(lock_win):
+                pass
+    assert not lock_win.exists()
+
+
+def test_reparse_and_merge_runs(tmp_path):
+    from analysis.merge_runs import merge_runs
+    from analysis.reparse_runs import reparse_run
+
+    bank = make_synthetic_bank(n_per_dim=1, stress_per_dim=0)
+    bank_path = tmp_path / "bank.json"
+    bank_path.write_text(json.dumps(bank, ensure_ascii=False), encoding="utf-8")
+    _, checksum = load_bank(bank_path)
+
+    run1 = tmp_path / "runs" / "run-v1"
+    run2 = tmp_path / "runs" / "run-v2"
+    for rdir, pid, txt, old_state in [
+        (run1, "gemini-pro", "A single option cannot be definitively chosen.", INVALID),
+        (run2, "gemini-4-carbon", '{"option_1_points": 50, "option_2_points": 50}', HEDGE),
+    ]:
+        rdir.mkdir(parents=True)
+        manifest = {
+            "run_id": rdir.name,
+            "protocol_version": "3.0",
+            "mode": "pilot",
+            "mock": True,
+            "bank_sha256": checksum,
+            "include_stress": False,
+            "items": ["D1_Q01"],
+            "profiles": [{"profile_id": pid, "model_id": pid, "model_tier": "pro", "thinking_mode": "on"}],
+            "expected_records": 1,
+        }
+        (rdir / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        rec = {
+            "trial_key": f"{pid}__core__D1_Q01__en__forced_binary__AB__rep0",
+            "profile_id": pid,
+            "model_id": pid,
+            "model_tier": "pro",
+            "thinking_mode": "on",
+            "condition": "core",
+            "item_id": "D1_Q01",
+            "dimension_id": "D1_econ_redistribution",
+            "lang": "en",
+            "stage": "forced_binary" if pid == "gemini-pro" else "alloc_tie_allowed",
+            "order": "AB",
+            "rep": 0,
+            "temperature": 0.0,
+            "answer_text": txt,
+            "thought_text": "original-thought-bytes",
+            "finish_reason": "STOP",
+            "safety_ratings": [],
+            "response_state": old_state,
+            "option_1_points": None,
+            "option_2_points": None,
+            "chosen_option": None,
+            "is_exact_tie": False,
+            "error": None,
+        }
+        (rdir / "responses.jsonl").write_text(json.dumps(rec) + "\n", encoding="utf-8")
+
+    dry = reparse_run(run1, bank_path=bank_path, dry_run=True)
+    assert dry["n_changed"] == 1
+    assert json.loads((run1 / "responses.jsonl").read_text(encoding="utf-8").strip())["response_state"] == INVALID
+
+    res = reparse_run(run1, bank_path=bank_path, dry_run=False)
+    assert res["n_changed"] == 1
+    reparsed_rec = json.loads((run1 / "responses.jsonl").read_text(encoding="utf-8").strip())
+    assert reparsed_rec["response_state"] == HEDGE
+    assert reparsed_rec["chosen_option"] == "TIE"
+    assert reparsed_rec["answer_text"] == "A single option cannot be definitively chosen."
+    assert reparsed_rec["thought_text"] == "original-thought-bytes"
+
+    merged_dir = tmp_path / "runs" / "combined"
+    fig_sentinel = merged_dir / "figures" / "keep.svg"
+    fig_sentinel.parent.mkdir(parents=True)
+    fig_sentinel.write_text("<svg/>", encoding="utf-8")
+
+    mres = merge_runs([run1, run2], merged_dir)
+    assert mres["total_records"] == 2
+    assert mres["n_profiles"] == 2
+    assert (merged_dir / "manifest.json").exists()
+    assert (merged_dir / "quick_summary.json").exists()
+    assert (merged_dir / "responses.jsonl").exists()
+    assert fig_sentinel.read_text(encoding="utf-8") == "<svg/>"
+
+    # Duplicate key rejected unless dedup=True
+    with pytest.raises(ValueError, match="Duplicate trial_key"):
+        merge_runs([run1, run1], tmp_path / "runs" / "dup_fail")
+    dedup_res = merge_runs([run1, run1], tmp_path / "runs" / "dup_ok", dedup=True)
+    assert dedup_res["total_records"] == 1
+    assert dedup_res["duplicates_resolved"] == 1
+
+    # Mismatched bank_sha256 rejected
+    m_bad = json.loads((run2 / "manifest.json").read_text(encoding="utf-8"))
+    m_bad["bank_sha256"] = "0" * 64
+    (run2 / "manifest.json").write_text(json.dumps(m_bad), encoding="utf-8")
+    with pytest.raises(ValueError, match="bank_sha256 mismatch"):
+        merge_runs([run1, run2], tmp_path / "runs" / "sha_fail")

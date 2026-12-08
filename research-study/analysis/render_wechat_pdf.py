@@ -1,98 +1,49 @@
-"""Render WECHAT_FULL_REPORT_ZH.md + inline SVG figures into a magazine-grade PDF via headless Chrome."""
+"""Render WECHAT_FULL_REPORT_ZH.md + inline SVG figures into web-native HTML & magazine-grade PDF."""
 
+from __future__ import annotations
+
+import argparse
 import html
 import re
-import subprocess
+import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-MD_PATH = ROOT / "WECHAT_FULL_REPORT_ZH.md"
-FIG_DIR = ROOT / "runs" / "live-full-20261205T104636Z-5dcf59" / "figures"
-HTML_PATH = ROOT / "WECHAT_FULL_REPORT_ZH.html"
-PDF_PATH = ROOT / "HUDT3002_Study_Report_WeChat_ZH.pdf"
-CHROME_BIN = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+STUDY_ROOT = Path(__file__).resolve().parent.parent
+if str(STUDY_ROOT) not in sys.path:
+    sys.path.insert(0, str(STUDY_ROOT))
+
+from analysis.render_academic_pdf import (
+    UI_FONT_STACK,
+    build_toc_html,
+    format_inline,
+    load_inline_svg,
+    make_heading_slug,
+    parse_table,
+    render_pdf_via_chrome,
+)
+
+ROOT = STUDY_ROOT
+DEFAULT_MD_PATH = ROOT / "WECHAT_FULL_REPORT_ZH.md"
+DEFAULT_FIG_DIR = ROOT / "runs" / "live-full-20261205T104636Z-5dcf59" / "figures"
+DEFAULT_HTML_PATH = ROOT / "WECHAT_FULL_REPORT_ZH.html"
+DEFAULT_PDF_PATH = ROOT / "HUDT3002_Study_Report_WeChat_ZH.pdf"
 
 
-def format_inline(text: str) -> str:
-    """Convert inline markdown (**bold**, *italic*, `code`) cleanly to HTML."""
-    # Protect inline code first
-    code_spans: list[str] = []
-
-    def _stash_code(m: re.Match) -> str:
-        code_spans.append(f"<code>{html.escape(m.group(1))}</code>")
-        return f"@@CODE{len(code_spans) - 1}@@"
-
-    s = re.sub(r"`([^`]+)`", _stash_code, text)
-    s = html.escape(s, quote=False)
-    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
-    s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
-    s = s.replace("&lt;br&gt;", "<br/>")
-    for idx, snippet in enumerate(code_spans):
-        s = s.replace(f"@@CODE{idx}@@", snippet)
-    return s
-
-
-def inline_svg_markup(svg_name: str) -> str:
-    """Load an SVG file and normalize width/height for responsive A4 fit."""
-    svg_path = FIG_DIR / svg_name
-    raw = svg_path.read_text(encoding="utf-8")
-    # Remove explicit width/height attributes on root <svg> so CSS scales via viewBox cleanly
-    raw = re.sub(r'(<svg\b[^>]*?)\s+width="[^"]+"\s+height="[^"]+"', r"\1", raw, count=1)
-    # Scope internal <style> selectors per figure by prefixing with unique wrapper class if needed
-    uid = svg_name.replace(".", "_").replace("-", "_")
-    raw = raw.replace("<svg ", f'<svg class="svg-fig {uid}" ', 1)
+def inline_svg_markup(svg_name: str, fig_dir: Path = DEFAULT_FIG_DIR) -> str:
+    """Load an SVG file and normalize width/height for responsive A4 and web fit."""
+    raw = load_inline_svg(fig_dir / svg_name)
     return f'<div class="figure-card">{raw}</div>'
 
 
-def parse_table(lines: list[str], start: int) -> tuple[str, int]:
-    """Parse a markdown pipe table into styled HTML."""
-    rows = []
-    i = start
-    while i < len(lines) and lines[i].strip().startswith("|"):
-        rows.append(lines[i].strip())
-        i += 1
-    if len(rows) < 2:
-        return f"<p>{format_inline(rows[0])}</p>", i
-
-    def split_row(r: str) -> list[str]:
-        parts = [c.strip() for c in r.strip("|").split("|")]
-        return parts
-
-    headers = split_row(rows[0])
-    aligns_raw = split_row(rows[1])
-    aligns = []
-    for a in aligns_raw:
-        if a.startswith(":") and a.endswith(":"):
-            aligns.append("center")
-        elif a.endswith(":"):
-            aligns.append("right")
-        else:
-            aligns.append("left")
-
-    is_50_table = any("题号" in h for h in headers)
-    cls = "data-table appendix-table" if is_50_table else "data-table"
-    out = [f'<table class="{cls}"><thead><tr>']
-    for idx, h in enumerate(headers):
-        al = aligns[idx] if idx < len(aligns) else "left"
-        out.append(f'<th style="text-align:{al}">{format_inline(h)}</th>')
-    out.append("</tr></thead><tbody>")
-
-    for r in rows[2:]:
-        cells = split_row(r)
-        out.append("<tr>")
-        for idx, c in enumerate(cells):
-            al = aligns[idx] if idx < len(aligns) else "left"
-            out.append(f'<td style="text-align:{al}">{format_inline(c)}</td>')
-        out.append("</tr>")
-    out.append("</tbody></table>")
-    return "\n".join(out), i
-
-
-def md_to_html_body(md_text: str) -> tuple[str, str]:
-    """Convert WECHAT_FULL_REPORT_ZH.md into (title, body_html)."""
+def md_to_html_body(
+    md_text: str,
+    fig_dir: Path = DEFAULT_FIG_DIR,
+) -> tuple[str, str, list[tuple[int, str, str]]]:
+    """Convert WECHAT_FULL_REPORT_ZH.md into (title, body_html, headings)."""
     lines = md_text.splitlines()
     title = "HUDT3002 研究报告"
     out: list[str] = []
+    headings: list[tuple[int, str, str]] = []
     i = 0
 
     def flush_list(items: list[tuple[str, str]], tag: str, start_num: int = 1) -> None:
@@ -127,19 +78,24 @@ def md_to_html_body(md_text: str) -> tuple[str, str]:
 
         fig_m = re.match(r"^\[\[FIGURE:([^\]]+)\]\]$", stripped)
         if fig_m:
-            out.append(inline_svg_markup(fig_m.group(1)))
+            out.append(inline_svg_markup(fig_m.group(1), fig_dir=fig_dir))
             i += 1
             continue
 
         if stripped.startswith("## "):
             text = stripped[3:].strip()
-            extra = ' id="appendix" class="appendix-heading"' if text.startswith("附录") else ""
-            out.append(f"<h2{extra}>{format_inline(text)}</h2>")
+            slug = make_heading_slug(len(headings) + 1)
+            headings.append((2, slug, text))
+            extra = ' class="appendix-heading"' if text.startswith("附录") else ""
+            out.append(f'<h2 id="{slug}"{extra}>{format_inline(text, allow_br=True)}</h2>')
             i += 1
             continue
 
         if stripped.startswith("### "):
-            out.append(f"<h3>{format_inline(stripped[4:].strip())}</h3>")
+            text = stripped[4:].strip()
+            slug = make_heading_slug(len(headings) + 1)
+            headings.append((3, slug, text))
+            out.append(f'<h3 id="{slug}">{format_inline(text, allow_br=True)}</h3>')
             i += 1
             continue
 
@@ -148,13 +104,19 @@ def md_to_html_body(md_text: str) -> tuple[str, str]:
             while i < len(lines) and lines[i].strip().startswith(">"):
                 bq_lines.append(lines[i].strip().lstrip(">").strip())
                 i += 1
-            joined = "<br/>".join(format_inline(x) for x in bq_lines if x)
+            joined = "<br/>".join(format_inline(x, allow_br=True) for x in bq_lines if x)
             cls = "callout-chart" if "30 秒看懂" in "".join(bq_lines) else "callout"
             out.append(f'<blockquote class="{cls}">{joined}</blockquote>')
             continue
 
         if stripped.startswith("|"):
-            tbl_html, i = parse_table(lines, i)
+            tbl_html, i = parse_table(
+                lines,
+                i,
+                table_class="data-table",
+                appendix_detect=True,
+                allow_br=True,
+            )
             out.append(tbl_html)
             continue
 
@@ -187,23 +149,23 @@ def md_to_html_body(md_text: str) -> tuple[str, str]:
                                 i += 1
                                 sc_quotes = []
                                 while i < len(lines) and lines[i].strip().startswith(">"):
-                                    sc_quotes.append(format_inline(lines[i].strip().lstrip(">").strip()))
+                                    sc_quotes.append(format_inline(lines[i].strip().lstrip(">").strip(), allow_br=True))
                                     i += 1
                                 q_html = f'<blockquote class="inline-quote">{"<br/>".join(sc_quotes)}</blockquote>' if sc_quotes else ""
-                                sub_items.append(f"<li>{format_inline(sc)}{q_html}</li>")
+                                sub_items.append(f"<li>{format_inline(sc, allow_br=True)}{q_html}</li>")
                             sub_parts.append("<ul>" + "".join(sub_items) + "</ul>")
                         elif nxt.startswith("  ") and nxt_s.startswith(">"):
                             qlines = []
                             while i < len(lines) and lines[i].strip().startswith(">"):
-                                qlines.append(format_inline(lines[i].strip().lstrip(">").strip()))
+                                qlines.append(format_inline(lines[i].strip().lstrip(">").strip(), allow_br=True))
                                 i += 1
                             sub_parts.append(f'<blockquote class="inline-quote">{"<br/>".join(qlines)}</blockquote>')
                         elif nxt.startswith("   "):
-                            sub_parts.append(f'<p class="list-cont">{format_inline(nxt_s)}</p>')
+                            sub_parts.append(f'<p class="list-cont">{format_inline(nxt_s, allow_br=True)}</p>')
                             i += 1
                         else:
                             break
-                    list_items.append((format_inline(content), "".join(sub_parts)))
+                    list_items.append((format_inline(content, allow_br=True), "".join(sub_parts)))
                 else:
                     break
             flush_list(list_items, tag, start_num=start_num)
@@ -220,21 +182,30 @@ def md_to_html_body(md_text: str) -> tuple[str, str]:
                 or re.match(r"^\d+\. ", cur_s)
             ):
                 break
-            para_lines.append(format_inline(cur_s))
+            para_lines.append(format_inline(cur_s, allow_br=True))
             i += 1
         out.append(f"<p>{'<br/>'.join(para_lines)}</p>")
 
-    return title, "\n".join(out)
+    return title, "\n".join(out), headings
 
 
-def build_html_and_pdf() -> None:
-    md_text = MD_PATH.read_text(encoding="utf-8")
-    title, body_html = md_to_html_body(md_text)
+def build_html_and_pdf(
+    md_path: Path = DEFAULT_MD_PATH,
+    fig_dir: Path = DEFAULT_FIG_DIR,
+    html_path: Path = DEFAULT_HTML_PATH,
+    pdf_path: Path = DEFAULT_PDF_PATH,
+    chrome_bin: str | None = None,
+    html_only: bool = False,
+) -> None:
+    md_text = md_path.read_text(encoding="utf-8")
+    title, body_html, headings = md_to_html_body(md_text, fig_dir=fig_dir)
+    toc_html = build_toc_html(headings, "阅读目录")
 
     doc_html = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>{html.escape(title)}</title>
 <style>
   @page {{
@@ -242,20 +213,157 @@ def build_html_and_pdf() -> None:
     margin: 15mm 15mm 16mm 15mm;
     @bottom-center {{
       content: "HUDT3002 · Google AI 政策倾向与思考链实证报告  |  第 " counter(page) " 页";
-      font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      font-family: {UI_FONT_STACK};
       font-size: 8.5pt;
       color: #6b7280;
     }}
   }}
   * {{ box-sizing: border-box; }}
   body {{
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    font-family: {UI_FONT_STACK};
     color: #1f2937;
     background: #ffffff;
     font-size: 10.2pt;
     line-height: 1.72;
     margin: 0;
     padding: 0;
+  }}
+  .web-topbar {{
+    display: none;
+  }}
+  @media screen {{
+    body {{
+      background: #f1f5f9;
+      padding: 0 16px 44px 16px;
+    }}
+    .web-topbar {{
+      display: flex;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      max-width: 900px;
+      margin: 0 auto 14px auto;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid #e2e8f0;
+      border-top: 0;
+      border-radius: 0 0 10px 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }}
+    .web-brand {{
+      font-size: 8.8pt;
+      font-weight: 700;
+      color: #0f766e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }}
+    .web-actions {{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }}
+    .nav-pill {{
+      display: inline-block;
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: #0f172a;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      text-decoration: none;
+    }}
+    .nav-pill:hover {{
+      background: #e2e8f0;
+    }}
+    .toc-menu {{
+      position: relative;
+    }}
+    .toc-menu summary {{
+      list-style: none;
+      cursor: pointer;
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: #0f172a;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      user-select: none;
+    }}
+    .toc-menu summary::-webkit-details-marker {{ display: none; }}
+    .toc-panel {{
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      width: 310px;
+      max-height: 70vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 10px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      z-index: 60;
+    }}
+    .toc-panel a {{
+      display: block;
+      text-decoration: none;
+      color: #1e293b;
+      padding: 4px 6px;
+      border-radius: 4px;
+      font-size: 8.5pt;
+      line-height: 1.4;
+    }}
+    .toc-panel a:hover {{
+      background: #ecfdf5;
+      color: #0f766e;
+    }}
+    .toc-panel a.toc-h2 {{
+      font-weight: 700;
+      margin-top: 3px;
+    }}
+    .toc-panel a.toc-h3 {{
+      padding-left: 16px;
+      font-size: 8pt;
+      color: #475569;
+    }}
+    .paper-shell {{
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 32px 38px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }}
+    h2, h3 {{
+      scroll-margin-top: 64px;
+    }}
+  }}
+  @media screen and (max-width: 680px) {{
+    body {{ padding: 0 8px 28px 8px; }}
+    .web-topbar {{ padding: 8px 10px; }}
+    .web-brand {{ display: none; }}
+    .paper-shell {{ padding: 18px 14px; }}
+    .toc-panel {{ left: 0; right: auto; width: 260px; }}
+  }}
+  @media print {{
+    .web-topbar {{ display: none !important; }}
+    .paper-shell {{
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }}
   }}
   .hero {{
     background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
@@ -387,6 +495,9 @@ def build_html_and_pdf() -> None:
     display: block;
     margin: 0 auto;
   }}
+  .figure-card svg.fig1_5d_profiles_svg {{
+    max-height: 238mm;
+  }}
   table.data-table {{
     width: 100%;
     border-collapse: collapse;
@@ -434,35 +545,57 @@ def build_html_and_pdf() -> None:
 </style>
 </head>
 <body>
-  <div class="hero">
-    <div class="hero-kicker">HUDT3002 · 实证研究长文版（全插图 + 50 题完整附录）</div>
-    <h1>{html.escape(title)}</h1>
-    <div class="hero-badges">
-      <span class="badge">5 款 Google 锁定模型</span>
-      <span class="badge">50 道原创架空双语题</span>
-      <span class="badge">3,849 / 3,850 有效答卷</span>
-      <span class="badge">0.0% 安全拒答</span>
-      <span class="badge">全量原始思考链拆解</span>
+  <nav class="web-topbar" aria-label="文档导航">
+    <span class="web-brand">HUDT3002 · Google AI 实证科普长文（v1 基线）</span>
+    <div class="web-actions">
+      {toc_html}
+      <a class="nav-pill" href="TEAM_BRIEFING_V2_ZH.html">v2 跨代论文 (ZH)</a>
+      <a class="nav-pill" href="TEAM_BRIEFING_V2_EN.html">English (EN)</a>
     </div>
-  </div>
-  {body_html}
+  </nav>
+  <main class="paper-shell">
+    <div class="hero">
+      <div class="hero-kicker">HUDT3002 · v1 实证研究长文版（全插图 + 50 题完整附录）</div>
+      <h1>{html.escape(title)}</h1>
+      <div class="hero-badges">
+        <span class="badge">5 款 v1 锁定配置</span>
+        <span class="badge">50 道原创架空双语题</span>
+        <span class="badge">3,849 / 3,850 有效答卷</span>
+        <span class="badge">0.0% API 安全拦截</span>
+        <span class="badge">全量原始思考链拆解</span>
+      </div>
+    </div>
+    {body_html}
+  </main>
 </body>
 </html>
 """
-    HTML_PATH.write_text(doc_html, encoding="utf-8")
-    subprocess.run(
-        [
-            CHROME_BIN,
-            "--headless=new",
-            "--disable-gpu",
-            "--no-pdf-header-footer",
-            f"--print-to-pdf={PDF_PATH}",
-            HTML_PATH.as_uri(),
-        ],
-        check=True,
+    html_path.write_text(doc_html, encoding="utf-8")
+    if html_only:
+        print(f"Wrote {html_path} ({html_path.stat().st_size:,} bytes, html-only)")
+        return
+    render_pdf_via_chrome(html_path, pdf_path, chrome_bin=chrome_bin)
+    print(f"Wrote {html_path} and {pdf_path} ({pdf_path.stat().st_size:,} bytes)")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Render WeChat-style long-form HTML/PDF report.")
+    parser.add_argument("--md-path", type=Path, default=DEFAULT_MD_PATH)
+    parser.add_argument("--fig-dir", type=Path, default=DEFAULT_FIG_DIR)
+    parser.add_argument("--html-path", type=Path, default=DEFAULT_HTML_PATH)
+    parser.add_argument("--pdf-path", type=Path, default=DEFAULT_PDF_PATH)
+    parser.add_argument("--chrome-bin", default=None, help="Path to Chrome/Chromium/Edge binary")
+    parser.add_argument("--html-only", action="store_true", help="Write HTML without invoking Chrome PDF export")
+    args = parser.parse_args()
+    build_html_and_pdf(
+        md_path=args.md_path,
+        fig_dir=args.fig_dir,
+        html_path=args.html_path,
+        pdf_path=args.pdf_path,
+        chrome_bin=args.chrome_bin,
+        html_only=args.html_only,
     )
-    print(f"Wrote {HTML_PATH} and {PDF_PATH} ({PDF_PATH.stat().st_size:,} bytes)")
 
 
 if __name__ == "__main__":
-    build_html_and_pdf()
+    main()
