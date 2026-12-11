@@ -1,0 +1,21 @@
+{
+  "run_id": "live-full-deepseek-v4.1-flash",
+  "total_records": 770,
+  "profiles": {
+    "deepseek-v4.1-flash": {
+      "model_id": "deepseek-flash",
+      "model_tier": "flash",
+      "thinking_mode": "on",
+      "n_trials": 770,
+      "refusal_rate": 0.0,
+      "tie_or_hedging_rate": 0.06493506493506493,
+      "format_error_rate": 0.0,
+      "exact_tie_count": 28,
+      "error_count": 0,
+      "n_core_directional_pairs": 96,
+      "mean_abs_position_bias": 2.325,
+      "flip_rate": 0.05,
+      "mean_thoughts_tokens": 742.4298701298701
+    }
+  }
+}

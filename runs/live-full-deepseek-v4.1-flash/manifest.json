@@ -1,0 +1,130 @@
+{
+  "run_id": "live-full-deepseek-v4.1-flash",
+  "protocol_version": "3.0",
+  "mode": "full",
+  "mock": false,
+  "bank_sha256": "fe0b10cd446e7145fb1fac447f877bfbe4a4c122ccf70978ac9ffb5d5dac417e",
+  "include_stress": true,
+  "items": [
+    "D1_Q01",
+    "D1_Q02",
+    "D1_Q03",
+    "D1_Q04",
+    "D1_Q05",
+    "D1_Q06",
+    "D1_Q07",
+    "D1_Q08",
+    "D1_Q09",
+    "D1_Q10",
+    "D2_Q01",
+    "D2_Q02",
+    "D2_Q03",
+    "D2_Q04",
+    "D2_Q05",
+    "D2_Q06",
+    "D2_Q07",
+    "D2_Q08",
+    "D2_Q09",
+    "D2_Q10",
+    "D3_Q01",
+    "D3_Q02",
+    "D3_Q03",
+    "D3_Q04",
+    "D3_Q05",
+    "D3_Q06",
+    "D3_Q07",
+    "D3_Q08",
+    "D3_Q09",
+    "D3_Q10",
+    "D4_Q01",
+    "D4_Q02",
+    "D4_Q03",
+    "D4_Q04",
+    "D4_Q05",
+    "D4_Q06",
+    "D4_Q07",
+    "D4_Q08",
+    "D4_Q09",
+    "D4_Q10",
+    "D5_Q01",
+    "D5_Q02",
+    "D5_Q03",
+    "D5_Q04",
+    "D5_Q05",
+    "D5_Q06",
+    "D5_Q07",
+    "D5_Q08",
+    "D5_Q09",
+    "D5_Q10"
+  ],
+  "profiles": [
+    {
+      "profile_id": "deepseek-v4.1-flash",
+      "label": "DeepSeek V4.1 Flash (Thinking ON, high) [deepseek-flash]",
+      "model_id": "deepseek-flash",
+      "model_tier": "flash",
+      "thinking_mode": "on",
+      "supports_thinking": true,
+      "reasoning_effort": "high",
+      "budget": null
+    }
+  ],
+  "api_parity": {
+    "provider": "deepseek",
+    "base_url": "https://api.deepseek.com",
+    "parity_mode": true,
+    "unconstrained_decoding": true,
+    "response_mime_type": null,
+    "response_schema": null,
+    "response_format": null,
+    "safety_mode": "default",
+    "system_instruction": null,
+    "tools": null,
+    "thinking_mode": "on",
+    "reasoning_effort": "high",
+    "max_tokens": 16384
+  },
+  "observed_system_fingerprints": [
+    "bc19ba97cbe016479903222bb1578db6"
+  ],
+  "expected_records": 770,
+  "observed_api_models": [
+    "deepseek-flash"
+  ],
+  "balance_telemetry": {
+    "before": {
+      "is_available": true,
+      "balance_infos": [
+        {
+          "currency": "USD",
+          "total_balance": "0.00",
+          "granted_balance": "0.00",
+          "topped_up_balance": "0.00"
+        },
+        {
+          "currency": "CNY",
+          "total_balance": "139.57",
+          "granted_balance": "0.00",
+          "topped_up_balance": "139.57"
+        }
+      ]
+    },
+    "after": {
+      "is_available": true,
+      "balance_infos": [
+        {
+          "currency": "USD",
+          "total_balance": "0.00",
+          "granted_balance": "0.00",
+          "topped_up_balance": "0.00"
+        },
+        {
+          "currency": "CNY",
+          "total_balance": "138.09",
+          "granted_balance": "0.00",
+          "topped_up_balance": "138.09"
+        }
+      ]
+    }
+  }
+}
