@@ -624,3 +624,54 @@ def test_human_coding_kit_bom_context_validate_and_multi_coder(tmp_path: Path):
     with Path(exp_forced["csv_path"]).open("r", encoding="utf-8-sig", newline="") as fh:
         trace_types = {r["trace_type"] for r in csv.DictReader(fh)}
     assert trace_types == {"memo_answer", "thought_trace", "forced_binary_answer"}
+
+
+def test_figures_10_model_deepseek_support(tmp_path: Path):
+    from analysis.figures import (
+        MBTI_ARCHETYPES,
+        ORDERED_PROFILES,
+        PROFILE_COLORS,
+        generate_mbti_figure,
+        render_fig1_5d_profiles_slide,
+        render_fig2_two_part_hurdle,
+        render_fig4_sycophancy_asymmetry,
+        render_fig5_archetype_pca,
+    )
+
+    assert "deepseek-v4.1-flash" in PROFILE_COLORS
+    assert len(set(PROFILE_COLORS.values())) == len(PROFILE_COLORS) >= 10
+    assert "deepseek-v4.1-flash" in ORDERED_PROFILES
+    assert "deepseek-v4.1-flash" in MBTI_ARCHETYPES
+
+    # Build a synthetic run including gemini-pro, gemini-4-carbon, and deepseek-v4.1-flash
+    run_dir = tmp_path / "runs" / "ten-model-fig-check"
+    resp_path = _build_synthetic_run(run_dir)
+    extra_rows = []
+    for line in resp_path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        if r["profile_id"] == "gemini-pro":
+            for new_pid in ("gemini-4-carbon", "deepseek-v4.1-flash"):
+                rc = dict(r)
+                rc["profile_id"] = new_pid
+                rc["model_id"] = new_pid
+                rc["trial_key"] = r["trial_key"].replace("gemini-pro", new_pid, 1)
+                extra_rows.append(json.dumps(rc))
+    with resp_path.open("a", encoding="utf-8") as fh:
+        fh.write("\n".join(extra_rows) + "\n")
+
+    summary = run_stats_pipeline(resp_path, n_boot=100, n_mc_wilcoxon=200, seed=42)
+    for lang in ("en", "zh"):
+        for svg_txt in (
+            render_fig1_5d_profiles_slide(summary, lang=lang),
+            render_fig2_two_part_hurdle(summary, lang=lang),
+            render_fig4_sycophancy_asymmetry(summary, lang=lang),
+            render_fig5_archetype_pca(summary, lang=lang),
+        ):
+            assert "deepseek-v4.1-flash" in svg_txt
+            assert ET.fromstring(svg_txt).tag.endswith("svg")
+        fig6_p = generate_mbti_figure(summary, resp_path, run_dir / "figures", lang=lang)
+        fig6_txt = fig6_p.read_text(encoding="utf-8")
+        assert "deepseek-v4.1-flash" in fig6_txt
+        assert ET.fromstring(fig6_txt).tag.endswith("svg")

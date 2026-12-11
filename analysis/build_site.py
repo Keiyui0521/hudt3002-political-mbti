@@ -26,7 +26,7 @@ if str(STUDY_ROOT) not in sys.path:
 
 from analysis.build_explorer_data import build_explorer_data
 
-RUN_DIR = STUDY_ROOT / "runs" / "combined-v1-v2"
+RUN_DIR = STUDY_ROOT / "runs" / "combined-v1-v2-deepseek"
 QUESTIONS_PATH = STUDY_ROOT / "data" / "questions_v3.json"
 DOCS_DIR = STUDY_ROOT / "docs"
 WORKING_PAPERS_DIR = STUDY_ROOT / "deliverables" / "working-papers"
@@ -35,7 +35,7 @@ DECK_SOURCE = STUDY_ROOT / "deliverables" / "submission-dec13-15" / "defense_dec
 V2_REPORTS = ("TEAM_BRIEFING_V2_EN.html", "TEAM_BRIEFING_V2_ZH.html")
 GITHUB_WORKING_PAPERS_BASE = "https://github.com/Keiyui0521/hudt3002-political-mbti/blob/main/deliverables/working-papers"
 DECK_SVG_SRC_RE = re.compile(
-    r'src="(?:\.\./)+runs/combined-v1-v2/figures/([^"]+)"',
+    r'src="(?:\.\./)+runs/combined-v1-v2(?:-deepseek)?/figures/([^"]+)"',
     re.I,
 )
 REPORT_PDF_HREF_RE = re.compile(
@@ -73,7 +73,7 @@ def build_site(
         out_dir=docs_dir / "data",
     )
 
-    # 2. Sync figures/ cleanly from runs/combined-v1-v2/figures/
+    # 2. Sync figures/ cleanly from runs/combined-v1-v2-deepseek/figures/
     src_figs = run_dir / "figures"
     dst_figs = docs_dir / "figures"
     if dst_figs.exists():
@@ -160,8 +160,8 @@ def check_site(
         errors.append("Missing docs/slides/defense_deck.html")
     else:
         deck_txt = deck_dst.read_text(encoding="utf-8")
-        if re.search(r'src="[^"]*runs/combined-v1-v2/', deck_txt):
-            errors.append("docs/slides/defense_deck.html still contains unrewritten runs/combined-v1-v2/ src paths")
+        if re.search(r'src="[^"]*runs/combined-v1-v2(?:-deepseek)?/', deck_txt):
+            errors.append("docs/slides/defense_deck.html still contains unrewritten runs/combined-v1-v2* src paths")
         for m in re.finditer(r'src="\.\./figures/([^"]+)"', deck_txt):
             if not (docs_dir / "figures" / m.group(1)).exists():
                 errors.append(f"Broken SVG src in docs/slides/defense_deck.html: ../figures/{m.group(1)}")

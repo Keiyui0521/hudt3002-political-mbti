@@ -4,7 +4,7 @@ Validates bank_sha256 consistency, checks/deduplicates trial_key records, and wr
 manifest.json, quick_summary.json, and responses.jsonl atomically without touching figures/.
 
 Usage:
-  python -m analysis.merge_runs --runs runs/live-full-20261205T104636Z-5dcf59 runs/live-full-v2-gemini4 --out-dir runs/combined-v1-v2
+  python -m analysis.merge_runs --runs runs/live-full-20261205T104636Z-5dcf59 runs/live-full-v2-gemini4 runs/live-full-deepseek-v4.1-flash --out-dir runs/combined-v1-v2-deepseek
 """
 
 from __future__ import annotations

@@ -112,8 +112,8 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   <section class="card" id="loaderCard">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px">
       <div>
-        <strong>Step 1: Load <code>runs/combined-v1-v2/exports/blind_coding_sample.csv</code> (200-Trace v2 Sample)</strong>
-        <div style="font-size:12.5px;color:var(--muted)">Runs 100% locally in your browser — never opens <code>runs/combined-v1-v2/private/blind_key.json</code>. The v2 export already includes <code>pole_a</code> / <code>pole_b</code> option text across <code>memo_answer</code>, <code>thought_trace</code>, and <code>forced_binary_answer</code> traces.</div>
+        <strong>Step 1: Load <code>runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv</code> (10-Model, 200-Trace Sample)</strong>
+        <div style="font-size:12.5px;color:var(--muted)">Runs 100% locally in your browser — never opens <code>runs/combined-v1-v2-deepseek/private/blind_key.json</code>. The canonical 10-model export (9 Google + DeepSeek V4.1) already includes <code>pole_a</code> / <code>pole_b</code> option text across <code>memo_answer</code>, <code>thought_trace</code>, and <code>forced_binary_answer</code> traces.</div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
         <label style="font-size:13px;font-weight:600">Coder Name:
@@ -129,11 +129,11 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 
     <div class="dropzone" id="dropZone">
       <input id="inpCsvFile" type="file" accept=".csv" style="display:none">
-      <div style="font-size:15px;font-weight:700">Drop <code>runs/combined-v1-v2/exports/blind_coding_sample.csv</code> (or resume <code>blind_coding_coder_*.csv</code>) here</div>
+      <div style="font-size:15px;font-weight:700">Drop <code>runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv</code> (or resume <code>blind_coding_coder_*.csv</code>) here</div>
       <div style="font-size:12.5px;color:var(--muted);margin-top:4px">or click to choose the CSV from disk · Auto-saves draft locally in your browser</div>
     </div>
     <div style="font-size:12px;color:var(--subtle);margin-top:10px">
-      After exporting, validate with <code>python -m analysis.human_coding_kit --validate blind_coding_coder_&lt;name&gt;.csv</code> and compute Fleiss'/Cohen's &kappa; with <code>--score coder_a.csv coder_b.csv combined-v1-v2</code>.
+      After exporting, validate with <code>python -m analysis.human_coding_kit --validate blind_coding_coder_&lt;name&gt;.csv</code> and compute Fleiss'/Cohen's &kappa; with <code>--score coder_a.csv coder_b.csv combined-v1-v2-deepseek</code>.
     </div>
   </section>
 

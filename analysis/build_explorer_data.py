@@ -9,7 +9,7 @@ Generates:
 
 Usage:
   python -m analysis.build_explorer_data
-  python -m analysis.build_explorer_data --run-dir runs/combined-v1-v2 --out-dir docs/data
+  python -m analysis.build_explorer_data --run-dir runs/combined-v1-v2-deepseek --out-dir docs/data
 """
 
 from __future__ import annotations
@@ -45,9 +45,10 @@ ORDERED_PROFILES: list[str] = [
     "gemini-4-argon",
     "gemini-4-neon",
     "gemini-4-hydrogen",
+    "deepseek-v4.1-flash",
 ]
 
-# 9 visually distinct colorblind-friendly colors (no collisions across G3/G4/Gemma)
+# 10 visually distinct colorblind-friendly colors (no collisions across G3/G4/Gemma/DeepSeek)
 DISTINCT_PROFILE_COLORS: dict[str, str] = {
     "gemini-pro": "#1d4ed8",          # Royal Blue
     "gemma-open": "#c2410c",          # Burnt Orange
@@ -57,7 +58,8 @@ DISTINCT_PROFILE_COLORS: dict[str, str] = {
     "gemini-4-carbon": "#111827",     # Charcoal Ink
     "gemini-4-argon": "#7c3aed",      # Violet
     "gemini-4-neon": "#16a34a",       # Emerald Green
-    "gemini-4-hydrogen": "#db2777",   # Magenta Rose
+    "gemini-4-hydrogen": "#65a30d",   # Olive Lime
+    "deepseek-v4.1-flash": "#db2777", # Magenta Crimson
 }
 
 STATE_CODE: dict[str, str] = {
@@ -80,6 +82,8 @@ def _generation_label(profile_id: str) -> str:
         return "G4"
     if "gemma" in profile_id:
         return "Gemma4"
+    if profile_id.startswith("deepseek"):
+        return "DeepSeek"
     return "G3.x"
 
 
@@ -743,7 +747,7 @@ def main() -> None:
     parser.add_argument(
         "--run-dir",
         type=Path,
-        default=STUDY_ROOT / "runs" / "combined-v1-v2",
+        default=STUDY_ROOT / "runs" / "combined-v1-v2-deepseek",
         help="Run directory containing summary_tables.json, archetypes_summary.json, and responses.jsonl",
     )
     parser.add_argument(

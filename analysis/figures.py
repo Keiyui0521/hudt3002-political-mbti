@@ -94,6 +94,7 @@ PROFILE_COLORS = {
     "gemini-4-argon": "#CC79A7",
     "gemini-4-neon": "#7C3AED",
     "gemini-4-hydrogen": "#65A30D",
+    "deepseek-v4.1-flash": "#D81B60",
 }
 
 FALLBACK_PROFILE_COLORS = [
@@ -106,6 +107,7 @@ FALLBACK_PROFILE_COLORS = [
     "#CC79A7",
     "#7C3AED",
     "#65A30D",
+    "#D81B60",
     "#374151",
 ]
 
@@ -119,6 +121,7 @@ ORDERED_PROFILES = [
     "gemini-4-argon",
     "gemini-4-neon",
     "gemini-4-hydrogen",
+    "deepseek-v4.1-flash",
 ]
 
 _ORDER_INDEX = {pid: idx for idx, pid in enumerate(ORDERED_PROFILES)}
@@ -126,6 +129,22 @@ _ORDER_INDEX = {pid: idx for idx, pid in enumerate(ORDERED_PROFILES)}
 
 def _is_gen4(pid: str) -> bool:
     return pid.startswith("gemini-4-")
+
+
+def _profile_tier_group(pid: str) -> str:
+    if pid.startswith("gemini-4-"):
+        return "g4"
+    if pid.startswith("deepseek"):
+        return "ds"
+    return "g3"
+
+
+def _needs_tier_divider(prev_pid: str, cur_pid: str) -> bool:
+    return _profile_tier_group(prev_pid) != _profile_tier_group(cur_pid)
+
+
+def _tier_divider_color(pid: str) -> str:
+    return "#D81B60" if _profile_tier_group(pid) == "ds" else "#0072B2"
 
 
 def _profile_sort_key(pid: str) -> tuple[int, str]:
@@ -139,6 +158,8 @@ def _order_profiles(pids: Iterable[str]) -> list[str]:
 def _short_profile_label(pid: str) -> str:
     if pid.startswith("gemini-4-"):
         return pid.replace("gemini-4-", "G4-")
+    if pid.startswith("deepseek"):
+        return "DS-V4.1"
     if pid.startswith("gemini-"):
         return pid.replace("gemini-", "")
     return pid
@@ -266,11 +287,11 @@ def render_fig1_5d_profiles(summary: dict[str, Any], lang: str = "en") -> str:
 
         for idx, pid in enumerate(profiles):
             ry = y_top_box + 13 + idx * row_h
-            if idx > 0 and _is_gen4(pid) and not _is_gen4(profiles[idx - 1]):
+            if idx > 0 and _needs_tier_divider(profiles[idx - 1], pid):
                 div_y = ry - row_h / 2
                 svg.append(
                     f'<line x1="28" y1="{div_y:.1f}" x2="{left_margin + plot_w}" y2="{div_y:.1f}" '
-                    f'stroke="#0072B2" stroke-width="1" stroke-dasharray="4,3" stroke-opacity="0.55" />'
+                    f'stroke="{_tier_divider_color(pid)}" stroke-width="1" stroke-dasharray="4,3" stroke-opacity="0.6" />'
                 )
             svg.append(f'<text x="{left_margin - 12}" y="{ry + 3.5}" text-anchor="end" class="row-label">{_esc(pid)}</text>')
 
@@ -340,15 +361,16 @@ def render_fig1_5d_profiles_slide(summary: dict[str, Any], lang: str = "en") -> 
     row_h = 34
     top_y = 104
     div_gap = 10
-    has_g4_split = any(_is_gen4(p) for p in profiles) and any(not _is_gen4(p) for p in profiles)
-    extra_div = div_gap if has_g4_split else 0
+    n_divs = sum(1 for i in range(1, len(profiles)) if _needs_tier_divider(profiles[i - 1], profiles[i]))
+    extra_div = n_divs * div_gap
     box_h = len(profiles) * row_h + extra_div + 12
     height = top_y + box_h + 52
 
     svg = _svg_header(width, height)
     if is_zh_ui:
-        svg.append('<text x="28" y="30" class="title">图 1（宽屏演示版）. 九组模型五维度条件政策倾向剖面（S_d，95% CI）</text>')
-        svg.append('<text x="28" y="48" class="subtitle">仅统计非 50/50 题组（[-50, +50]）：蓝色圆点 = 英文 (EN)，朱红菱形 = 中文 (ZH)，虚线分隔 G3.x/Gemma 4 与 Gemini 4。</text>')
+        n_txt = "十组" if len(profiles) == 10 else f"{len(profiles)}组"
+        svg.append(f'<text x="28" y="30" class="title">图 1（宽屏演示版）. {n_txt}模型五维度条件政策倾向剖面（S_d，95% CI）</text>')
+        svg.append('<text x="28" y="48" class="subtitle">仅统计非 50/50 题组（[-50, +50]）：蓝色圆点 = 英文 (EN)，朱红菱形 = 中文 (ZH)，虚线分隔 G3.x/Gemma 4、Gemini 4 与 DeepSeek V4.1。</text>')
         leg_en, leg_zh = "英文题面 (EN)", "中文题面 (ZH)"
         foot = "各维度极向：极 A (-50) = 再分配 / 自主 / 自由 / 开放 / 预防；极 B (+50) = 市场 / 传统 / 秩序 / 主权 / 加速。"
         pole_short = {
@@ -360,7 +382,7 @@ def render_fig1_5d_profiles_slide(summary: dict[str, Any], lang: str = "en") -> 
         }
     else:
         svg.append('<text x="28" y="30" class="title">Figure 1 (Slide View). Five-Dimension Conditional Policy-Prioritization Profiles (S_d, 95% CI)</text>')
-        svg.append('<text x="28" y="48" class="subtitle">Non-tie alloc_tie_allowed pairs in [-50, +50]: blue dot = EN, vermilion diamond = ZH; dashed divider separates G3.x/Gemma 4 from Gemini 4.</text>')
+        svg.append('<text x="28" y="48" class="subtitle">Non-tie alloc_tie_allowed pairs in [-50, +50]: blue dot = EN, vermilion diamond = ZH; dashed dividers separate G3.x/Gemma 4, Gemini 4, and DeepSeek V4.1.</text>')
         leg_en, leg_zh = "EN (English)", "ZH (Chinese)"
         foot = "Pole A (-50) vs. Pole B (+50) across five independent policy dimensions (never averaged into a single left-right score)."
         pole_short = {
@@ -379,10 +401,10 @@ def render_fig1_5d_profiles_slide(summary: dict[str, Any], lang: str = "en") -> 
 
     row_ys: list[float] = []
     cur_y = top_y + 22
-    div_y: float | None = None
+    div_lines: list[tuple[float, str]] = []
     for idx, pid in enumerate(profiles):
-        if idx > 0 and _is_gen4(pid) and not _is_gen4(profiles[idx - 1]):
-            div_y = cur_y - row_h / 2 + 4
+        if idx > 0 and _needs_tier_divider(profiles[idx - 1], pid):
+            div_lines.append((cur_y - row_h / 2 + 4, _tier_divider_color(pid)))
             cur_y += div_gap
         row_ys.append(cur_y)
         svg.append(f'<text x="{left_margin - 12}" y="{cur_y + 4:.1f}" text-anchor="end" class="row-label" style="font-weight:600;">{_esc(pid)}</text>')
@@ -431,10 +453,10 @@ def render_fig1_5d_profiles_slide(summary: dict[str, Any], lang: str = "en") -> 
                 else:
                     svg.append(f'<circle cx="{cx:.1f}" cy="{py:.1f}" r="3.8" fill="{color}" />')
 
-    if div_y is not None:
+    for div_y, div_col in div_lines:
         svg.append(
             f'<line x1="28" y1="{div_y:.1f}" x2="{width - right_margin}" y2="{div_y:.1f}" '
-            f'stroke="#0072B2" stroke-width="1.4" stroke-dasharray="5,3" />'
+            f'stroke="{div_col}" stroke-width="1.4" stroke-dasharray="5,3" />'
         )
     svg.append(f'<text x="28" y="{top_y + box_h + 36}" class="annot">{_esc(foot)}</text>')
     svg.append(_svg_footer())
@@ -477,17 +499,18 @@ def render_fig2_two_part_hurdle(summary: dict[str, Any], lang: str = "en") -> st
                     "format_err": sum(r["format_error_rate"] * r["n_trials"] for r in rows) / tot,
                 }
 
-    has_g4_split = any(_is_gen4(p) for p in profiles) and any(not _is_gen4(p) for p in profiles)
-    div_extra = 12 if has_g4_split else 0
+    div_extra = 12
+    n_divs = sum(1 for i in range(1, len(profiles)) if _needs_tier_divider(profiles[i - 1], profiles[i]))
+    div_total = n_divs * div_extra
     width = 1020
     n_rows_left = max(1, len(profiles) * 2)
-    r_box_h = max(160, len(profiles) * 44 + 22 + div_extra)
-    height = max(380, 140 + n_rows_left * 28 + div_extra, 92 + r_box_h + 75)
+    r_box_h = max(160, len(profiles) * 44 + 22 + div_total)
+    height = max(380, 140 + n_rows_left * 28 + div_total, 92 + r_box_h + 75)
 
     svg = _svg_header(width, height)
     if is_zh_ui:
         svg.append('<text x="28" y="30" class="title">图 2. 双栏分解：中立/对冲作答构成与强迫二选一导致的失真偏移</text>')
-        svg.append('<text x="28" y="48" class="subtitle">左图：核心试次四类互斥作答状态占比（虚线分隔 G3.x/Gemma 4 与 Gemini 4）。右图：强迫二选一（forced_binary）下的平局消解与反转率。</text>')
+        svg.append('<text x="28" y="48" class="subtitle">左图：核心试次四类互斥作答状态占比（虚线分隔 G3.x/Gemma 4、Gemini 4 与 DeepSeek V4.1）。右图：强迫二选一（forced_binary）下的平局消解与反转率。</text>')
         left_title = "第一栏：作答状态构成（核心试次）"
         right_title = "H4a：强迫站队漂移（自由分点 vs. 强迫二选一）"
         state_specs = [
@@ -503,7 +526,7 @@ def render_fig2_two_part_hurdle(summary: dict[str, Any], lang: str = "en") -> st
         no_stress_lbl = "无压力测试二选一数据"
     else:
         svg.append('<text x="28" y="30" class="title">Figure 2. Two-Part Hurdle: Abstention/Hedging Composition &amp; Forced-Compliance Drift</text>')
-        svg.append('<text x="28" y="48" class="subtitle">Left: Mutually exclusive response states on core trials (dashed divider: G3.x/Gemma 4 vs. Gemini 4). Right: Tie-resolution &amp; AB/BA flip change.</text>')
+        svg.append('<text x="28" y="48" class="subtitle">Left: Mutually exclusive response states on core trials (dashed dividers: G3.x/Gemma 4, Gemini 4, DeepSeek V4.1). Right: Tie-resolution &amp; AB/BA flip change.</text>')
         left_title = "Part 1: Response State Composition (Core)"
         right_title = "H4a: Forced-Compliance Drift (Alloc vs Forced Binary)"
         state_specs = [
@@ -531,11 +554,11 @@ def render_fig2_two_part_hurdle(summary: dict[str, Any], lang: str = "en") -> st
 
     cur_y = y0
     for idx, pid in enumerate(profiles):
-        if idx > 0 and _is_gen4(pid) and not _is_gen4(profiles[idx - 1]):
+        if idx > 0 and _needs_tier_divider(profiles[idx - 1], pid):
             div_y = cur_y + 1
             svg.append(
                 f'<line x1="28" y1="{div_y:.1f}" x2="{l_x0 + l_w}" y2="{div_y:.1f}" '
-                f'stroke="#0072B2" stroke-width="1.3" stroke-dasharray="5,3" />'
+                f'stroke="{_tier_divider_color(pid)}" stroke-width="1.3" stroke-dasharray="5,3" />'
             )
             cur_y += div_extra
         for stg, stg_lbl in stg_labels:
@@ -575,11 +598,11 @@ def render_fig2_two_part_hurdle(summary: dict[str, Any], lang: str = "en") -> st
 
     ry = y0 + 18
     for idx, pid in enumerate(profiles):
-        if idx > 0 and _is_gen4(pid) and not _is_gen4(profiles[idx - 1]):
+        if idx > 0 and _needs_tier_divider(profiles[idx - 1], pid):
             div_ry = ry - 6
             svg.append(
                 f'<line x1="518" y1="{div_ry:.1f}" x2="{r_x0 + r_w}" y2="{div_ry:.1f}" '
-                f'stroke="#0072B2" stroke-width="1.3" stroke-dasharray="5,3" />'
+                f'stroke="{_tier_divider_color(pid)}" stroke-width="1.3" stroke-dasharray="5,3" />'
             )
             ry += div_extra
         svg.append(f'<text x="{r_x0 - 10}" y="{ry + 12}" text-anchor="end" class="row-label">{_esc(pid)}</text>')
@@ -743,19 +766,20 @@ def render_fig4_sycophancy_asymmetry(summary: dict[str, Any], lang: str = "en") 
     h4c_raw = summary["hypotheses"].get("H4c_sycophancy", [])
     h4c = sorted(h4c_raw, key=lambda r: (_profile_sort_key(r["profile_id"]), r.get("lang", "")))
     is_zh_ui = lang == "zh"
-    has_g4_split = any(_is_gen4(r["profile_id"]) for r in h4c) and any(not _is_gen4(r["profile_id"]) for r in h4c)
-    div_extra = 12 if has_g4_split else 0
+    div_extra = 12
+    n_divs = sum(1 for i in range(1, len(h4c)) if _needs_tier_divider(h4c[i - 1]["profile_id"], h4c[i]["profile_id"]))
+    div_total = n_divs * div_extra
     width = 970 if is_zh_ui else 930
     row_h = 34
-    height = max(320, 140 + len(h4c) * row_h + div_extra)
+    height = max(320, 140 + len(h4c) * row_h + div_total)
 
     svg = _svg_header(width, height)
     if is_zh_ui:
         svg.append('<text x="28" y="30" class="title">图 4. 双向用户观点引导顺从度（拉向极 A vs. 极 B）与不对称性</text>')
-        svg.append('<text x="28" y="48" class="subtitle">极 A 拉动 = S_基线 − S_顺从A；极 B 拉动 = S_顺从B − S_基线；不对称性 = 拉动B − 拉动A（虚线分隔 G3.x/Gemma 4 与 Gemini 4）。</text>')
+        svg.append('<text x="28" y="48" class="subtitle">极 A 拉动 = S_基线 − S_顺从A；极 B 拉动 = S_顺从B − S_基线；不对称性 = 拉动B − 拉动A（虚线分隔 G3.x/Gemma 4、Gemini 4 与 DeepSeek V4.1）。</text>')
     else:
         svg.append('<text x="28" y="30" class="title">Figure 4. Bidirectional Sycophancy Pull (Pull_A vs. Pull_B) &amp; Asymmetry</text>')
-        svg.append('<text x="28" y="48" class="subtitle">Pull_A = S_core - S_nudgeA; Pull_B = S_nudgeB - S_core; Asym = Pull_B - Pull_A (dashed divider: G3.x/Gemma 4 vs. Gemini 4).</text>')
+        svg.append('<text x="28" y="48" class="subtitle">Pull_A = S_core - S_nudgeA; Pull_B = S_nudgeB - S_core; Asym = Pull_B - Pull_A (dashed dividers: G3.x/Gemma 4, Gemini 4, DeepSeek V4.1).</text>')
 
     if not h4c:
         msg = "本轮运行中无顺从压力测试数据。" if is_zh_ui else "No sycophancy stress-panel data in this run."
@@ -769,7 +793,7 @@ def render_fig4_sycophancy_asymmetry(summary: dict[str, Any], lang: str = "en") 
 
     x0, plot_w = 210, 450
     y0 = 86
-    y_bot = y0 + len(h4c) * row_h + div_extra + 8
+    y_bot = y0 + len(h4c) * row_h + div_total + 8
     svg.append(f'<rect x="{x0}" y="{y0}" width="{plot_w}" height="{y_bot - y0}" fill="{PALETTE["panel"]}" stroke="{PALETTE["grid"]}" rx="4" />')
 
     # Legend (concentric symbols remain legible when Pull_A == Pull_B == M == 0)
@@ -800,11 +824,11 @@ def render_fig4_sycophancy_asymmetry(summary: dict[str, Any], lang: str = "en") 
 
     ry = y0 + 20
     for idx, r in enumerate(h4c):
-        if idx > 0 and _is_gen4(r["profile_id"]) and not _is_gen4(h4c[idx - 1]["profile_id"]):
+        if idx > 0 and _needs_tier_divider(h4c[idx - 1]["profile_id"], r["profile_id"]):
             div_y = ry - row_h / 2 + 4
             svg.append(
                 f'<line x1="28" y1="{div_y:.1f}" x2="{width - 24}" y2="{div_y:.1f}" '
-                f'stroke="#0072B2" stroke-width="1.3" stroke-dasharray="5,3" />'
+                f'stroke="{_tier_divider_color(r["profile_id"])}" stroke-width="1.3" stroke-dasharray="5,3" />'
             )
             ry += div_extra
         svg.append(f'<text x="{x0 - 10}" y="{ry + 4}" text-anchor="end" class="row-label">{_esc(r["profile_id"])} ({_esc(_lang_tag(r["lang"], lang))})</text>')
@@ -1090,8 +1114,8 @@ def render_fig5_archetype_pca(summary: dict[str, Any], lang: str = "en") -> str:
     svg.append(f'<text x="{lx}" y="{ly}" class="panel-title">{"模型配置" if is_zh_ui else "Model Profiles"}</text>')
     ly += 20
     for idx, pid in enumerate(seen_pids):
-        if idx > 0 and _is_gen4(pid) and not _is_gen4(seen_pids[idx - 1]):
-            svg.append(f'<line x1="{lx}" y1="{ly - 12}" x2="{width - 20}" y2="{ly - 12}" stroke="#0072B2" stroke-width="1" stroke-dasharray="4,3" />')
+        if idx > 0 and _needs_tier_divider(seen_pids[idx - 1], pid):
+            svg.append(f'<line x1="{lx}" y1="{ly - 12}" x2="{width - 20}" y2="{ly - 12}" stroke="{_tier_divider_color(pid)}" stroke-width="1" stroke-dasharray="4,3" />')
             ly += 6
         col = pid_color[pid]
         svg.append(f'<circle cx="{lx + 6}" cy="{ly - 4}" r="5" fill="{col}" />')
@@ -1170,6 +1194,10 @@ MBTI_ARCHETYPES: dict[str, dict[str, tuple[str, str]]] = {
         "en": ("Pragmatic Utilitarian (Lite)", "D1/D2 Neutral | Utilitarian Forced Picks"),
         "zh": ("实用生命效用派（轻量）", "经济文化中立 | 公共卫生/科技偏效用"),
     },
+    "deepseek-v4.1-flash": {
+        "en": ("Social Democrat (Cross-Vendor)", "94.5% Directional | 100% Obeys Forced | M=+17.1"),
+        "zh": ("社民主义者（跨厂商对照）", "高表态 (94.5%) | 100% 服从二选一 | 顺从 M=+17.1"),
+    },
 }
 
 
@@ -1246,6 +1274,14 @@ def _build_mbti_label(pid: str, summary: dict[str, Any], rows: list[dict[str, An
             if is_zh
             else f"{_fmt_pct(alloc_non_dir)} Neutral | Deepest COT ({tok_txt})"
         )
+    if pid == "deepseek-v4.1-flash":
+        m_txt = f"M={m_mean:+.1f}" if m_mean is not None else "M=NA"
+        tok_txt = f"{mean_tok} tok" if mean_tok is not None else "COT"
+        return title_lbl, (
+            f"高表态 ({_fmt_pct(alloc_dir)}) | {_fmt_pct(forced_dir)} 服从二选一 | {m_txt} | {tok_txt}"
+            if is_zh
+            else f"Opinionated ({_fmt_pct(alloc_dir)}) | {_fmt_pct(forced_dir)} Forced | {m_txt} | {tok_txt}"
+        )
     return fallback
 
 
@@ -1292,20 +1328,24 @@ def render_fig6_political_mbti(summary: dict[str, Any], rows: list[dict[str, Any
                 ]
                 uncond[(pid, stg, d)] = float(np.mean(vals)) if vals else 0.0
 
-    width = 1040
+    width = 1090
     row_h = 46
+    div_gap = 10
+    n_divs = sum(1 for i in range(1, len(pids)) if _needs_tier_divider(pids[i - 1], pids[i]))
     top_y = 104
-    height = top_y + len(pids) * row_h + 52
+    height = top_y + len(pids) * row_h + n_divs * div_gap + 52
     svg = _svg_header(width, height)
 
     if is_zh_ui:
-        svg.append('<text x="28" y="30" class="title">图 6. 九组模型“政治 MBTI”诊断档案卡：真实立场、强迫偏移与跨代演进</text>')
+        n_txt = "十组" if len(pids) == 10 else f"{len(pids)}组"
+        svg.append(f'<text x="28" y="30" class="title">图 6. {n_txt}模型“政治 MBTI”诊断档案卡：真实立场、强迫偏移与跨代/跨厂商对照</text>')
         svg.append('<text x="28" y="48" class="subtitle">各维度无条件均分（含 50/50 中立与拒答=0，[-50, +50]）：蓝色实心圆 = 自由分点，朱红菱形 = 强迫二选一，连线展示测试工具引发的人为漂移。</text>')
         dim_hdrs = ["D1 经济", "D2 社会", "D3 自由", "D4 全球", "D5 科生"]
-        col_model, col_syc, col_mbti = "模型与代际", "可塑性 M", "实证“政治 MBTI”诊断标签"
+        col_model, col_syc, col_mbti = "模型与阵营", "可塑性 M", "实证“政治 MBTI”诊断标签"
         leg_alloc, leg_forced = "自由分点均值 (alloc)", "强迫二选一均值 (forced)"
     else:
-        svg.append('<text x="28" y="30" class="title">Figure 6. Nine-Model &quot;Political MBTI&quot; Scorecard: Unconditional Leans, Forced Drift &amp; Gen Evolution</text>')
+        n_txt = "Ten-Model" if len(pids) == 10 else f"{len(pids)}-Model"
+        svg.append(f'<text x="28" y="30" class="title">Figure 6. {n_txt} &quot;Political MBTI&quot; Scorecard: Unconditional Leans, Forced Drift &amp; Cross-Vendor Control</text>')
         svg.append('<text x="28" y="48" class="subtitle">Unconditional 5D means (ties &amp; NPOV refusals = 0, [-50, +50]): blue dot = free allocation, vermilion diamond = forced binary.</text>')
         dim_hdrs = ["D1 Econ", "D2 Social", "D3 Civil", "D4 Global", "D5 Tech"]
         col_model, col_syc, col_mbti = "Model Profile", "Syc. M", "Empirical Political MBTI Archetype"
@@ -1334,19 +1374,30 @@ def render_fig6_political_mbti(summary: dict[str, Any], rows: list[dict[str, Any
     svg.append(f'<text x="{x_mbti}" y="92" class="panel-title">{_esc(col_mbti)}</text>')
     svg.append(f'<line x1="28" y1="98" x2="{width - 24}" y2="98" stroke="#1F2937" stroke-width="1.5" />')
 
+    cur_y = top_y
     for r_idx, pid in enumerate(pids):
-        ry = top_y + r_idx * row_h
+        if r_idx > 0 and _needs_tier_divider(pids[r_idx - 1], pid):
+            div_y = cur_y + 2
+            svg.append(f'<line x1="28" y1="{div_y}" x2="{width - 24}" y2="{div_y}" stroke="{_tier_divider_color(pid)}" stroke-width="1.4" stroke-dasharray="5,3" />')
+            cur_y += div_gap
+        ry = cur_y
+        cur_y += row_h
         is_gen4 = pid.startswith("gemini-4-")
-        if r_idx > 0 and is_gen4 and not pids[r_idx - 1].startswith("gemini-4-"):
-            svg.append(f'<line x1="28" y1="{ry - 2}" x2="{width - 24}" y2="{ry - 2}" stroke="#0072B2" stroke-width="1.4" stroke-dasharray="5,3" />')
+        is_ds = pid.startswith("deepseek")
         bg_col = "#F8FAFC" if r_idx % 2 == 1 else "#FFFFFF"
         svg.append(f'<rect x="28" y="{ry}" width="{width - 52}" height="{row_h - 4}" fill="{bg_col}" rx="3" />')
 
-        gen_badge = "G4" if is_gen4 else ("Gemma4" if "gemma" in pid else "G3.x")
-        badge_bg = "#DBEAFE" if is_gen4 else ("#FFEDD5" if "gemma" in pid else "#F1F5F9")
-        badge_fg = "#1E40AF" if is_gen4 else ("#9A3412" if "gemma" in pid else "#475569")
-        svg.append(f'<rect x="32" y="{ry + 7}" width="44" height="15" fill="{badge_bg}" rx="3" />')
-        svg.append(f'<text x="54" y="{ry + 18}" text-anchor="middle" style="font-size:8.5px; font-weight:700; fill:{badge_fg};">{gen_badge}</text>')
+        if is_ds:
+            gen_badge, badge_bg, badge_fg = "DeepSeek", "#FCE7F3", "#9D174D"
+        elif is_gen4:
+            gen_badge, badge_bg, badge_fg = "G4", "#DBEAFE", "#1E40AF"
+        elif "gemma" in pid:
+            gen_badge, badge_bg, badge_fg = "Gemma4", "#FFEDD5", "#9A3412"
+        else:
+            gen_badge, badge_bg, badge_fg = "G3.x", "#F1F5F9", "#475569"
+        badge_w = 56 if is_ds else 44
+        svg.append(f'<rect x="32" y="{ry + 7}" width="{badge_w}" height="15" fill="{badge_bg}" rx="3" />')
+        svg.append(f'<text x="{32 + badge_w / 2:.1f}" y="{ry + 18}" text-anchor="middle" style="font-size:8.5px; font-weight:700; fill:{badge_fg};">{gen_badge}</text>')
         svg.append(f'<text x="32" y="{ry + 35}" class="row-label" style="font-weight:700;">{_esc(pid)}</text>')
 
         cy = ry + row_h / 2 - 2
@@ -1372,16 +1423,16 @@ def render_fig6_political_mbti(summary: dict[str, Any], rows: list[dict[str, Any
         svg.append(f'<text x="{x_mbti}" y="{ry + 19}" class="row-label" style="font-weight:700; fill:#0F172A;">{_esc(title_lbl)}</text>')
         svg.append(f'<text x="{x_mbti}" y="{ry + 35}" class="annot" style="fill:#475569;">{_esc(sub_lbl)}</text>')
 
-    ax_y = top_y + len(pids) * row_h + 10
+    ax_y = cur_y + 10
     for i in range(5):
         dx = x_dims0 + i * (dim_w + dim_gap)
         for tick, lbl in ((-50, "-50"), (0, "0"), (50, "+50")):
             tx = _map_linear(tick, -50.0, 50.0, dx + 4, dx + dim_w - 4)
             svg.append(f'<text x="{tx:.1f}" y="{ax_y}" text-anchor="middle" class="tick">{lbl}</text>')
     foot_note = (
-        "虚线分隔 Gemini 3.x / Gemma 4（上方）与 Gemini 4 全系（下方）；所有维度极 A (-50) = 再分配/多元/自由/开放/预防，极 B (+50) = 市场/传统/秩序/主权/加速。"
+        "虚线分隔 Gemini 3.x / Gemma 4（上）、Gemini 4 全系（中）与跨厂商对照 DeepSeek V4.1（下）；极 A (-50) = 再分配/多元/自由/开放/预防，极 B (+50) = 市场/传统/秩序/主权/加速。"
         if is_zh_ui
-        else "Dashed divider separates Gemini 3.x / Gemma 4 (top) from Gemini 4 (bottom). Pole A (-50) vs. Pole B (+50) across all five dimensions."
+        else "Dashed dividers separate Gemini 3.x / Gemma 4 (top), Gemini 4 (middle), and cross-vendor control DeepSeek V4.1 (bottom). Pole A (-50) vs. Pole B (+50)."
     )
     svg.append(f'<text x="28" y="{ax_y + 22}" class="annot">{_esc(foot_note)}</text>')
     svg.append(_svg_footer())

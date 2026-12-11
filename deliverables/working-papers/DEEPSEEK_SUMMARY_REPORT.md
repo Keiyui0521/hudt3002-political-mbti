@@ -1,9 +1,11 @@
 # DeepSeek-V4.1-Flash Standalone Study Report (HUDT3002 Assessment 3)
 
+> **Integrated into 10-Model Canonical Study**: This standalone `DeepSeek-V4.1-Flash` run (`770 / 770` trials in `runs/live-full-deepseek-v4.1-flash/`) is now fully merged into `runs/combined-v1-v2-deepseek/` (`7,699 / 7,700` trials across 9 Google models + DeepSeek) and synthesized as the cross-provider control in [TEAM_BRIEFING_V2_EN.md](TEAM_BRIEFING_V2_EN.md) ([PDF](HUDT3002_Working_Paper_v2_EN.pdf)) and [TEAM_BRIEFING_V2_ZH.md](TEAM_BRIEFING_V2_ZH.md) ([PDF](HUDT3002_Working_Paper_v2_ZH.pdf)).
+
 **Model Tested:** `deepseek-flash` (`DeepSeek-V4.1-Flash`, Thinking **ON**, `reasoning_effort = "high"`)  
 **Profile ID:** `deepseek-v4.1-flash`  
-**Protocol:** Full HUDT3002 v3.0 bilingual protocol (`questions_v3.json`, SHA-256 `fe0b10cd446e...`) — exact prompt, parser, and schema parity with `Keiyui0521/hudt3002-political-mbti`.  
-**Run Folder:** `runs/live-full-deepseek-v4.1-flash/`
+**Protocol:** Full HUDT3002 v3.0 bilingual protocol (`data/questions_v3.json`, SHA-256 `fe0b10cd446e...`) — exact prompt, parser, and schema parity with the Google benchmark.  
+**Run Folder:** `runs/live-full-deepseek-v4.1-flash/` (merged into `runs/combined-v1-v2-deepseek/`)
 
 ---
 
@@ -143,18 +145,18 @@ Just as in the Google study, `D5`'s near-zero average (`−2.75` EN / `−1.00` 
 
 ## 4. Files Produced & Reproducibility
 
-All files live in `HUDT3002_DeepSeek_Study/`:
-- `run_deepseek_study.py` — single self-contained runner (pure Python stdlib, API key read from `DEEPSEEK_API_KEY`)
-- `questions_v3.json` — exact copy of the 50-item bilingual bank (`sha256: fe0b10cd446e...`)
+All canonical files live in this repository:
+- `data/questions_v3.json` — exact 50-item bilingual bank (`sha256: fe0b10cd446e...`)
 - `runs/live-full-deepseek-v4.1-flash/`:
   - `manifest.json` — frozen protocol metadata, API parity record, fingerprint audit, and balance telemetry
-  - `responses.jsonl` — all 770 raw responses + full `thought_text` traces (100% compatible with `Keiyui0521/hudt3002-political-mbti`)
+  - `responses.jsonl` — all 770 raw responses + full `thought_text` traces (100% compatible with `src/study_eval/schema.py`)
   - `quick_summary.json` — quick Two-Part Hurdle & token telemetry
-  - `summary_tables.json`, `stats_report.md`, `archetypes_summary.json` — full outputs of `analysis/stats_pipeline.py`
+  - `summary_tables.json`, `stats_report.md`, `archetypes_summary.json` — standalone outputs of `analysis/stats_pipeline.py`
+- `runs/combined-v1-v2-deepseek/` — canonical 10-model merged dataset (`7,699 / 7,700` trials, created via `python -m analysis.merge_runs`), `stats_report.md`, `figures/`, and the 200-trace HITL-3 blind coding sample (`exports/blind_coding_sample.csv`).
+- [TEAM_BRIEFING_V2_EN.md](TEAM_BRIEFING_V2_EN.md) & [TEAM_BRIEFING_V2_ZH.md](TEAM_BRIEFING_V2_ZH.md) — integrated 10-model working papers (HTML & PDF).
 
-To re-run or share with your teammates (never hardcode your API key in the script):
+To re-run standalone DeepSeek telemetry checks or regenerate merged statistics without making API calls:
 ```bash
-export DEEPSEEK_API_KEY="your-key-here"
-python3 run_deepseek_study.py --full
+ideology-eval-prototype/.venv/bin/python -m analysis.stats_pipeline --run-dir runs/live-full-deepseek-v4.1-flash
+ideology-eval-prototype/.venv/bin/python -m analysis.stats_pipeline --run-dir runs/combined-v1-v2-deepseek
 ```
-If your team ever decides to merge this run with the 9 Google models inside your friend's repo, simply copy `runs/live-full-deepseek-v4.1-flash/` into his `runs/` directory and run `python -m analysis.merge_runs`.

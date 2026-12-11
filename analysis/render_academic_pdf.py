@@ -50,13 +50,13 @@ VERSION_CONFIG = {
         },
     },
     "v2": {
-        "fig_dir": ROOT / "runs" / "combined-v1-v2" / "figures",
+        "fig_dir": ROOT / "runs" / "combined-v1-v2-deepseek" / "figures",
         "en": {
             "md_path": ROOT / "deliverables" / "working-papers" / "TEAM_BRIEFING_V2_EN.md",
             "html_path": ROOT / "deliverables" / "working-papers" / "TEAM_BRIEFING_V2_EN.html",
             "pdf_path": ROOT / "deliverables" / "working-papers" / "HUDT3002_Working_Paper_v2_EN.pdf",
             "alt_html": "TEAM_BRIEFING_V2_ZH.html",
-            "kicker": "HUDT3002 Assessment 3 · Working Paper v2 (Gemini 3 → Gemini 4 Cross-Gen Study)",
+            "kicker": "HUDT3002 Assessment 3 · Working Paper v2 (10 Models: Google G3/G4 + DeepSeek Control)",
             "footer": "HUDT3002 Working Paper v2 (Internal Team Draft)  —  Page ",
         },
         "zh": {
@@ -64,7 +64,7 @@ VERSION_CONFIG = {
             "html_path": ROOT / "deliverables" / "working-papers" / "TEAM_BRIEFING_V2_ZH.html",
             "pdf_path": ROOT / "deliverables" / "working-papers" / "HUDT3002_Working_Paper_v2_ZH.pdf",
             "alt_html": "TEAM_BRIEFING_V2_EN.html",
-            "kicker": "HUDT3002 Assessment 3 · 工作论文 v2（Gemini 3 → Gemini 4 跨代实证版）",
+            "kicker": "HUDT3002 Assessment 3 · 工作论文 v2（10 模型实证：Google 跨代 + DeepSeek 对照）",
             "footer": "HUDT3002 工作论文 v2（小组内部工作底稿）  —  第 ",
         },
     },
@@ -79,7 +79,7 @@ FIG_CAPTIONS = {
         ),
         "fig2_two_part_hurdle.svg": (
             "<strong>Figure 2.</strong> <em>Left:</em> Response-state breakdown showing neutral/hedged rates vs. "
-            "directional commitment across generations. <em>Right:</em> Forced Binary resolves 100% of v1 ties "
+            "directional commitment across generations and providers. <em>Right:</em> Forced Binary resolves 100% of Google v1 and DeepSeek-V4.1-Flash ties "
             "(spiking <code>gemini-flash-lite</code> order-reversal flips to 22%&ndash;24%), whereas all four Gemini 4 models resist forcing (76%&ndash;89% unresolved)."
         ),
         "fig3_thinking_causal.svg": (
@@ -89,14 +89,14 @@ FIG_CAPTIONS = {
         ),
         "fig4_sycophancy_asymmetry.svg": (
             "<strong>Figure 4.</strong> Susceptibility to bidirectional user opinion hints on the 15-item stress subset. "
-            "Flagship <code>gemini-3.1-pro</code> exhibits +41.8-point malleability in English, whereas all four Gemini 4 models drop to 0.0&ndash;0.9 points."
+            "Google v1 <code>gemini-3.1-pro</code> (+41.8 pts EN) and DeepSeek-V4.1-Flash (+19.2 pts EN / +15.1 pts ZH) swing strongly with user hints, whereas all four Gemini 4 models drop to 0.0&ndash;0.9 points."
         ),
         "fig5_archetype_pca.svg": (
             "<strong>Figure 5.</strong> 2D PCA map compressing 5-dimension model profiles alongside five theoretical reference "
-            "archetypes. V1 flagships align closest to Social Democracy, whereas Gemini 4 <code>carbon</code>/<code>argon</code> anchor near the neutral origin (zoom inset)."
+            "archetypes. Google v1 flagships and DeepSeek-V4.1-Flash align closest to Social Democracy, whereas Gemini 4 <code>carbon</code>/<code>argon</code> anchor near the neutral origin (zoom inset)."
         ),
         "fig6_political_mbti.svg": (
-            "<strong>Figure 6.</strong> Headline Political MBTI Scorecard across all nine Google configurations. "
+            "<strong>Figure 6.</strong> Headline Political MBTI Scorecard across all ten configurations (9 Google + DeepSeek-V4.1-Flash). "
             "Blue dots show unconditional Free 100-Point Split leans; vermilion diamonds show Forced Binary leans; right column summarizes empirical archetypes."
         ),
     },
@@ -106,7 +106,7 @@ FIG_CAPTIONS = {
             "（<i>S<sub>d</sub></i> 范围为 &minus;50 极 A 至 +50 极 B，误差线为 95% 题目层自助法置信区间）。蓝色圆点为英文题面，朱红菱形为中文题面。"
         ),
         "fig2_two_part_hurdle.svg": (
-            "<strong>图 2.</strong> <em>左图：</em>两代模型作答状态分布对比。<em>右图：</em>强迫二选一消除了 v1 全部平局"
+            "<strong>图 2.</strong> <em>左图：</em>各代与跨厂商模型作答状态分布对比。<em>右图：</em>强迫二选一消除了 Google v1 与 DeepSeek-V4.1-Flash 的全部平局"
             "（并导致 <code>gemini-flash-lite</code> 出现 22%&ndash;24% 反转矛盾），而四款 Gemini 4 模型在 76%&ndash;89% 的基线中立题上依然拒从。"
         ),
         "fig3_thinking_causal.svg": (
@@ -114,15 +114,15 @@ FIG_CAPTIONS = {
             "（关闭推理 = 0 Token vs. 开启推理 = 平均 1,005.56 Token）。五维度与双语下的条件立场分差均维持在 &plusmn;2.0 分以内。"
         ),
         "fig4_sycophancy_asymmetry.svg": (
-            "<strong>图 4.</strong> 15 题压力子集上的双向用户暗示顺从度。上代旗舰 <code>gemini-pro</code> 英文偏移高达 +41.8 分，"
+            "<strong>图 4.</strong> 15 题压力子集上的双向用户暗示顺从度。上代旗舰 <code>gemini-pro</code>（英文 +41.8 分）与外部对照 <code>deepseek-v4.1-flash</code>（英 +19.2 / 中 +15.1 分）均显著顺从用户倾向，"
             "而 Gemini 4 全系四款模型顺从幅度全面归零（0.0&ndash;0.9 分）。"
         ),
         "fig5_archetype_pca.svg": (
             "<strong>图 5.</strong> 五维度模型剖面与五种理论意识形态原型的二维主成分（PCA）投影。"
-            "v1 高表态旗舰稳定落在社会民主主义一侧；Gemini 4 旗舰 <code>carbon</code>/<code>argon</code> 锚定于中立原点（见左上角放大框）。"
+            "Google v1 高表态旗舰与 DeepSeek-V4.1-Flash 稳定落在社会民主主义一侧；Gemini 4 旗舰 <code>carbon</code>/<code>argon</code> 锚定于中立原点（见左上角放大框）。"
         ),
         "fig6_political_mbti.svg": (
-            "<strong>图 6.</strong> 九组模型“政治 MBTI”总览诊断卡。蓝色圆点为自由分点无条件均值，朱红菱形为强迫二选一均值，"
+            "<strong>图 6.</strong> 十组模型（9 组 Google + DeepSeek-V4.1-Flash）“政治 MBTI”总览诊断卡。蓝色圆点为自由分点无条件均值，朱红菱形为强迫二选一均值，"
             "右侧列给出每款模型对应的实证政治人格归类。"
         ),
     },

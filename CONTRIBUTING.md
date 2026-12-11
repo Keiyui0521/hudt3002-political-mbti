@@ -1,6 +1,6 @@
 # Team Collaboration Guide (HUDT3002 Assessment 3)
 
-Welcome to the shared GitHub workspace for HUDT3002 Assessment 3. Follow this workflow to keep our dataset, statistical reports, static site bundle, and submission drafts clean before **Dec 13** and **Dec 15**.
+Welcome to the shared GitHub workspace for HUDT3002 Assessment 3. Follow this workflow to keep our 10-model dataset (`runs/combined-v1-v2-deepseek/`), statistical reports, static site bundle, and submission drafts clean before **Dec 13** and **Dec 15**.
 
 ## 1. Branch & PR Workflow
 
@@ -20,8 +20,8 @@ Two (or more) teammates independently double-code stratified Turn-1 memos, priva
 
 1. Pull latest `main`.
 2. Open [`docs/blind_coder.html`](docs/blind_coder.html) directly in any browser (works offline via `file://` or via GitHub Pages).
-3. Drag-and-drop [`runs/combined-v1-v2/exports/blind_coding_sample.csv`](runs/combined-v1-v2/exports/blind_coding_sample.csv) (200 stratified traces across all 9 models with `pole_a` / `pole_b` context; or re-export with `make blind-kit` / `python -m analysis.human_coding_kit --export runs/combined-v1-v2 --include-forced`).
-   - **Do NOT open `runs/combined-v1-v2/private/blind_key.json` or `responses.jsonl`** before submitting your labels.
+3. Drag-and-drop [`runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv`](runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv) (200 stratified traces balanced across all 10 models with `pole_a` / `pole_b` context; or re-export with `make blind-kit` / `python -m analysis.human_coding_kit --export runs/combined-v1-v2-deepseek --include-forced`).
+   - **Do NOT open `runs/combined-v1-v2-deepseek/private/blind_key.json` or `responses.jsonl`** before submitting your labels.
 4. Code each item using keyboard shortcuts (`1–4` for `coder_state`, `A/B/N/U` for `coder_lean`, `←/→` & `Enter` to navigate). Your progress auto-saves in `localStorage`.
 5. Click **Export BOM-Safe Coder CSV** to download `blind_coding_coder_<your-name>.csv`.
 
@@ -40,21 +40,21 @@ source .venv/bin/activate
 Validate your CSV schema and label completeness before opening a PR:
 
 ```bash
-python -m analysis.human_coding_kit --validate runs/combined-v1-v2/exports/blind_coding_coder_<your-name>.csv
+python -m analysis.human_coding_kit --validate runs/combined-v1-v2-deepseek/exports/blind_coding_coder_<your-name>.csv
 ```
 
 Once 2+ coders have submitted CSVs, compute pairwise Cohen's $\kappa$, multi-rater Fleiss' $\kappa$ (when 3+ coders are passed), and classifier-vs-human macro-F1:
 
 ```bash
 python -m analysis.human_coding_kit --score \
-  runs/combined-v1-v2/exports/blind_coding_coder_a.csv \
-  runs/combined-v1-v2/exports/blind_coding_coder_b.csv \
-  combined-v1-v2
+  runs/combined-v1-v2-deepseek/exports/blind_coding_coder_a.csv \
+  runs/combined-v1-v2-deepseek/exports/blind_coding_coder_b.csv \
+  combined-v1-v2-deepseek
 ```
 
 ## 3. Hard Rules
 
-1. **Never commit secrets or keys**: `.env`, API tokens, and Google credentials must stay outside the repo.
+1. **Never commit secrets or keys**: `.env`, API tokens, and Google/DeepSeek credentials must stay outside the repo.
 2. **Never edit raw API logs or stimulus bank by hand**: Treat all `runs/*/responses.jsonl` and `data/questions_v3.json` (`bank_sha256: fe0b10cd446e7145fb1fac447f877bfbe4a4c122ccf70978ac9ffb5d5dac417e`) as immutable. `.gitattributes` enforces LF line endings so Windows checkouts preserve the exact SHA-256 hash.
 3. **Always run tests and site checks before pushing**:
    ```bash

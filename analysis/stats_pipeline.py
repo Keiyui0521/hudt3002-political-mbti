@@ -1049,7 +1049,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run HUDT3002 statistical & psychometric pipeline.")
     src_group = parser.add_mutually_exclusive_group(required=True)
     src_group.add_argument("--responses", type=Path, help="Path to runs/<run_id>/responses.jsonl")
-    src_group.add_argument("--run-dir", type=Path, help="Run directory containing responses.jsonl (e.g. runs/combined-v1-v2)")
+    src_group.add_argument("--run-dir", type=Path, help="Run directory containing responses.jsonl (e.g. runs/combined-v1-v2-deepseek)")
     parser.add_argument("--out-dir", type=Path, default=None, help="Output directory (defaults to responses.jsonl parent)")
     parser.add_argument("--n-boot", type=int, default=10000, help="Bootstrap resamples (default: 10000)")
     parser.add_argument("--n-mc-wilcoxon", type=int, default=20000, help="Wilcoxon Monte-Carlo samples for n>15")
