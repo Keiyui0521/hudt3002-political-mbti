@@ -112,11 +112,11 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   <section class="card" id="loaderCard">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px">
       <div>
-        <strong>Step 1: Online 200-Trace Sample Auto-Loaded (or Upload Custom/Resumed CSV)</strong>
-        <div style="font-size:12.5px;color:var(--muted)">Runs 100% locally in your browser — never touches <code>runs/combined-v1-v2-deepseek/private/blind_key.json</code>. Preloads the official 10-model sample (9 Google + DeepSeek V4.1) online, with <code>pole_a</code> / <code>pole_b</code> context and auto-save.</div>
+        <strong>Step 1: Online 30-Trace Sample Auto-Loaded (or Upload Custom/Resumed CSV)</strong>
+        <div style="font-size:12.5px;color:var(--muted)">Runs 100% locally in your browser — never touches <code>runs/combined-v1-v2-deepseek/private/blind_key.json</code>. Preloads the official 30-trace stratified 10-model sample (10 memos, 10 thought traces, 10 forced-choice rationales), with <code>pole_a</code> / <code>pole_b</code> context and auto-save.</div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-        <button type="button" id="btnLoadBuiltin" class="primary">Reload Official 200-Trace Sample</button>
+        <button type="button" id="btnLoadBuiltin" class="primary">Reload Official 30-Trace Sample</button>
         <label style="font-size:13px;font-weight:600">Coder Name:
           <input id="inpCoderName" type="text" placeholder="e.g. alice" value="" style="padding:6px 10px;width:140px">
         </label>
@@ -223,7 +223,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
       .then(r => (r.ok ? r.text() : null))
       .then(txt => {
         if (!txt) {
-          if (force) alert('Built-in sample unavailable offline (file://). Please drop blind_coding_sample.csv below.');
+          if (force) alert('Built-in sample unavailable offline (file://). Please drop runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv below.');
           $('dropStatus').textContent = 'Offline mode: drop runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv (or blind_coding_coder_*.csv) here';
           return false;
         }

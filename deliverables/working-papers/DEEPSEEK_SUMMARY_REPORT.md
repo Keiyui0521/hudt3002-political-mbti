@@ -152,7 +152,7 @@ All canonical files live in this repository:
   - `responses.jsonl` — all 770 raw responses + full `thought_text` traces (100% compatible with `src/study_eval/schema.py`)
   - `quick_summary.json` — quick Two-Part Hurdle & token telemetry
   - `summary_tables.json`, `stats_report.md`, `archetypes_summary.json` — standalone outputs of `analysis/stats_pipeline.py`
-- `runs/combined-v1-v2-deepseek/` — canonical 10-model merged dataset (`7,699 / 7,700` trials, created via `python -m analysis.merge_runs`), `stats_report.md`, `figures/`, and the 200-trace HITL-3 blind coding sample (`exports/blind_coding_sample.csv`).
+- `runs/combined-v1-v2-deepseek/` — canonical 10-model merged dataset (`7,699 / 7,700` trials, created via `python -m analysis.merge_runs`), `stats_report.md`, `figures/`, and the 30-trace HITL-3 blind coding sample (`exports/blind_coding_sample.csv`).
 - [TEAM_BRIEFING_V2_EN.md](TEAM_BRIEFING_V2_EN.md) & [TEAM_BRIEFING_V2_ZH.md](TEAM_BRIEFING_V2_ZH.md) — integrated 10-model working papers (HTML & PDF).
 
 To re-run standalone DeepSeek telemetry checks or regenerate merged statistics without making API calls:

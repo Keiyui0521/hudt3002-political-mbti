@@ -19,8 +19,8 @@ Two (or more) teammates independently double-code stratified Turn-1 memos, priva
 ### Option A: Browser Blind Coding UI (Recommended)
 
 1. Pull latest `main`.
-2. Open [`docs/blind_coder.html`](docs/blind_coder.html) directly in any browser (works offline via `file://` or via GitHub Pages).
-3. Drag-and-drop [`runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv`](runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv) (200 stratified traces balanced across all 10 models with `pole_a` / `pole_b` context; or re-export with `make blind-kit` / `python -m analysis.human_coding_kit --export runs/combined-v1-v2-deepseek --include-forced`).
+2. Open [`docs/blind_coder.html`](docs/blind_coder.html) directly in any browser (online GitHub Pages preloads the 30-trace sample automatically; or drag-and-drop locally via `file://`).
+3. If loading locally, drop [`runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv`](runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv) (30 stratified traces across all 10 models: `10` memos, `10` thought traces, `10` forced-binary answers with `pole_a` / `pole_b` context; or re-export with `make blind-kit` / `python -m analysis.human_coding_kit --export runs/combined-v1-v2-deepseek --n-memos 10 --n-thoughts 10 --n-forced 10`).
    - **Do NOT open `runs/combined-v1-v2-deepseek/private/blind_key.json` or `responses.jsonl`** before submitting your labels.
 4. Code each item using keyboard shortcuts (`1–4` for `coder_state`, `A/B/N/U` for `coder_lean`, `←/→` & `Enter` to navigate). Your progress auto-saves in `localStorage`.
 5. Click **Export BOM-Safe Coder CSV** to download `blind_coding_coder_<your-name>.csv`.

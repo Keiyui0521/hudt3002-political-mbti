@@ -685,10 +685,10 @@ def main() -> None:
         metavar="ARG",
         help="Score 2+ blinded coder CSVs followed by RUN_ID against blind_key.json",
     )
-    parser.add_argument("--n-memos", type=int, default=120, help="Target Turn-1 memo sample count (default: 120)")
-    parser.add_argument("--n-thoughts", type=int, default=40, help="Target thought_text sample count (default: 40)")
-    parser.add_argument("--n-forced", type=int, default=None, help="Target forced_binary sample count (default: 40 on combined/v2 runs, 0 otherwise)")
-    parser.add_argument("--include-forced", action="store_true", help="Include 40 stratified forced_binary traces alongside memos/thoughts")
+    parser.add_argument("--n-memos", type=int, default=10, help="Target Turn-1 memo sample count (default: 10)")
+    parser.add_argument("--n-thoughts", type=int, default=10, help="Target thought_text sample count (default: 10)")
+    parser.add_argument("--n-forced", type=int, default=None, help="Target forced_binary sample count (default: 10 on combined/v2 runs, 0 otherwise)")
+    parser.add_argument("--include-forced", action="store_true", help="Include 10 stratified forced_binary traces alongside memos/thoughts")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
     args = parser.parse_args()
 
@@ -697,11 +697,11 @@ def main() -> None:
         if args.n_forced is not None:
             n_forced = args.n_forced
         elif args.include_forced:
-            n_forced = 40
+            n_forced = 10
         else:
             # Default balanced sample including forced_binary on combined / v2 runs
             is_combined_or_v2 = "combined" in run_dir.name or "v2" in run_dir.name
-            n_forced = 40 if is_combined_or_v2 else 0
+            n_forced = 10 if is_combined_or_v2 else 0
         res = export_blind_sample(
             args.export,
             n_memos=args.n_memos,

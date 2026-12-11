@@ -108,7 +108,7 @@ We wrote **50 fresh fictional-country policy dilemmas** in **English and Chinese
 ├── tests/                                     # Unit & integration tests (pytest)
 ├── runs/
 │   ├── combined-v1-v2-deepseek/               # Canonical 10-model dataset (7,700 records) + 14 EN/ZH SVGs
-│   │   ├── exports/blind_coding_sample.csv    # Spoiler-free 200-trace HITL-3 coding sheet (UTF-8 BOM)
+│   │   ├── exports/blind_coding_sample.csv    # Spoiler-free 30-trace HITL-3 coding sheet (UTF-8 BOM)
 │   │   └── private/blind_key.json             # Isolated answer key (do NOT open before coding!)
 │   ├── live-full-20261205T104636Z-5dcf59/     # v1 5-model Google run (3,850 records)
 │   ├── live-full-v2-gemini4/                  # v2 Gemini 4 run (3,080 records)
@@ -135,7 +135,7 @@ make test         # Run offline unit & integration tests (pytest -v)
 make papers       # Rebuild v2 EN/ZH HTML briefings & PDFs via Chrome/Chromium
 make site         # Rebuild docs/data/ shards and sync figures, v2 reports & slides
 make site-check   # Verify docs/ consistency without modifying files
-make blind-kit    # Re-export 200-trace HITL-3 blind sample to runs/combined-v1-v2-deepseek/exports/
+make blind-kit    # Re-export 30-trace HITL-3 blind sample to runs/combined-v1-v2-deepseek/exports/
 ```
 
 ### Manual Setup: macOS / Linux (`bash` / `zsh`)

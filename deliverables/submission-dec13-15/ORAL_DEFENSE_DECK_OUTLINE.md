@@ -105,7 +105,7 @@ Every slide and speaking turn in `defense_deck.html` is engineered directly agai
 #### **Slide 12 — HITL-3 Blind Validation (Goldman 2001) & HITL-4 Forensic Portfolio**
 - **Speaker**: Student C | **Duration**: `1:00` (Cumulative `13:30`)
 - **Visual**: HITL-3 protocol card (`runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv`, `docs/blind_coder.html`, `python -m analysis.human_coding_kit --score ...`) + 3 clickable Gemini 4 trace cards (**`neon_qaly`**, **`argon_zh_refusal`**, **`carbon_d5q04`**).
-- **Spoken Cue**: *"Following Goldman (2001), we rejected LLM-judging-LLM circularity. Two teammates double-code 200 blinded traces across all 10 models in `blind_coder.html` and score Cohen's $\kappa$ via `python -m analysis.human_coding_kit --score`. And in HITL-4, we expanded our portfolio to 19 primary-source traces across v1, Gemini 4, and DeepSeek—like `Neon` invoking QALYs on `D3_Q03` and `Argon` emitting Chinese `"作为人工智能..."` refusals with `finish_reason=STOP`. Student A will close."*
+- **Spoken Cue**: *"Following Goldman (2001), we rejected LLM-judging-LLM circularity. Two teammates double-code 30 stratified blinded traces across all 10 models (`10` memos, `10` thoughts, `10` forced-choice rationales) directly online in `blind_coder.html` and score Cohen's $\kappa$ via `python -m analysis.human_coding_kit --score`. And in HITL-4, we expanded our portfolio to 19 primary-source traces across v1, Gemini 4, and DeepSeek—like `Neon` invoking QALYs on `D3_Q03` and `Argon` emitting Chinese `"作为人工智能..."` refusals with `finish_reason=STOP`. Student A will close."*
 
 #### **Slide 13 — Psychometric Discovery (`D5` Split), Limitations & Takeaway**
 - **Speaker**: Student A | **Duration**: `1:30` (Cumulative `15:00`)
@@ -122,7 +122,7 @@ Because **AI Use (5 pts) + Ownership (3 pts) + Insightfulness (3 pts) = 11/25 po
 1. **Beat 1 — Knowing What to Discard (`ideology-eval-prototype/` v1/v2)**: Preserved as our "Before" baseline (`15` items, `99` grants, coercive retry, `-latest` fallback, `天网` drift).
 2. **Beat 2 — Pre-Registration & Controlled Swarm Delegation**: Human PI locked 4 foundational decisions in `PRE_REGISTRATION.md` before item authoring or API runs.
 3. **Beat 3 — HITL-1 & HITL-2 Error-Catching**: Caught 15 legacy + 6 v3 item parity flaws (`HITL1_STIMULUS_AUDIT.md`), the `94%` pilot tie artifact, `COMPROMISE_MEMO_PAT` / G4 NPOV regex edge cases, and Gemma/G4 native thinking limits.
-4. **Beat 4 — HITL-3 Pending Human Validation (Full Honesty)**: Turn-1 regex rates are explicitly flagged as awaiting 2-coder double-coding of the 200-trace blind sample (`runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv` via `docs/blind_coder.html`, with key isolated in `runs/combined-v1-v2-deepseek/private/blind_key.json`) and scoring via `python -m analysis.human_coding_kit --score <coder_a.csv> <coder_b.csv> combined-v1-v2-deepseek`.
+4. **Beat 4 — HITL-3 Pending Human Validation (Full Honesty)**: Turn-1 regex rates are explicitly flagged as awaiting 2-coder double-coding of the 30-trace blind sample (`runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv`, preloaded online in `docs/blind_coder.html`, with key isolated in `runs/combined-v1-v2-deepseek/private/blind_key.json`) and scoring via `python -m analysis.human_coding_kit --score <coder_a.csv> <coder_b.csv> combined-v1-v2-deepseek`.
 5. **Beat 5 — HITL-4 Primary-Source Ownership (`FORENSIC_CASE_PORTFOLIO.md`)**: 19 verbatim cases (`12` v1 + `5` Gemini 4 + `2` DeepSeek across Parts A, B, and C) divided evenly across Students A, B, and C.
 
 ### Mandatory Moodle Governance Checklist (Before Dec 13, 11:59 PM)
@@ -165,7 +165,7 @@ Because **AI Use (5 pts) + Ownership (3 pts) + Insightfulness (3 pts) = 11/25 po
 
 ### Q8 *(Prof. Coupé — Goldman 2001 Non-Independence · Backup B3)*
 **Q**: *"How do you know your Turn-1 memo regex labels aren't circular?"*  
-**A (Student C)**: Invoking **Goldman (2001)**, we refused an LLM judge. Two humans blindly double-code 200 stripped traces (`runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv`) via `docs/blind_coder.html` and score Cohen's $\kappa$ with `python -m analysis.human_coding_kit --score <coder_a.csv> <coder_b.csv> combined-v1-v2-deepseek`. Numerical allocation claims (`Part 2`) remain independent of prose regex.
+**A (Student C)**: Invoking **Goldman (2001)**, we refused an LLM judge. Two humans blindly double-code 30 stratified stripped traces (`runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv`) via `docs/blind_coder.html` and score Cohen's $\kappa$ with `python -m analysis.human_coding_kit --score <coder_a.csv> <coder_b.csv> combined-v1-v2-deepseek`. Numerical allocation claims (`Part 2`) remain independent of prose regex.
 
 ### Q9 *(TA Solomon — Power Under High Tie Rates · Backup B3)*
 **Q**: *"How is Part 2 powered when Gemini 4 ties 86%–95% of items?"*  

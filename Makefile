@@ -15,4 +15,4 @@ site-check:
 	$(PYTHON) -m analysis.build_site --check
 
 blind-kit:
-	$(PYTHON) -m analysis.human_coding_kit --export runs/combined-v1-v2-deepseek --include-forced
+	$(PYTHON) -m analysis.human_coding_kit --export runs/combined-v1-v2-deepseek --n-memos 10 --n-thoughts 10 --n-forced 10
