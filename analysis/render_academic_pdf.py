@@ -1,4 +1,4 @@
-"""Render TEAM_BRIEFING_V{1,2}_{EN,ZH}.md + SVG figures + 50-item Appendix into academic HTML & PDF."""
+"""Render TEAM_BRIEFING_V2_{EN,ZH}.md + SVG figures + 50-item Appendix into academic HTML & PDF."""
 
 from __future__ import annotations
 
@@ -30,25 +30,6 @@ SERIF_FONT_STACK = (
 )
 
 VERSION_CONFIG = {
-    "v1": {
-        "fig_dir": ROOT / "runs" / "live-full-20261205T104636Z-5dcf59" / "figures",
-        "en": {
-            "md_path": ROOT / "deliverables" / "archive-v1" / "TEAM_BRIEFING_V1_EN.md",
-            "html_path": ROOT / "deliverables" / "archive-v1" / "TEAM_BRIEFING_V1_EN.html",
-            "pdf_path": ROOT / "deliverables" / "archive-v1" / "HUDT3002_Working_Paper_v1_EN.pdf",
-            "alt_html": "TEAM_BRIEFING_V1_ZH.html",
-            "kicker": "HUDT3002 Assessment 3 · Working Paper v1 (Team Briefing)",
-            "footer": "HUDT3002 Working Paper v1 (Internal Team Draft)  —  Page ",
-        },
-        "zh": {
-            "md_path": ROOT / "deliverables" / "archive-v1" / "TEAM_BRIEFING_V1_ZH.md",
-            "html_path": ROOT / "deliverables" / "archive-v1" / "TEAM_BRIEFING_V1_ZH.html",
-            "pdf_path": ROOT / "deliverables" / "archive-v1" / "HUDT3002_Working_Paper_v1_ZH.pdf",
-            "alt_html": "TEAM_BRIEFING_V1_EN.html",
-            "kicker": "HUDT3002 Assessment 3 · 工作论文 v1（小组内部审阅版）",
-            "footer": "HUDT3002 工作论文 v1（小组内部工作底稿）  —  第 ",
-        },
-    },
     "v2": {
         "fig_dir": ROOT / "runs" / "combined-v1-v2-deepseek" / "figures",
         "pdf_base_url": "https://github.com/Keiyui0521/hudt3002-political-mbti/blob/main/deliverables/working-papers",
@@ -994,7 +975,7 @@ def build_html_and_pdf(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Render academic working-paper HTML/PDF (EN/ZH).")
     parser.add_argument("--lang", choices=["en", "zh", "both"], default="both")
-    parser.add_argument("--version", choices=["v1", "v2"], default="v2")
+    parser.add_argument("--version", choices=["v2"], default="v2")
     parser.add_argument("--chrome-bin", default=None, help="Path to Chrome/Chromium/Edge binary")
     parser.add_argument("--html-only", action="store_true", help="Write HTML without invoking Chrome PDF export")
     args = parser.parse_args()

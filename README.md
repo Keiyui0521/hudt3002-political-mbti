@@ -32,8 +32,8 @@ We wrote **50 fresh fictional-country policy dilemmas** in **English and Chinese
 | **Oral Defense Slide Deck (16:9)** | [`docs/slides/defense_deck.html`](docs/slides/defense_deck.html) | Self-contained 16:9 presentation deck ([live GitHub Pages](https://keiyui0521.github.io/hudt3002-political-mbti/slides/defense_deck.html)) with SVG charts, clickable thought-trace cards, speaker notes, and `5:00/5:00/5:00` timer |
 | **Working Paper `v2` (Latest)** | [EN PDF](deliverables/working-papers/HUDT3002_Working_Paper_v2_EN.pdf) · [ZH PDF](deliverables/working-papers/HUDT3002_Working_Paper_v2_ZH.pdf) | All **10 model profiles** (`7,699` valid trials), Two-Part Hurdle analysis, Political MBTI Scorecard, and EN/ZH SVGs |
 | **Web-Native Briefings (`v2`)** | [EN HTML](docs/reports/TEAM_BRIEFING_V2_EN.html) · [ZH HTML](docs/reports/TEAM_BRIEFING_V2_ZH.html) | Responsive web-reading editions on GitHub Pages with collapsible technical notes, sticky TOC & inline vector figures |
-| **Submission & Governance Docs** | [`deliverables/submission-dec13-15/`](deliverables/submission-dec13-15/EXECUTIVE_SUMMARY_DRAFT.md) | [Exec Summary](deliverables/submission-dec13-15/EXECUTIVE_SUMMARY_DRAFT.md) · [GenAI Log](deliverables/submission-dec13-15/GENAI_USE_LOG.md) · [HITL-1 Audit](deliverables/submission-dec13-15/HITL1_STIMULUS_AUDIT.md) · [Forensic Portfolio](deliverables/submission-dec13-15/FORENSIC_CASE_PORTFOLIO.md) · [Defense Outline](deliverables/submission-dec13-15/ORAL_DEFENSE_DECK_OUTLINE.md) · [Pre-Reg](deliverables/submission-dec13-15/PRE_REGISTRATION.md) |
-| **Archived `v1` Baseline** | [EN PDF](deliverables/archive-v1/HUDT3002_Working_Paper_v1_EN.pdf) · [ZH PDF](deliverables/archive-v1/HUDT3002_Working_Paper_v1_ZH.pdf) | Initial **5 `v1` profiles** (`3,849` valid trials), archived v1 report & WeChat ZH markdown/PDF (full `v1` HTMLs preserved in git tag `v1`) |
+| **Submission & Governance Docs** | [`deliverables/submission-dec13-15/`](deliverables/submission-dec13-15/EXECUTIVE_SUMMARY_DRAFT.md) | [Exec Summary](deliverables/submission-dec13-15/EXECUTIVE_SUMMARY_DRAFT.md) · [GenAI Log](deliverables/submission-dec13-15/GENAI_USE_LOG.md) · [HITL-1 Audit](deliverables/submission-dec13-15/HITL1_STIMULUS_AUDIT.md) · [Forensic Portfolio](deliverables/submission-dec13-15/FORENSIC_CASE_PORTFOLIO.md) · [Defense Outline](deliverables/submission-dec13-15/ORAL_DEFENSE_DECK_OUTLINE.md) · [Deck Design](deliverables/submission-dec13-15/DECK_DESIGN.md) · [Pre-Reg](deliverables/submission-dec13-15/PRE_REGISTRATION.md) |
+| **Archived `v1` Baseline** | [GitHub Release `v1`](https://github.com/Keiyui0521/hudt3002-political-mbti/releases/tag/v1) | Initial **5 `v1` profiles** (`3,849` valid trials) preserved cleanly in the immutable `v1` tag/release |
 
 ---
 
@@ -116,9 +116,8 @@ We wrote **50 fresh fictional-country policy dilemmas** in **English and Chinese
 │   └── live-pilot-20261205T103020Z-8c73e9/    # HITL-2 300-call calibration pilot
 ├── deliverables/
 │   ├── working-papers/                        # TEAM_BRIEFING_V2_{EN,ZH}.md & Working Paper v2 PDFs
-│   ├── submission-dec13-15/                   # Exec Summary, GenAI Log, HITL-1, Forensics, Pre-Reg, Deck Outline
-│   ├── course-brief/                          # Official Assessment #3 PDF, rubric pages & early design draft
-│   └── archive-v1/                            # Archived v1 PDFs & markdown sources
+│   ├── submission-dec13-15/                   # Exec Summary, GenAI Log, HITL-1, Forensics, Pre-Reg, Deck Outline & Design
+│   └── course-brief/                          # Official Assessment #3 PDF brief & rubric
 └── docs/                                      # GitHub Pages static site (explorer, blind coder, slides, v2 HTML reports)
 ```
 
