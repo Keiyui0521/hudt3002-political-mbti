@@ -2,7 +2,7 @@
 
 **Study ID**: `hudt3002-a3-google-ideology-v3` + `live-full-v2-gemini4` + `live-full-deepseek-v4.1-flash` (`combined-v1-v2-deepseek`)  
 **Target Run**: `runs/combined-v1-v2-deepseek/` (**`7,699` completed trials of `7,700` scheduled** across `10` configurations: `3,849/3,850` Google v1 + `3,080/3,080` Gemini 4 + `770/770` DeepSeek-V4.1-Flash external control; `0` API safety blocks)  
-**Interactive Slide Deck**: [`defense_deck.html`](defense_deck.html) (synced to [`docs/slides/defense_deck.html`](../../docs/slides/defense_deck.html); `13` timed main slides + `3` Q&A backup slides, built-in `5:00/5:00/5:00` timer, click-to-expand forensic traces, `@media print` 16:9 PDF export)  
+**Interactive Slide Deck**: [`docs/slides/defense_deck.html`](../../docs/slides/defense_deck.html) (live on [GitHub Pages](https://keiyui0521.github.io/hudt3002-political-mbti/slides/defense_deck.html); `13` timed main slides + `3` Q&A backup slides, built-in `5:00/5:00/5:00` timer, click-to-expand forensic traces, `@media print` 16:9 PDF export)  
 **Assessment Schedule**:
 - **400-Word Executive Summary**: Due **Dec 13, 2026 (Sun), 11:59 PM**
 - **25-Minute Oral Defense** (`15:00` slide presentation + `10:00` Q&A): **Dec 15, 2026, 9:00 AM–2:00 PM**

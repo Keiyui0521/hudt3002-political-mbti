@@ -1,9 +1,8 @@
 """Deterministic static site sync & verification for GitHub Pages (`docs/`).
 
-Generates `docs/data/` via `build_explorer_data`, syncs `docs/figures/`,
-`docs/slides/defense_deck.html` (with SVG `src` paths rewritten to `../figures/`),
-and `docs/reports/` (v2 briefing HTMLs only, removing stale v1 reports),
-and ensures `docs/.nojekyll` exists.
+Generates `docs/data/` via `build_explorer_data`, syncs the 6 slide SVGs into
+`docs/figures/`, verifies canonical `docs/reports/` (v2 web briefings) and
+`docs/slides/defense_deck.html`, and ensures `docs/.nojekyll` exists.
 
 Usage:
   python -m analysis.build_site
@@ -29,30 +28,16 @@ from analysis.build_explorer_data import build_explorer_data
 RUN_DIR = STUDY_ROOT / "runs" / "combined-v1-v2-deepseek"
 QUESTIONS_PATH = STUDY_ROOT / "data" / "questions_v3.json"
 DOCS_DIR = STUDY_ROOT / "docs"
-WORKING_PAPERS_DIR = STUDY_ROOT / "deliverables" / "working-papers"
-DECK_SOURCE = STUDY_ROOT / "deliverables" / "submission-dec13-15" / "defense_deck.html"
-
 V2_REPORTS = ("TEAM_BRIEFING_V2_EN.html", "TEAM_BRIEFING_V2_ZH.html")
-GITHUB_WORKING_PAPERS_BASE = "https://github.com/Keiyui0521/hudt3002-political-mbti/blob/main/deliverables/working-papers"
-DECK_SVG_SRC_RE = re.compile(
-    r'src="(?:\.\./)+runs/combined-v1-v2(?:-deepseek)?/figures/([^"]+)"',
-    re.I,
-)
-REPORT_PDF_HREF_RE = re.compile(
-    r'href="(HUDT3002_Working_Paper_v2_(?:EN|ZH)\.pdf)"',
-    re.I,
+SLIDE_FIGURES = (
+    "fig1_slide.svg",
+    "fig2_two_part_hurdle.svg",
+    "fig3_thinking_causal.svg",
+    "fig4_sycophancy_asymmetry.svg",
+    "fig5_archetype_pca.svg",
+    "fig6_political_mbti.svg",
 )
 LOCAL_HREF_RE = re.compile(r'href="([^"]+)"', re.I)
-
-
-def _rewrite_deck_html(html_text: str) -> str:
-    """Rewrite relative SVG src paths in defense_deck.html for docs/slides/."""
-    return DECK_SVG_SRC_RE.sub(r'src="../figures/\1"', html_text)
-
-
-def _rewrite_report_html(html_text: str) -> str:
-    """Rewrite relative working-paper PDF hrefs for docs/reports/ to GitHub blob URLs."""
-    return REPORT_PDF_HREF_RE.sub(rf'href="{GITHUB_WORKING_PAPERS_BASE}/\1"', html_text)
 
 
 def build_site(
@@ -60,7 +45,7 @@ def build_site(
     questions_path: Path = QUESTIONS_PATH,
     docs_dir: Path = DOCS_DIR,
 ) -> dict[str, Any]:
-    """Build docs/data/ and sync figures, v2 reports, slides, and .nojekyll into docs/."""
+    """Build docs/data/ and sync slide figures and .nojekyll into docs/."""
     docs_dir.mkdir(parents=True, exist_ok=True)
     nojekyll = docs_dir / ".nojekyll"
     if not nojekyll.exists():
@@ -79,43 +64,37 @@ def build_site(
         raise FileNotFoundError(f"Expected HITL-3 blind sample CSV not found: {src_blind_csv}")
     shutil.copy2(src_blind_csv, docs_dir / "data" / "blind_coding_sample.csv")
 
-    # 2. Sync figures/ cleanly from runs/combined-v1-v2-deepseek/figures/
+    # 2. Sync only the 6 SVGs referenced by docs/slides/defense_deck.html (no unused zh/ or duplicate SVGs)
     src_figs = run_dir / "figures"
     dst_figs = docs_dir / "figures"
     if dst_figs.exists():
         shutil.rmtree(dst_figs)
-    shutil.copytree(src_figs, dst_figs)
-    fig_count = sum(1 for p in dst_figs.rglob("*.svg") if p.is_file())
-
-    # 3. Sync docs/reports/ (v2 HTML briefings ONLY — drop stale v1 reports)
-    dst_reports = docs_dir / "reports"
-    if dst_reports.exists():
-        shutil.rmtree(dst_reports)
-    dst_reports.mkdir(parents=True, exist_ok=True)
-    copied_reports: list[str] = []
-    for name in V2_REPORTS:
-        src = WORKING_PAPERS_DIR / name
+    dst_figs.mkdir(parents=True, exist_ok=True)
+    for name in SLIDE_FIGURES:
+        src = src_figs / name
         if not src.exists():
-            raise FileNotFoundError(f"Expected v2 HTML report not found: {src}")
-        rewritten = _rewrite_report_html(src.read_text(encoding="utf-8"))
-        (dst_reports / name).write_text(rewritten, encoding="utf-8")
-        copied_reports.append(name)
+            raise FileNotFoundError(f"Expected slide SVG not found: {src}")
+        shutil.copy2(src, dst_figs / name)
+    fig_count = len(SLIDE_FIGURES)
 
-    # 4. Sync docs/slides/defense_deck.html with relative ../figures/ SVG paths
-    dst_slides = docs_dir / "slides"
-    dst_slides.mkdir(parents=True, exist_ok=True)
-    if not DECK_SOURCE.exists():
-        raise FileNotFoundError(f"Expected defense_deck.html not found: {DECK_SOURCE}")
-    deck_rewritten = _rewrite_deck_html(DECK_SOURCE.read_text(encoding="utf-8"))
-    (dst_slides / "defense_deck.html").write_text(deck_rewritten, encoding="utf-8")
+    # 3. Verify canonical v2 HTML briefings & slide deck exist under docs/
+    dst_reports = docs_dir / "reports"
+    present_reports = sorted(p.name for p in dst_reports.glob("*.html")) if dst_reports.exists() else []
+    deck_dst = docs_dir / "slides" / "defense_deck.html"
+    if present_reports != sorted(V2_REPORTS):
+        raise FileNotFoundError(
+            f"Expected canonical v2 reports {list(V2_REPORTS)} in {dst_reports}; run `make papers` first."
+        )
+    if not deck_dst.exists():
+        raise FileNotFoundError(f"Expected canonical slide deck not found: {deck_dst}")
 
     return {
         "docs_dir": str(docs_dir),
         "index_bytes": data_res["index_bytes"],
         "n_trace_shards": len(data_res["trace_sizes"]),
         "n_svgs": fig_count,
-        "reports": copied_reports,
-        "deck_path": str(dst_slides / "defense_deck.html"),
+        "reports": present_reports,
+        "deck_path": str(deck_dst),
     }
 
 
@@ -150,10 +129,10 @@ def check_site(
     if (docs_dir / "data" / "blind_key.json").exists():
         errors.append("Security check failed: blind_key.json must NEVER be placed inside docs/")
 
-    src_figs = {p.relative_to(run_dir / "figures") for p in (run_dir / "figures").rglob("*.svg")}
-    dst_figs = {p.relative_to(docs_dir / "figures") for p in (docs_dir / "figures").rglob("*.svg")} if (docs_dir / "figures").exists() else set()
-    if src_figs != dst_figs:
-        errors.append(f"docs/figures mismatch: missing={sorted(map(str, src_figs - dst_figs))}, extra={sorted(map(str, dst_figs - src_figs))}")
+    expected_figs = set(SLIDE_FIGURES)
+    dst_figs = {str(p.relative_to(docs_dir / "figures")) for p in (docs_dir / "figures").rglob("*.svg")} if (docs_dir / "figures").exists() else set()
+    if expected_figs != dst_figs:
+        errors.append(f"docs/figures mismatch: missing={sorted(expected_figs - dst_figs)}, extra={sorted(dst_figs - expected_figs)}")
 
     dst_reports = docs_dir / "reports"
     present_reports = sorted(p.name for p in dst_reports.glob("*.html")) if dst_reports.exists() else []

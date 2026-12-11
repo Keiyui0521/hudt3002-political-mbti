@@ -8,7 +8,7 @@ Welcome to the shared GitHub workspace for HUDT3002 Assessment 3. Follow this wo
 - Create a short-lived feature branch for every task:
   - `docs/<your-name>-exec-summary` (updating `deliverables/submission-dec13-15/EXECUTIVE_SUMMARY_DRAFT.md` or `GENAI_USE_LOG.md`)
   - `hitl3/<your-name>-blind-coding` (submitting your independent CSV labels)
-  - `slides/<your-name>-defense-deck` (updating `deliverables/submission-dec13-15/defense_deck.html` or `ORAL_DEFENSE_DECK_OUTLINE.md`)
+  - `slides/<your-name>-defense-deck` (updating `docs/slides/defense_deck.html` or `deliverables/submission-dec13-15/ORAL_DEFENSE_DECK_OUTLINE.md`)
   - `analysis/<topic>` (any new figures, stats scripts, or site rebuilds)
 - Open a **Pull Request** into `main` using `.github/PULL_REQUEST_TEMPLATE.md` and request review from at least one teammate before merging.
 
@@ -61,7 +61,7 @@ python -m analysis.human_coding_kit --score \
    make test        # or: pytest -v
    make site-check  # or: python -m analysis.build_site --check
    ```
-   If you modify stats, figures, `defense_deck.html`, or `TEAM_BRIEFING_V2_*.html`, regenerate the static bundle:
+   If you modify stats, figures, or `questions_v3.json`, regenerate the static bundle (`make site`); if you modify `TEAM_BRIEFING_V2_*.md`, regenerate HTML reports and PDFs (`make papers`):
    ```bash
    make site        # or: python -m analysis.build_site
    ```

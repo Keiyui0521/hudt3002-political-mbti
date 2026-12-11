@@ -51,19 +51,22 @@ VERSION_CONFIG = {
     },
     "v2": {
         "fig_dir": ROOT / "runs" / "combined-v1-v2-deepseek" / "figures",
+        "pdf_base_url": "https://github.com/Keiyui0521/hudt3002-political-mbti/blob/main/deliverables/working-papers",
         "en": {
             "md_path": ROOT / "deliverables" / "working-papers" / "TEAM_BRIEFING_V2_EN.md",
-            "html_path": ROOT / "deliverables" / "working-papers" / "TEAM_BRIEFING_V2_EN.html",
+            "html_path": ROOT / "docs" / "reports" / "TEAM_BRIEFING_V2_EN.html",
             "pdf_path": ROOT / "deliverables" / "working-papers" / "HUDT3002_Working_Paper_v2_EN.pdf",
             "alt_html": "TEAM_BRIEFING_V2_ZH.html",
+            "explorer_href": "../index.html",
             "kicker": "HUDT3002 Assessment 3 · Working Paper v2 (10 Models: Google G3/G4 + DeepSeek Control)",
             "footer": "HUDT3002 Working Paper v2 (Internal Team Draft)  —  Page ",
         },
         "zh": {
             "md_path": ROOT / "deliverables" / "working-papers" / "TEAM_BRIEFING_V2_ZH.md",
-            "html_path": ROOT / "deliverables" / "working-papers" / "TEAM_BRIEFING_V2_ZH.html",
+            "html_path": ROOT / "docs" / "reports" / "TEAM_BRIEFING_V2_ZH.html",
             "pdf_path": ROOT / "deliverables" / "working-papers" / "HUDT3002_Working_Paper_v2_ZH.pdf",
             "alt_html": "TEAM_BRIEFING_V2_EN.html",
+            "explorer_href": "../index.html",
             "kicker": "HUDT3002 Assessment 3 · 工作论文 v2（10 模型实证：Google 跨代 + DeepSeek 对照）",
             "footer": "HUDT3002 工作论文 v2（小组内部工作底稿）  —  第 ",
         },
@@ -558,6 +561,17 @@ def build_html_and_pdf(
     footer_suffix = f' "{cfg["footer_suffix"]}"' if cfg.get("footer_suffix") else ""
     footer_content = f'"{lcfg["footer"]}" counter(page){footer_suffix}'
 
+    pdf_href = (
+        f"{vcfg['pdf_base_url']}/{pdf_path.name}"
+        if vcfg.get("pdf_base_url")
+        else pdf_path.name
+    )
+    explorer_pill = (
+        f'<a class="nav-pill" href="{html.escape(lcfg["explorer_href"])}">&larr; Explorer</a>\n      '
+        if lcfg.get("explorer_href")
+        else ""
+    )
+
     doc_html = f"""<!DOCTYPE html>
 <html lang="{cfg['html_lang']}">
 <head>
@@ -951,9 +965,9 @@ def build_html_and_pdf(
   <nav class="web-topbar" aria-label="Document navigation">
     <span class="web-brand">{html.escape(lcfg["kicker"])}</span>
     <div class="web-actions">
-      {toc_html}
+      {explorer_pill}{toc_html}
       <a class="nav-pill" href="{html.escape(lcfg['alt_html'])}">{html.escape(cfg["alt_label"])}</a>
-      <a class="nav-pill" href="{html.escape(pdf_path.name)}">PDF</a>
+      <a class="nav-pill" href="{html.escape(pdf_href)}">PDF</a>
     </div>
   </nav>
   <main class="paper-shell">
@@ -968,6 +982,7 @@ def build_html_and_pdf(
 </body>
 </html>
 """
+    html_path.parent.mkdir(parents=True, exist_ok=True)
     html_path.write_text(doc_html, encoding="utf-8")
     if html_only:
         print(f"Wrote {html_path} ({html_path.stat().st_size:,} bytes, html-only)")

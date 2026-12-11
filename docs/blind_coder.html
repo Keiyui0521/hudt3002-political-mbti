@@ -219,7 +219,8 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   }
 
   function loadBuiltinSample(force = false) {
-    return fetch('data/blind_coding_sample.csv')
+    const cacheBust = force ? `v=30&t=${Date.now()}` : 'v=30';
+    return fetch(`data/blind_coding_sample.csv?${cacheBust}`, { cache: 'no-store' })
       .then(r => (r.ok ? r.text() : null))
       .then(txt => {
         if (!txt) {
@@ -237,7 +238,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   }
 
   // Auto-preload question context and built-in blind CSV when served via HTTP/GitHub Pages
-  fetch('data/index_data.json')
+  fetch('data/index_data.json?v=30', { cache: 'no-store' })
     .then(r => r.ok ? r.json() : null)
     .then(data => {
       if (data && Array.isArray(data.questions)) {

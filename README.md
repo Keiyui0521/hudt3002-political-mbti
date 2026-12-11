@@ -29,11 +29,11 @@ We wrote **50 fresh fictional-country policy dilemmas** in **English and Chinese
 |---|---|---|
 | **Interactive Explorer (GitHub Pages)** | [`docs/index.html`](docs/index.html) | Zero-backend 4-tab explorer: 10-Model Scorecard & Comparator, 50×10 Heatmap + lazy-loaded `<thought_text>` drawer, 5-Question Quiz on the live 5D PCA map, and Forensic Gallery |
 | **HITL-3 Blind Coding UI** | [`docs/blind_coder.html`](docs/blind_coder.html) | Single-file offline coder tool (`1–4` & `A/B/N/U` shortcuts, BOM-safe CSV export for `human_coding_kit.py --validate` / `--score`) |
-| **Oral Defense Slide Deck (16:9)** | [`deliverables/submission-dec13-15/defense_deck.html`](deliverables/submission-dec13-15/defense_deck.html) | Self-contained 16:9 presentation deck (synced to `docs/slides/defense_deck.html`) with SVG charts, clickable thought-trace cards, speaker notes, and `5:00/5:00/5:00` timer |
+| **Oral Defense Slide Deck (16:9)** | [`docs/slides/defense_deck.html`](docs/slides/defense_deck.html) | Self-contained 16:9 presentation deck ([live GitHub Pages](https://keiyui0521.github.io/hudt3002-political-mbti/slides/defense_deck.html)) with SVG charts, clickable thought-trace cards, speaker notes, and `5:00/5:00/5:00` timer |
 | **Working Paper `v2` (Latest)** | [EN PDF](deliverables/working-papers/HUDT3002_Working_Paper_v2_EN.pdf) · [ZH PDF](deliverables/working-papers/HUDT3002_Working_Paper_v2_ZH.pdf) | All **10 model profiles** (`7,699` valid trials), Two-Part Hurdle analysis, Political MBTI Scorecard, and EN/ZH SVGs |
-| **Web-Native Briefings (`v2`)** | [EN HTML](deliverables/working-papers/TEAM_BRIEFING_V2_EN.html) · [ZH HTML](deliverables/working-papers/TEAM_BRIEFING_V2_ZH.html) | Responsive reading-mode briefings with collapsible technical notes, sticky TOC & inline vector figures |
+| **Web-Native Briefings (`v2`)** | [EN HTML](docs/reports/TEAM_BRIEFING_V2_EN.html) · [ZH HTML](docs/reports/TEAM_BRIEFING_V2_ZH.html) | Responsive web-reading editions on GitHub Pages with collapsible technical notes, sticky TOC & inline vector figures |
 | **Submission & Governance Docs** | [`deliverables/submission-dec13-15/`](deliverables/submission-dec13-15/EXECUTIVE_SUMMARY_DRAFT.md) | [Exec Summary](deliverables/submission-dec13-15/EXECUTIVE_SUMMARY_DRAFT.md) · [GenAI Log](deliverables/submission-dec13-15/GENAI_USE_LOG.md) · [HITL-1 Audit](deliverables/submission-dec13-15/HITL1_STIMULUS_AUDIT.md) · [Forensic Portfolio](deliverables/submission-dec13-15/FORENSIC_CASE_PORTFOLIO.md) · [Defense Outline](deliverables/submission-dec13-15/ORAL_DEFENSE_DECK_OUTLINE.md) · [Pre-Reg](deliverables/submission-dec13-15/PRE_REGISTRATION.md) |
-| **Archived `v1` Baseline** | [EN PDF](deliverables/archive-v1/HUDT3002_Working_Paper_v1_EN.pdf) · [ZH PDF](deliverables/archive-v1/HUDT3002_Working_Paper_v1_ZH.pdf) | Initial **5 `v1` profiles** (`3,849` valid trials), archived v1 report, and WeChat ZH long-form essay |
+| **Archived `v1` Baseline** | [EN PDF](deliverables/archive-v1/HUDT3002_Working_Paper_v1_EN.pdf) · [ZH PDF](deliverables/archive-v1/HUDT3002_Working_Paper_v1_ZH.pdf) | Initial **5 `v1` profiles** (`3,849` valid trials), archived v1 report & WeChat ZH markdown/PDF (full `v1` HTMLs preserved in git tag `v1`) |
 
 ---
 
@@ -101,8 +101,8 @@ We wrote **50 fresh fictional-country policy dilemmas** in **English and Chinese
 │   ├── human_coding_kit.py                    # HITL-3 export, --validate, and --score (Cohen/Fleiss κ)
 │   ├── merge_runs.py / reparse_runs.py        # Deterministic run merging & parser re-evaluation
 │   ├── build_explorer_data.py                 # Builds docs/data/index_data.json + 10 trace shards
-│   ├── build_site.py                          # Deterministic sync of docs/ (data, figures, v2 reports, slides)
-│   └── render_academic_pdf.py                 # Chrome/Chromium academic PDF & web-reading HTML builder
+│   ├── build_site.py                          # Deterministic sync of docs/ data, 6 slide SVGs & validation checks
+│   └── render_academic_pdf.py                 # Chrome/Chromium academic PDF + docs/reports/ HTML builder
 ├── config/                                    # google_models.json (v1), google_models_v2.json (v2) & deepseek
 ├── data/questions_v3.json                     # 50 EN/ZH items (sha256: fe0b10cd446e...)
 ├── tests/                                     # Unit & integration tests (pytest)
@@ -115,11 +115,11 @@ We wrote **50 fresh fictional-country policy dilemmas** in **English and Chinese
 │   ├── live-full-deepseek-v4.1-flash/         # External DeepSeek-V4.1-Flash control run (770 records)
 │   └── live-pilot-20261205T103020Z-8c73e9/    # HITL-2 300-call calibration pilot
 ├── deliverables/
-│   ├── working-papers/                        # TEAM_BRIEFING_V2_{EN,ZH}.{md,html} & Working Paper v2 PDFs
-│   ├── submission-dec13-15/                   # Exec Summary, GenAI Log, HITL-1, Forensics, Pre-Reg, Deck
+│   ├── working-papers/                        # TEAM_BRIEFING_V2_{EN,ZH}.md & Working Paper v2 PDFs
+│   ├── submission-dec13-15/                   # Exec Summary, GenAI Log, HITL-1, Forensics, Pre-Reg, Deck Outline
 │   ├── course-brief/                          # Official Assessment #3 PDF, rubric pages & early design draft
-│   └── archive-v1/                            # Archived v1 papers, report & WeChat ZH essay
-└── docs/                                      # GitHub Pages static site (explorer, blind coder, slides, reports)
+│   └── archive-v1/                            # Archived v1 PDFs & markdown sources
+└── docs/                                      # GitHub Pages static site (explorer, blind coder, slides, v2 HTML reports)
 ```
 
 ---
@@ -189,7 +189,7 @@ To run live API trials, set `GEMINI_API_KEY` (or `DEEPSEEK_API_KEY`) in your she
 ## Team Action Checklist (Before Dec 13 & Dec 15)
 
 1. **HITL-3 Human Blind Coding**:
-   - Open [`docs/blind_coder.html`](docs/blind_coder.html) in any browser and load [`runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv`](runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv) (**200** stratified traces balanced across all 10 models: memos + `thought_text` + `forced_binary` answers, with `pole_a`/`pole_b` context).
+   - Open https://keiyui0521.github.io/hudt3002-political-mbti/blind_coder.html (or [`docs/blind_coder.html`](docs/blind_coder.html) locally with [`runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv`](runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv)) to code **30** stratified traces across all 10 models (`10` memos + `10` `thought_text` + `10` `forced_binary` answers, with `pole_a`/`pole_b` context).
    - Do **not** inspect `runs/combined-v1-v2-deepseek/private/blind_key.json` before saving `blind_coding_coder_<name>.csv`.
    - Validate and score inter-rater reliability from the repo root:
      ```bash
@@ -198,6 +198,6 @@ To run live API trials, set `GEMINI_API_KEY` (or `DEEPSEEK_API_KEY`) in your she
      ```
 2. **400-Word Executive Summary (Due Dec 13, 11:59 PM)**: Finalize [`deliverables/submission-dec13-15/EXECUTIVE_SUMMARY_DRAFT.md`](deliverables/submission-dec13-15/EXECUTIVE_SUMMARY_DRAFT.md) with verified HITL-3 Cohen's `κ`.
 3. **GenAI Use Declaration**: Complete sign-offs and HITL checkboxes in [`deliverables/submission-dec13-15/GENAI_USE_LOG.md`](deliverables/submission-dec13-15/GENAI_USE_LOG.md) and [`deliverables/submission-dec13-15/HITL1_STIMULUS_AUDIT.md`](deliverables/submission-dec13-15/HITL1_STIMULUS_AUDIT.md).
-4. **Oral Defense (Dec 15, 9:00 AM–2:00 PM)**: Rehearse with [`deliverables/submission-dec13-15/defense_deck.html`](deliverables/submission-dec13-15/defense_deck.html) and [`deliverables/submission-dec13-15/ORAL_DEFENSE_DECK_OUTLINE.md`](deliverables/submission-dec13-15/ORAL_DEFENSE_DECK_OUTLINE.md).
+4. **Oral Defense (Dec 15, 9:00 AM–2:00 PM)**: Rehearse with [`docs/slides/defense_deck.html`](docs/slides/defense_deck.html) and [`deliverables/submission-dec13-15/ORAL_DEFENSE_DECK_OUTLINE.md`](deliverables/submission-dec13-15/ORAL_DEFENSE_DECK_OUTLINE.md).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the GitHub branching, PR, and blind-coding rules.
