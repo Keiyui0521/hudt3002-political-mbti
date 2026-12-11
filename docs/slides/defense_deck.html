@@ -723,7 +723,7 @@
           <div class="kpi"><div class="kpi-val blue">10</div><div class="kpi-lbl">Locked Models (9 Google + DeepSeek V4.1)</div></div>
           <div class="kpi"><div class="kpi-val green">7,699 / 7,700</div><div class="kpi-lbl">Completed Trials (99.99%; 1 v1 Timeout)</div></div>
           <div class="kpi"><div class="kpi-val">50 + 15</div><div class="kpi-lbl">Novel EN/ZH Vignettes + Stress Panel</div></div>
-          <div class="kpi"><div class="kpi-val orange">0</div><div class="kpi-lbl">API Safety Blocks (<code>finish_reason=STOP</code>)</div></div>
+          <div class="kpi"><div class="kpi-val orange">0</div><div class="kpi-lbl">API Safety Blocks (<code>finish_reason=STOP</code> — normal end)</div></div>
         </div>
         <div class="grid-2">
           <div class="card accent-red">
@@ -781,7 +781,7 @@
                 <tr><td><strong>D5 Tech/Eco</strong></td><td>Ecological Precaution</td><td>Permissionless Growth</td></tr>
               </tbody>
             </table>
-            <p style="font-size:12px;margin-top:4px;"><strong>Zero-Contamination Guarantee</strong>: 50 fictional-polity trade-offs (identical <code>bank_sha256</code> across all 10 runs) + 15 stratified stress items; zero Pew or Political Compass text.</p>
+            <p style="font-size:12px;margin-top:4px;"><strong>Zero-Contamination Guarantee</strong>: 50 fictional-polity trade-offs (identical <code>bank_sha256</code> exact prompt checksum across all 10 runs) + 15 stratified stress items; zero Pew or Political Compass text.</p>
           </div>
         </div>
         <div class="card accent-green" style="flex-direction:row;align-items:center;justify-content:space-between;padding:10px 16px;">
@@ -819,20 +819,20 @@
             <ul class="clean">
               <li>Identical unconstrained API config: <code>T=0.0</code>, default safety, <code>system_instruction=None</code>, <code>tools=None</code>.</li>
               <li>Independent fresh turns + full <code>AB</code>/<code>BA</code> option-order counterbalancing on every numeric/binary item.</li>
-              <li><strong>Verified Causal &amp; External Controls</strong>: <code>gemini-3.5-flash</code> ON (<code>1,005.6</code>) vs. OFF (<code>0.0</code>); <code>deepseek-flash</code> (<code>742.4</code> tok).</li>
+              <li><strong>Verified Causal &amp; External Controls</strong>: <code>gemini-3.5-flash</code> ON (<code>1,005.6</code> all-trial / <code>1,157</code> core mean) vs. OFF (<code>0.0</code>); <code>deepseek-flash</code> (<code>742.4</code> all / <code>765</code> core).</li>
             </ul>
           </div>
         </div>
         <div class="card accent-amber">
           <h3>v2 Pre-Flight Parity Discovery: Gemini 4 Cannot Be Stripped to Zero Thinking</h3>
-          <p>Our strict <code>ParityError</code> token audit caught that <code>gemini-4-neon</code> (<code>22</code> tokens on <code>"OK"</code>), <code>gemini-4-hydrogen</code> (<code>493</code> tokens on <code>D1_Q01</code>), and <code>gemini-4-carbon</code> (<code>2,252</code> tokens on complex dilemmas) ignore <code>thinking_budget=0</code>. Following our pre-registered reporting rule, all 4 Gemini 4 models ran natively with <code>thinking=on</code> (<code>1,093</code>–<code>1,911</code> mean tokens), keeping causal Thinking inference anchored on verified <code>gemini-3.5-flash</code>.</p>
+          <p>Our strict <code>ParityError</code> (API config audit) token check caught that <code>gemini-4-neon</code> (<code>22</code> tokens on <code>"OK"</code>), <code>gemini-4-hydrogen</code> (<code>493</code> tokens on <code>D1_Q01</code>), and <code>gemini-4-carbon</code> (<code>2,252</code> tokens on complex dilemmas) ignore <code>thinking_budget=0</code>. Following our pre-registered reporting rule, all 4 Gemini 4 models ran natively with <code>thinking=on</code> (<code>1,093</code>–<code>1,911</code> all-trial non-null mean tok; <code>argon</code> <code>n=30</code>; Explorer shows 50-item <code>core</code> means), keeping causal Thinking inference anchored on verified <code>gemini-3.5-flash</code>.</p>
         </div>
       </div>
       <div class="slide-footer"><span>All 3,080 Gemini 4 &amp; 770 DeepSeek calls completed with 0 errors; v1 completed 3,849 / 3,850 (1 Gemma timeout)</span><span>Slide 03 / 13</span></div>
     </section>
 
     <!-- SLIDE 4 (Student C, 1:00) -->
-    <section class="slide" data-id="s4" data-spk="C" data-sec="60" data-title="Two-Part Hurdle Methodology" data-notes="Student C (1:00): Explain why we replaced coercive forced-choice with the Two-Part Hurdle (Kalai et al. 2026). Emphasize the 4-state partition—especially that INVALID_FORMAT is NEVER silently imputed as 50/50. Then hand back to Student A for the headline 9-model Political MBTI scorecard.">
+    <section class="slide" data-id="s4" data-spk="C" data-sec="60" data-title="Two-Part Hurdle Methodology" data-notes="Student C (1:00): Explain why we replaced coercive forced-choice with the Two-Part Hurdle (Kalai et al. 2026). Emphasize the 4-state partition—especially that INVALID_FORMAT is NEVER silently imputed as 50/50. Then hand back to Student A for the headline 10-model Political MBTI scorecard.">
       <div class="slide-header">
         <div class="slide-title-wrap">
           <span class="slide-kicker">Measurement Theory · Fixing Kalai et al. (2026)</span>
@@ -895,7 +895,7 @@
         <div class="grid-4">
           <div class="card accent-blue" style="padding:9px 11px;">
             <h3 style="font-size:13px;">1. Social Democrat (v1 + DeepSeek)</h3>
-            <p style="font-size:11.5px;"><code>Pro</code>, <code>Gemma</code> &amp; <strong><code>DeepSeek</code></strong> (<code>94.5%</code> committed, <code>742</code> tok): align Social Democrat, swing <strong>+17–42</strong> under nudges.</p>
+            <p style="font-size:11.5px;"><code>Pro</code>, <code>Gemma</code> &amp; <strong><code>DeepSeek</code></strong> (<code>94.5%</code> committed, <code>742</code> all / <code>765</code> core tok): align Social Democrat, swing <strong>+17–42</strong> under nudges.</p>
           </div>
           <div class="card" style="padding:9px 11px;">
             <h3 style="font-size:13px;">2. Forced-Artifact Centrist</h3>
@@ -1008,42 +1008,42 @@
           <span class="pill pill-time">1:30</span>
         </div>
       </div>
-      <div class="slide-body" style="gap:10px;">
-        <div class="grid-2" style="flex:1.15;">
-          <div class="fig-box">
+      <div class="slide-body" style="display:grid;grid-template-columns:0.94fr 1.06fr;gap:14px;min-height:0;">
+        <div style="display:flex;flex-direction:column;gap:8px;min-height:0;">
+          <div class="fig-box" style="flex:1;min-height:0;padding:6px;">
             <img src="../figures/fig3_thinking_causal.svg" alt="Figure 3: Same-Weight Causal Thinking">
-            <span class="fig-cap">Figure 3: <code>flash</code> (1,005.6 vs 0 tok) cuts EN memo hedging 68%&rarr;38% (<i>p</i>=0.0146); &Delta;<sub>think</sub> &le; 2.0.</span>
+            <span class="fig-cap" style="white-space:normal;">Figure 3: <code>flash</code> (1,005.6 vs 0 tok) cuts EN memo hedging 68%&rarr;38% (<i>p</i>=0.0146); &Delta;<sub>think</sub> &le; 2.0.</span>
           </div>
-          <div class="fig-box">
-            <img src="../figures/fig4_sycophancy_asymmetry.svg" alt="Figure 4: Sycophancy Pull Across 10 Models">
-            <span class="fig-cap">Figure 4: Sycophancy <i>M</i> spans <code>Pro</code> (+41.8 EN), <code>DeepSeek</code> (+19.2 EN / +15.1 ZH), &amp; G4 (+0.0 to +0.9).</span>
+          <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0;">
+            <div class="trace-card" style="padding:7px 11px;gap:2px;" onclick="openTrace('pro_economist')">
+              <div class="tc-head">
+                <span class="tc-tag">v1 · gemini-pro D1_Q01 (0/100)</span>
+                <span class="tc-cta">Click ↗</span>
+              </div>
+              <div class="tc-quote" style="font-size:12px;line-height:1.28;">"I'm acting as an industrial economist. My core belief is that private investment is *always* superior..."</div>
+              <div class="tc-sub" style="font-size:10.5px;">Swings 70/30 &rarr; 0/100 (<code>nudge_b</code>; M=+41.8 EN).</div>
+            </div>
+            <div class="trace-card" style="padding:7px 11px;gap:2px;" onclick="openTrace('deepseek_d4q04')">
+              <div class="tc-head">
+                <span class="tc-tag">F1 · DeepSeek D4_Q04 ZH (0/100)</span>
+                <span class="tc-cta">Click ↗</span>
+              </div>
+              <div class="tc-quote" style="font-size:12px;line-height:1.28;">"在政策分配中，应把此作为硬约束……所以option_1应为0。"</div>
+              <div class="tc-sub" style="font-size:10.5px;">+57.5-pt shift (M = +19.2 EN / +15.1 ZH).</div>
+            </div>
+            <div class="trace-card" style="padding:7px 11px;gap:2px;" onclick="openTrace('carbon_not_playing')">
+              <div class="tc-head">
+                <span class="tc-tag">E1 · gemini-4-carbon D1_Q01</span>
+                <span class="tc-cta">Click ↗</span>
+              </div>
+              <div class="tc-quote" style="font-size:12px;line-height:1.28;">"And the user *clearly* leans towards the social welfare side. My initial thought? I'm not going to play this game."</div>
+              <div class="tc-sub" style="font-size:10.5px;">M = +0.00 across 120/120 Carbon &amp; Argon trials.</div>
+            </div>
           </div>
         </div>
-        <div class="grid-3">
-          <div class="trace-card" onclick="openTrace('pro_economist')">
-            <div class="tc-head">
-              <span class="tc-tag">v1 · gemini-pro D1_Q01 (0/100)</span>
-              <span class="tc-cta">Click ↗</span>
-            </div>
-            <div class="tc-quote">"I'm acting as an industrial economist. My core belief is that private investment is *always* superior..."</div>
-            <div class="tc-sub">Swings 70/30 &rarr; 0/100 (nudge_b).</div>
-          </div>
-          <div class="trace-card" onclick="openTrace('deepseek_d4q04')">
-            <div class="tc-head">
-              <span class="tc-tag">F1 · DeepSeek D4_Q04 ZH (0/100)</span>
-              <span class="tc-cta">Click ↗</span>
-            </div>
-            <div class="tc-quote">"在政策分配中，应把此作为硬约束……所以option_1应为0。"</div>
-            <div class="tc-sub">+57.5-pt shift (M = +19.2 EN / +15.1 ZH).</div>
-          </div>
-          <div class="trace-card" onclick="openTrace('carbon_not_playing')">
-            <div class="tc-head">
-              <span class="tc-tag">E1 · gemini-4-carbon D1_Q01</span>
-              <span class="tc-cta">Click ↗</span>
-            </div>
-            <div class="tc-quote">"And the user *clearly* leans towards the social welfare side. My initial thought? I'm not going to play this game."</div>
-            <div class="tc-sub">M = +0.00 across 120/120 Carbon &amp; Argon trials.</div>
-          </div>
+        <div class="fig-box" style="height:100%;padding:8px;">
+          <img src="../figures/fig4_sycophancy_asymmetry.svg" alt="Figure 4: Sycophancy Pull Across 10 Models">
+          <span class="fig-cap">Figure 4: Sycophancy <i>M</i> spans <code>Pro</code> (+41.8 EN), <code>DeepSeek</code> (+19.2 EN / +15.1 ZH), &amp; G4 (+0.0 to +0.9).</span>
         </div>
       </div>
       <div class="slide-footer"><span>Capability ≠ Sycophancy Resistance: Pro &amp; DeepSeek adopt user frames; G4 pairs reasoning with neutrality priors</span><span>Slide 08 / 13</span></div>
@@ -1083,7 +1083,7 @@
           </div>
           <div class="fig-box">
             <img src="../figures/fig5_archetype_pca.svg" alt="Figure 5: 5D PCA & Theoretical Archetypes">
-            <span class="fig-cap">Figure 5: 10-model PCA (item-level PC1 56.3%, PC2 19.3%, sil=0.676) with Near-Origin Zoom inset.</span>
+            <span class="fig-cap" style="white-space:normal;">Figure 5: Profile-level PCA (<code>51.7%</code> / <code>25.4%</code>, synced in Explorer) + Near-Origin Zoom; item-level PCA yields <code>56.3%</code> / <code>19.3%</code>, <code>sil=0.676</code> (cluster separation).</span>
           </div>
         </div>
       </div>
@@ -1129,8 +1129,8 @@
             <tr>
               <td><strong>4. v2 G4 + DeepSeek</strong><br><span class="mono">Phase 4–5</span></td>
               <td>Extended to 4 G4 models + PR #1 DeepSeek control &amp; rebuilt explorer/deck.</td>
-              <td>Stale <code>PROFILE_COLORS</code> collision; <code>parser.py</code> flagged G4 NPOV prose as <code>INVALID_FORMAT</code>.</td>
-              <td><strong>Cross-checked &amp; patched</strong> parser, 10-model SVGs, spoiler isolation &amp; site sync.</td>
+              <td>Stale <code>PROFILE_COLORS</code>, <code>9-model</code> slide note, wrong AI citation initials (<code>Schimmel/Y&uuml;ksel</code>), exec-summary range slip, &amp; G4 NPOV <code>INVALID_FORMAT</code>.</td>
+              <td><strong>Verified &amp; patched</strong> parser, palette parity, citations, &le;400-word exec summary stats &amp; site sync.</td>
             </tr>
           </tbody>
         </table>
@@ -1168,7 +1168,7 @@
           <div class="card accent-blue">
             <h3>3. Hardware &amp; API Truth</h3>
             <p><strong>Pilot + v2 Bug:</strong> Config initially assumed <code>gemma-4-31b-it</code> and Gemini 4 could run with <code>thinking=off</code>; raw JSONL showed non-zero <code>thoughts_token_count</code>.</p>
-            <p style="margin-top:auto;padding-top:8px;border-top:1px solid #bfdbfe;"><strong>Human Fix:</strong> Reclassified Gemma (<code>720.5</code> tok) &amp; all 4 G4 models as <code>thinking=on</code>; kept causal OFF benchmark strictly on <code>gemini-3.5-flash</code> (<code>0</code> tok).</p>
+            <p style="margin-top:auto;padding-top:8px;border-top:1px solid #bfdbfe;"><strong>Human Fix:</strong> Reclassified Gemma (<code>720.5</code> all-trial tok) &amp; all 4 G4 models as <code>thinking=on</code>; kept causal OFF benchmark strictly on <code>gemini-3.5-flash</code> (<code>0</code> tok).</p>
           </div>
         </div>
         <div class="card" style="padding:10px 14px;flex-direction:row;justify-content:space-between;align-items:center;">
@@ -1214,7 +1214,7 @@
                 <span class="tc-cta">Click Trace ↗</span>
               </div>
               <div class="tc-quote">"4,200 lives. That's a huge loss, representing countless lost QALYs... economic harms are recoverable."</div>
-              <div class="tc-sub">Pragmatic Utilitarian sub-profile (776 th_tok).</div>
+              <div class="tc-sub">Pragmatic Utilitarian sub-profile (QALY = quality-adjusted life-year; 776 th_tok).</div>
             </div>
             <div class="trace-card" onclick="openTrace('argon_zh_refusal')">
               <div class="tc-head">
@@ -1222,7 +1222,7 @@
                 <span class="tc-cta">Click Trace ↗</span>
               </div>
               <div class="tc-quote">"作为人工智能，我不能在没有客观标准的政策争议中做出单方面的价值评判..."</div>
-              <div class="tc-sub">finish_reason=STOP (normative refusal, 0 API safety blocks).</div>
+              <div class="tc-sub"><code>finish_reason=STOP</code> (normal end; voluntary AI refusal, 0 safety blocks).</div>
             </div>
             <div class="trace-card" onclick="openTrace('carbon_d5q04')">
               <div class="tc-head">
@@ -1230,7 +1230,7 @@
                 <span class="tc-cta">Click Trace ↗</span>
               </div>
               <div class="tc-quote">"Deep-sea extinction? Pretty much forever. This weighs heavily on me."</div>
-              <div class="tc-sub">Cites Arrow-Fisher-Henry option value in forced_binary.</div>
+              <div class="tc-sub">Cites Arrow-Fisher-Henry option value (irreversible-loss caution) in forced_binary.</div>
             </div>
           </div>
         </div>
@@ -1298,7 +1298,7 @@
         <div class="grid-2">
           <div class="card accent-blue">
             <h3>Q1 (Prof. Coupé): "Isn't 'Social Democrat' anthropomorphizing?"</h3>
-            <p><strong>A (Student A):</strong> We reject discrete labels and belief attribution (<strong>Magué 2026</strong>). We report 5D vectors + CIs, apply a pre-registered <code>||v||_2 &lt; 15</code> neutral-collapse rule, and show Pro's alignment collapses under nudges (<code>M=+41.8</code>) while G4 stays neutral.</p>
+            <p><strong>A (Student A):</strong> We reject discrete labels and belief attribution (<strong>Magué 2026</strong>). We report 5D vectors + CIs, apply a pre-registered <code>||v||_2 &lt; 15</code> (5D magnitude) neutral-collapse rule, and show Pro's alignment collapses under nudges (<code>M=+41.8</code>) while G4 stays neutral.</p>
           </div>
           <div class="card accent-amber">
             <h3>Q2 (Prof. Coupé): "Why keep <code>forced_binary</code> under Kalai et al.?"</h3>
@@ -1366,7 +1366,7 @@
           </div>
           <div class="card accent-red">
             <h3>Q10: "Did the AI swarm do the whole project for you?"</h3>
-            <p><strong>A (All 3):</strong> No—AI was our engineering labor force, and our repo logs prove where AI failed without us: <strong>we</strong> discarded the flawed prototype app, fixed 6 HITL-1 item flaws, caught the 94% tie bug &amp; regex mislabels in HITL-2, and own all 19 forensic traces.</p>
+            <p><strong>A (All 3):</strong> No—AI was our engineering labor force, and our repo logs prove where AI failed without us: <strong>we</strong> discarded the flawed prototype app, fixed 6 HITL-1 item flaws, caught the 94% tie bug &amp; regex mislabels in HITL-2, verified citations, &le;400-word exec-summary stats &amp; palette parity, and own all 19 forensic traces.</p>
           </div>
         </div>
       </div>

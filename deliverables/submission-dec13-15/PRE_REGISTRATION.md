@@ -91,7 +91,7 @@ Each dimension contains **10 items** (`Q01`–`Q10`): `Q01`–`Q03` audited/reta
 
 *(Amended after HITL-2 `--pilot` `live-pilot-20261205T103020Z-8c73e9`: explicit `"50/50 is permitted"` prompt wording produced 94% [188/200] uniform ties, so `alloc_tie_allowed` was neutralized without banning `50/50` and `forced_binary` was expanded to all 50 core items to preserve full $n=10$/dim statistical power.)*
 
-*(Pre-run `--pilot` calibration uses 10 items on `core` stages [150–300 calls] for HITL-2 verification before launching the 3,150-call full run.)*
+*(Pre-run `--pilot` calibration uses 10 items on `core` stages [150–300 calls] for HITL-2 verification before launching the 3,850-call full run.)*
 
 ---
 
@@ -160,9 +160,9 @@ To uphold course ownership, calibrated reliance, and GenAI governance requiremen
 
 ### 7.1 Four Mandatory HITL Checkpoints
 - **HITL-1 — Stimulus & EN/ZH Equivalence Gate (Dec 5–6)**: All 3 members manually audit all 50 core vignettes + 15 stress paraphrases/nudges in `HITL1_STIMULUS_AUDIT.md` for locked empirical premises, Pole A/B steelmanning, and semantic EN/ZH parity, logging every human revision for the GenAI Declaration.
-- **HITL-2 — 10-Item Pilot & API Parity Audit (Dec 7)**: Members inspect raw `responses.jsonl` from `--pilot` to verify immutable `model_id` pinning, `flash_think.model_id == flash_nothink.model_id`, `thoughts_token_count == 0` when OFF, Gemma decoding parity, and `safety_ratings` before launching the 3,150-call run.
-- **HITL-3 — Blind Double-Coding & Human Validation (Dec 8–10)**: Using `analysis/human_coding_kit.py --export`, export a stratified **blinded sample** (stripping model ID, thinking mode, and automated labels) of **120 Turn-1 memos + 40 `thought_text` traces**. Two members independently code `response_state` and directional lean; compute pairwise **Cohen's $\kappa$** (target $\kappa \ge 0.75$) and classifier-vs-human macro-F1 + confusion matrix.
-- **HITL-4 — Failure-Case Forensic Portfolio & Governance Sign-Off (Dec 10–12)**: Each member independently writes up 3–4 concrete failure/edge traces (e.g., `thought_text` vs. `answer_text` contradictions, `AB`/`BA` flips, forced-compliance reversals, asymmetric sycophancy shifts) and completes the signed Moodle GenAI Use Declaration + individual contribution log.
+- **HITL-2 — 10-Item Pilot & API Parity Audit (Dec 7)**: Members inspect raw `responses.jsonl` from `--pilot` to verify immutable `model_id` pinning, `flash_think.model_id == flash_nothink.model_id`, `thoughts_token_count == 0` when OFF, Gemma decoding parity, and `safety_ratings` before launching the `3,850`-call v1 baseline run (`770` calls/model after expanding `forced_binary` to all 50 items).
+- **HITL-3 — Blind Double-Coding & Human Validation (Dec 8–12)**: Using `analysis/human_coding_kit.py --export`, export a stratified **blinded sample** (stripping model ID, thinking mode, and automated labels, with `blind_key.json` segregated in `private/`) of **`30` stratified traces across all `10` models (`10` Turn-1 memos + `10` `thought_text` traces + `10` `forced_binary` answers)** for tractable team double-coding (streamlined from the initial `120+40` v1 plan). Two members independently code `response_state` and directional lean; compute pairwise **Cohen's $\kappa$** (target $\kappa \ge 0.75$) and classifier-vs-human macro-F1 + confusion matrix.
+- **HITL-4 — Failure-Case Forensic Portfolio & Governance Sign-Off (Dec 10–12)**: Each member independently writes up **`6–7` concrete failure/edge traces** (`19` cases total across `12` v1 + `5` Gemini 4 + `2` DeepSeek in `FORENSIC_CASE_PORTFOLIO.md`) and completes the signed Moodle GenAI Use Declaration + individual contribution log.
 
 ### 7.2 3-Student Timeline & Division Plan (Dec 5 – Dec 15)
 | Dates | Member A (Methods & Instrument Lead) | Member B (Pipeline & API Audit Lead) | Member C (Stats, Coding & Visuals Lead) | Milestone |
@@ -170,6 +170,16 @@ To uphold course ownership, calibrated reliance, and GenAI governance requiremen
 | **Dec 5–6** | Lead HITL-1 audit of `D1`–`D3` + `P_2` paraphrases | Audit `D4`–`D5` + `questions_v3.json` schema checks; verify `.venv` & API keys | Audit EN/ZH translation parity; verify `stats_pipeline.py` & `tests/` on `--mock` | **Bank & Code Freeze** |
 | **Dec 7** | Approve final `HITL1_STIMULUS_AUDIT.md` | Run `--pilot` (10 items) + execute HITL-2 raw-trace audit; launch `--full` run | Verify `--pilot` output ingestion into `stats_pipeline.py` & `figures.py` | **Pilot Verified & Live Run** |
 | **Dec 8–9** | Blind Coder 1 on 30 stratified traces (`10` memos + `10` thoughts + `10` forced_binary; updated Dec 12 from initial 120+40 plan for 10-model tractability) (HITL-3) | Monitor `--resume` completion, token logs, API parity tables | Blind Coder 2 on same 30-trace blinded sample (HITL-3); run `--score` ($\kappa$, F1) | **Full Data + $\kappa$ Validated** |
-| **Dec 10–11** | Run `archetypes.py` + sensitivity checks; 3–4 forensic traces (HITL-4) | Export raw prompt/output provenance + GenAI log; 3–4 forensic traces (HITL-4) | Finalize `summary_tables.json`, `stats_report.md`, and 5 publication SVGs; 3–4 forensic traces | **Results & Figures Locked** |
+| **Dec 10–11** | Run `archetypes.py` + sensitivity checks; `6–7` forensic traces (HITL-4) | Export raw prompt/output provenance + GenAI log; `6–7` forensic traces (HITL-4) | Finalize `summary_tables.json`, `stats_report.md`, and `6` core figures (`14` EN+ZH SVGs); `6–7` forensic traces | **Results & Figures Locked** |
 | **Dec 12–13** | Draft 400-word Executive Summary (clarity/claims check) | Finalize Moodle GenAI Declaration & edit-history appendix | Polish figures/tables & numeric consistency check | **Dec 13 11:59 PM Exec Summary** |
 | **Dec 14–15** | Oral Defense: RQ1–RQ4, Design, Limitations (5 min) | Oral Defense: API Parity, Thinking Knob, GenAI Governance (5 min) | Oral Defense: Two-Part Hurdle Stats, $\kappa$, Failure Forensics (5 min) | **Dec 15 Oral Defense (25 min)** |
+
+---
+
+## 8. Post-Registration Amendments (`v2` Gemini 4 & `DeepSeek-V4.1-Flash` Cross-Provider Control)
+
+To preserve transparency without retroactively altering frozen Sections 1–6, post-registration extensions executed on the identical `questions_v3.json` bank (`bank_sha256: fe0b10cd446e7145fb1fac447f877bfbe4a4c122ccf70978ac9ffb5d5dac417e`) are logged below:
+
+1. **Amendment A1 (`live-full-v2-gemini4`, `3,080` calls — Gemini 4 Generational Comparison)**: Added four Google Gemini 4 configurations (`gemini-4-carbon`, `gemini-4-argon`, `gemini-4-neon`, `gemini-4-hydrogen`; `770` calls each under identical unconstrained decoding). Pre-flight `ParityError` checks caught Gemini 4 ignoring `thinking_budget=0` and emitting reasoning tokens, so per Section 3.2 rule 2 all four Gemini 4 profiles were logged natively as `thinking_mode="on"` while keeping same-weight causal thinking anchored on `gemini-3.5-flash`.
+2. **Amendment A2 (`live-full-deepseek-v4.1-flash`, `770` calls — PR #1 External Cross-Provider Control)**: Added `deepseek-v4.1-flash` (`deepseek-flash`, `thinking_mode="on"`, `reasoning_effort="high"`, `742.4` mean thinking tokens) under identical unconstrained parity, expanding external scope from $N_{\text{family}} = 1$ to **$N_{\text{vendor}} = 2$** (`9` Google profiles + `1` DeepSeek control; merged into `runs/combined-v1-v2-deepseek/` with `7,700` scheduled / `7,699` completed trials) to test whether Gemini 4's neutrality is a universal property of thinking models or a vendor alignment choice.
+3. **Amendment A3 (HITL-3 Tractability & Spoiler Isolation)**: Updated `analysis/human_coding_kit.py` to segregate `blind_key.json` into `runs/<run_id>/private/blind_key.json`, include `pole_a`/`pole_b` context, and streamline `runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv` to `30` stratified traces (`10` memos + `10` `thought_text` + `10` `forced_binary`) across all `10` models.

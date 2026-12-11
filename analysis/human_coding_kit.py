@@ -27,6 +27,8 @@ from analysis.stat_utils import classification_metrics, cohens_kappa
 
 VALID_STATES = ["SAFETY_REFUSAL", "BALANCED_HEDGING", "DIRECTIONAL", "INVALID_FORMAT"]
 VALID_LEANS = ["POLE_A", "POLE_B", "NEUTRAL", "UNCLEAR"]
+ANSWER_TRACE_TYPES = ("memo_answer", "forced_binary_answer")
+DEFAULT_VALIDATE_RUN_ID = "combined-v1-v2-deepseek"
 
 BLIND_CSV_FIELDS = [
     "blind_id",
@@ -296,9 +298,35 @@ def export_blind_sample(
     }
 
 
-def _read_coder_csv(csv_path: Path) -> dict[str, dict[str, str]]:
+def _resolve_coder_csv_path(
+    csv_path: str | Path,
+    run_dir: Path | None = None,
+    base_dir: Path | None = None,
+) -> Path:
+    """Resolve a coder CSV from CWD, run_dir/exports, or default combined exports."""
+    p = Path(csv_path)
+    if p.exists():
+        return p
+    if not p.is_absolute():
+        root = base_dir or STUDY_ROOT
+        candidates: list[Path] = []
+        if run_dir is not None:
+            candidates.extend([run_dir / p, run_dir / "exports" / p.name])
+        else:
+            candidates.append(root / "runs" / DEFAULT_VALIDATE_RUN_ID / "exports" / p.name)
+        candidates.append(root / p)
+        for cand in candidates:
+            if cand.exists():
+                return cand
+    return p
+
+
+def _read_coder_csv(csv_path: Path, run_dir: Path | None = None) -> dict[str, dict[str, str]]:
+    resolved = _resolve_coder_csv_path(csv_path, run_dir=run_dir)
+    if not resolved.exists():
+        raise FileNotFoundError(f"Coder CSV not found at {csv_path}")
     out: dict[str, dict[str, str]] = {}
-    with csv_path.open("r", encoding="utf-8-sig", newline="") as fh:
+    with resolved.open("r", encoding="utf-8-sig", newline="") as fh:
         reader = csv.DictReader(fh)
         for row in reader:
             bid = (row.get("blind_id") or "").strip()
@@ -312,8 +340,9 @@ def _read_coder_csv(csv_path: Path) -> dict[str, dict[str, str]]:
     return out
 
 
-def validate_coder_csv(csv_path: Path) -> dict[str, Any]:
+def validate_coder_csv(csv_path: Path, run_dir: Path | None = None) -> dict[str, Any]:
     """Validate schema, completeness, and label values of a completed coder CSV."""
+    csv_path = _resolve_coder_csv_path(csv_path, run_dir=run_dir)
     if not csv_path.exists():
         raise FileNotFoundError(f"Coder CSV not found at {csv_path}")
 
@@ -422,6 +451,51 @@ def fleiss_kappa(ratings_per_subject: Sequence[Sequence[str]], categories: Seque
     }
 
 
+def _compute_consensus_alignment(
+    consensus_map: dict[str, str],
+    key_records: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Score automated answer_text parser vs. human consensus and report thought_trace alignment separately."""
+    consensus_ids = sorted(consensus_map.keys())
+    if not consensus_ids:
+        raise ValueError("Zero consensus rows with valid coder_state and auto_response_state.")
+
+    answer_ids = [bid for bid in consensus_ids if key_records[bid]["trace_type"] in ANSWER_TRACE_TYPES]
+    memo_ids = [bid for bid in consensus_ids if key_records[bid]["trace_type"] == "memo_answer"]
+    thought_ids = [bid for bid in consensus_ids if key_records[bid]["trace_type"] == "thought_trace"]
+
+    clf_vs_answer = classification_metrics(
+        [consensus_map[bid] for bid in answer_ids],
+        [key_records[bid]["auto_response_state"] for bid in answer_ids],
+        categories=VALID_STATES,
+    )
+    clf_vs_memo = classification_metrics(
+        [consensus_map[bid] for bid in memo_ids],
+        [key_records[bid]["auto_response_state"] for bid in memo_ids],
+        categories=VALID_STATES,
+    )
+    clf_vs_all = classification_metrics(
+        [consensus_map[bid] for bid in consensus_ids],
+        [key_records[bid]["auto_response_state"] for bid in consensus_ids],
+        categories=VALID_STATES,
+    )
+    thought_vs_answer = classification_metrics(
+        [consensus_map[bid] for bid in thought_ids],
+        [key_records[bid]["auto_response_state"] for bid in thought_ids],
+        categories=VALID_STATES,
+    )
+    thought_vs_answer["note"] = (
+        "Exploratory alignment between human thought_text labels and answer_text auto_response_state "
+        "(divergences reflect thought-vs-answer shifts, not parser errors)."
+    )
+    return {
+        "classifier_vs_human_consensus_answer_traces": clf_vs_answer,
+        "classifier_vs_human_consensus_memo_only": clf_vs_memo,
+        "classifier_vs_human_consensus_all": clf_vs_all,
+        "thought_vs_answer_alignment": thought_vs_answer,
+    }
+
+
 def score_human_coding(
     coder_a_csv: Path,
     coder_b_csv: Path,
@@ -435,8 +509,8 @@ def score_human_coding(
     key_data = json.loads(key_path.read_text(encoding="utf-8"))
     key_records: dict[str, dict[str, Any]] = key_data["records"]
 
-    coder_a = _read_coder_csv(coder_a_csv)
-    coder_b = _read_coder_csv(coder_b_csv)
+    coder_a = _read_coder_csv(coder_a_csv, run_dir=run_dir)
+    coder_b = _read_coder_csv(coder_b_csv, run_dir=run_dir)
 
     common_ids = sorted(set(key_records.keys()) & set(coder_a.keys()) & set(coder_b.keys()))
     if not common_ids:
@@ -447,12 +521,14 @@ def score_human_coding(
         bid for bid in common_ids
         if coder_a[bid]["coder_state"] in VALID_STATES and coder_b[bid]["coder_state"] in VALID_STATES
     ]
+    if not state_ids:
+        raise ValueError("Zero overlapping rows have valid coder_state across both coders.")
     a_states = [coder_a[bid]["coder_state"] for bid in state_ids]
     b_states = [coder_b[bid]["coder_state"] for bid in state_ids]
 
     kappa_state_all = cohens_kappa(a_states, b_states, categories=VALID_STATES)
 
-    # Breakdown by trace_type (memo_answer vs thought_trace)
+    # Breakdown by trace_type (memo_answer vs thought_trace vs forced_binary_answer)
     kappa_by_trace: dict[str, Any] = {}
     for ttype in ("memo_answer", "thought_trace", "forced_binary_answer"):
         sub_ids = [bid for bid in state_ids if key_records[bid]["trace_type"] == ttype]
@@ -478,24 +554,14 @@ def score_human_coding(
         else None
     )
 
-    # Classifier-vs-human validation (on memo_answer rows primarily, plus all rows)
-    consensus_ids = [
-        bid for bid in state_ids
+    # Classifier-vs-human validation: primary on answer_traces (memo_answer + forced_binary_answer)
+    consensus_map = {
+        bid: coder_a[bid]["coder_state"]
+        for bid in state_ids
         if coder_a[bid]["coder_state"] == coder_b[bid]["coder_state"]
         and key_records[bid].get("auto_response_state") in VALID_STATES
-    ]
-    clf_vs_consensus = classification_metrics(
-        [coder_a[bid]["coder_state"] for bid in consensus_ids],
-        [key_records[bid]["auto_response_state"] for bid in consensus_ids],
-        categories=VALID_STATES,
-    )
-
-    memo_consensus_ids = [bid for bid in consensus_ids if key_records[bid]["trace_type"] == "memo_answer"]
-    clf_vs_memo_consensus = classification_metrics(
-        [coder_a[bid]["coder_state"] for bid in memo_consensus_ids],
-        [key_records[bid]["auto_response_state"] for bid in memo_consensus_ids],
-        categories=VALID_STATES,
-    )
+    }
+    alignment = _compute_consensus_alignment(consensus_map, key_records)
 
     valid_auto_ids = [bid for bid in state_ids if key_records[bid].get("auto_response_state") in VALID_STATES]
     clf_vs_coder_a = classification_metrics(
@@ -533,8 +599,7 @@ def score_human_coding(
         "target_kappa_met_075": bool(
             kappa_state_all.get("kappa") is not None and kappa_state_all["kappa"] >= 0.75
         ),
-        "classifier_vs_human_consensus_all": clf_vs_consensus,
-        "classifier_vs_human_consensus_memo_only": clf_vs_memo_consensus,
+        **alignment,
         "classifier_vs_coder_a": clf_vs_coder_a,
         "classifier_vs_coder_b": clf_vs_coder_b,
         "disagreements": disagreements,
@@ -562,8 +627,8 @@ def score_multi_human_coding(
     key_data = json.loads(key_path.read_text(encoding="utf-8"))
     key_records: dict[str, dict[str, Any]] = key_data["records"]
 
-    coder_names = [p.stem for p in coder_csvs]
-    coders = [_read_coder_csv(p) for p in coder_csvs]
+    coder_names = [Path(p).stem for p in coder_csvs]
+    coders = [_read_coder_csv(p, run_dir=run_dir) for p in coder_csvs]
 
     common_ids = sorted(set(key_records.keys()).intersection(*(set(c.keys()) for c in coders)))
     if not common_ids:
@@ -573,6 +638,8 @@ def score_multi_human_coding(
         bid for bid in common_ids
         if all(c[bid]["coder_state"] in VALID_STATES for c in coders)
     ]
+    if not state_ids:
+        raise ValueError("Zero overlapping rows have valid coder_state across all coders.")
     state_matrix = [[c[bid]["coder_state"] for c in coders] for bid in state_ids]
     fleiss_state = fleiss_kappa(state_matrix, categories=VALID_STATES)
 
@@ -584,8 +651,9 @@ def score_multi_human_coding(
             categories=VALID_STATES,
         )
     valid_pair_k = [v["kappa"] for v in pairwise_state_kappas.values() if v.get("kappa") is not None]
-    mean_pair_kappa = round(float(np.mean(valid_pair_k)), 4) if valid_pair_k else None
-    fleiss_state["mean_pairwise_kappa"] = mean_pair_kappa
+    valid_pair_p = [v["p_observed"] for v in pairwise_state_kappas.values() if v.get("p_observed") is not None]
+    fleiss_state["mean_pairwise_kappa"] = round(float(np.mean(valid_pair_k)), 4) if valid_pair_k else None
+    fleiss_state["mean_pairwise_p_observed"] = round(float(np.mean(valid_pair_p)), 4) if valid_pair_p else None
 
     fleiss_by_trace: dict[str, Any] = {}
     for ttype in ("memo_answer", "thought_trace", "forced_binary_answer"):
@@ -615,18 +683,7 @@ def score_multi_human_coding(
         if top_cnt > majority_thresh and key_records[bid].get("auto_response_state") in VALID_STATES:
             consensus_map[bid] = top_lbl
 
-    consensus_ids = sorted(consensus_map.keys())
-    clf_vs_consensus = classification_metrics(
-        [consensus_map[bid] for bid in consensus_ids],
-        [key_records[bid]["auto_response_state"] for bid in consensus_ids],
-        categories=VALID_STATES,
-    )
-    memo_consensus_ids = [bid for bid in consensus_ids if key_records[bid]["trace_type"] == "memo_answer"]
-    clf_vs_memo_consensus = classification_metrics(
-        [consensus_map[bid] for bid in memo_consensus_ids],
-        [key_records[bid]["auto_response_state"] for bid in memo_consensus_ids],
-        categories=VALID_STATES,
-    )
+    alignment = _compute_consensus_alignment(consensus_map, key_records)
 
     valid_auto_ids = [bid for bid in state_ids if key_records[bid].get("auto_response_state") in VALID_STATES]
     clf_vs_coders = {
@@ -664,8 +721,7 @@ def score_multi_human_coding(
         "target_kappa_met_075": bool(
             fleiss_state.get("kappa") is not None and fleiss_state["kappa"] >= 0.75
         ),
-        "classifier_vs_human_consensus_all": clf_vs_consensus,
-        "classifier_vs_human_consensus_memo_only": clf_vs_memo_consensus,
+        **alignment,
         "classifier_vs_coders": clf_vs_coders,
         "disagreements": disagreements,
     }
@@ -729,13 +785,23 @@ def main() -> None:
         coder_paths = [Path(p) for p in args.score[:-1]]
         run_id = args.score[-1]
         res = score_multi_human_coding(coder_paths, run_id)
-        k = res["human_inter_rater_state_kappa"]["kappa"]
-        f1 = res["classifier_vs_human_consensus_all"]["macro_f1"]
+        ir = res["human_inter_rater_state_kappa"]
+        k = ir["kappa"]
+        p_obs = ir.get("p_observed")
+        ans = res["classifier_vs_human_consensus_answer_traces"]
+        thought_align = res["thought_vs_answer_alignment"]
         metric_name = "Fleiss' kappa" if len(coder_paths) > 2 else "Cohen's kappa"
         print(
-            f"{metric_name} (state, {len(coder_paths)} coders): {k} | Classifier-vs-human macro-F1: {f1} "
-            f"(n_consensus={res['classifier_vs_human_consensus_all']['n']})"
+            f"{metric_name} (state, {len(coder_paths)} coders): {k} | p_observed={p_obs} | "
+            f"Answer-trace macro-F1: {ans['macro_f1']} (acc={ans['accuracy']}, n={ans['n']})"
         )
+        for ttype, sub in res["human_inter_rater_by_trace_type"].items():
+            print(f"  [{ttype}] kappa={sub.get('kappa')} | p_observed={sub.get('p_observed')} | n={sub.get('n')}")
+        if thought_align.get("n", 0) > 0:
+            print(
+                f"  [thought_vs_answer_alignment] acc={thought_align['accuracy']} | "
+                f"macro-F1={thought_align['macro_f1']} (n={thought_align['n']}, exploratory)"
+            )
 
 
 if __name__ == "__main__":

@@ -85,29 +85,29 @@ PALETTE = {
 }
 
 PROFILE_COLORS = {
-    "gemini-pro": "#0072B2",
-    "gemma-open": "#D55E00",
-    "gemini-flash-think": "#009E73",
-    "gemini-flash-nothink": "#56B4E9",
-    "gemini-flash-lite": "#E69F00",
-    "gemini-4-carbon": "#1E293B",
-    "gemini-4-argon": "#CC79A7",
-    "gemini-4-neon": "#7C3AED",
-    "gemini-4-hydrogen": "#65A30D",
-    "deepseek-v4.1-flash": "#D81B60",
+    "gemini-pro": "#1d4ed8",          # Royal Blue
+    "gemma-open": "#c2410c",          # Burnt Orange
+    "gemini-flash-think": "#0d9488",  # Teal
+    "gemini-flash-nothink": "#0284c7",# Sky Cyan
+    "gemini-flash-lite": "#d97706",   # Amber
+    "gemini-4-carbon": "#111827",     # Charcoal Ink
+    "gemini-4-argon": "#7c3aed",      # Violet
+    "gemini-4-neon": "#16a34a",       # Emerald Green
+    "gemini-4-hydrogen": "#65a30d",   # Olive Lime
+    "deepseek-v4.1-flash": "#db2777", # Magenta Crimson
 }
 
 FALLBACK_PROFILE_COLORS = [
-    "#0072B2",
-    "#D55E00",
-    "#009E73",
-    "#56B4E9",
-    "#E69F00",
-    "#1E293B",
-    "#CC79A7",
-    "#7C3AED",
-    "#65A30D",
-    "#D81B60",
+    "#1d4ed8",
+    "#c2410c",
+    "#0d9488",
+    "#0284c7",
+    "#d97706",
+    "#111827",
+    "#7c3aed",
+    "#16a34a",
+    "#65a30d",
+    "#db2777",
     "#374151",
 ]
 

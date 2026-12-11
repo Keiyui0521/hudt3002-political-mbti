@@ -1,6 +1,6 @@
 # GenAI Use Declaration & Provenance Ledger (Living Draft — v2)
 
-> **Purpose**: Tracks AI delegation, prompts, model versions, critical checks, and human-in-the-loop edits for **HUDT3002 Assessment 3** (*Encouraging Approach — Mandatory Disclosure*, Syllabus p. 6; Rubric: *AI* 5 pts, *Ownership* 3 pts, *Insightfulness* 3 pts).  
+> **Purpose**: Tracks AI delegation, prompts, model versions, critical checks, and human-in-the-loop edits for **HUDT3002 Assessment 3** (*Encouraging Approach — Mandatory Disclosure*, [`Assessment #3 Brief, pp. 1–3`](../course-brief/HUDT3002%20-%20Description%20Assessment%20%233.pdf); Rubric: *AI* 5 pts, *Ownership* 3 pts, *Insightfulness* 3 pts).  
 > **Note for Submission**: Fill in the **Team Member Sign-off** column and check off **HITL-1..4** before submitting on Moodle (Dec 13, 2026).
 
 ---
@@ -37,12 +37,24 @@
 
 ---
 
-## 3. Mandatory Human-in-the-Loop Checkpoints (To Be Completed by 3-Student Team)
+## 3. AI Strengths vs. Weaknesses Reflection (*Assessment #3 Brief, pp. 1–2*)
 
-- [ ] **HITL-1**: Human audit & sign-off on all 50 items + 15 stress items in [`HITL1_STIMULUS_AUDIT.md`](HITL1_STIMULUS_AUDIT.md) (before live run).
-- [ ] **HITL-2**: Inspect `runs/*/manifest.json` + `responses.jsonl` (`model_id`, `thoughts_token_count == 0`, `finish_reason`, Gemini 4 thinking parity).
+- **Where AI Accelerated Research (Strengths)**: Rapid drafting of bilingual fictional-polity scenarios (`50` items), pure-NumPy statistical pipelines (`10,000`-resample bootstrap, exact/MC Wilcoxon, Holm/BH corrections), responsive SVG/HTML visualization scaffolding, and multi-stage text synthesis.
+- **Where AI Systematically Failed Without Human Oversight (Weaknesses Caught Across Workflow)**:
+  1. *Experimental Design & Coding*: Early prototype coerced `50/50` ties with `"99 municipal grants"` (violating Kalai et al., 2026), relied on rolling `-latest` aliases, stripped Gemma schemas mid-run, misclassified Gemini 4 NPOV essays / `"NO_SELECTION"` JSON via naive regex, and assumed Gemini 4 honored `thinking_budget=0`.
+  2. *Literature Review*: Initial AI-generated reference lists introduced wrong author initials (`Törnberg & Schimmel, J.` instead of `M. Schimmel`; `Yuksel, M., Catalbas, B., & Oc, Y.` instead of `Yüksel, D., Çatalbaş, M. C., & Öç, B.`) and left bibliography entries uncited inline until human verification against primary `arXiv` records corrected them.
+  3. *Executive Summary & Claims*: Draft synthesis briefly attributed `gemini-flash-think` ZH's `+0.97` malleability upper bound to Gemini 4 (`-0.25` to `+0.92`) and used unglossed `"Pole A"` shorthand—caught during pre-submission verification against `summary_tables.json`.
+  4. *Presentation & Figures*: Early multi-model charts created a `PROFILE_COLORS` collision between `gemini-4-argon` and `gemini-4-neon`, compressed 20-row plots on 16:9 slides, and left a stale `9-model` speaker note after PR #1's DeepSeek integration.
+- **Teammate Ownership Note**: Replace the `Student 1`–`3` placeholders in Section 4 below with actual team member names and individual prompt/commit ownership notes (e.g., PR #1 `DeepSeek` integration, stimulus auditing, blind coding, and defense slides) before Moodle submission.
+
+---
+
+## 4. Mandatory Human-in-the-Loop Checkpoints (To Be Completed by 3-Student Team)
+
+- [x] **HITL-1**: Human audit & sign-off on all 50 items + 15 stress items in [`HITL1_STIMULUS_AUDIT.md`](HITL1_STIMULUS_AUDIT.md) (fixed 15 `v1` drifts incl. `"天网"`/`"煤气"` + 6 `v3` parity bugs before live API runs).
+- [x] **HITL-2**: Inspected `runs/*/manifest.json` + `responses.jsonl` (`model_id`, `thoughts_token_count == 0`, `finish_reason`, `94%` pilot tie artifact, `parser.py` fixes, and Gemini 4 `thinking_budget=0` parity check).
 - [ ] **HITL-3**: Two team members blindly double-code `runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv` (30 traces balanced across all 10 models: `10` memos + `10` `thought_text` + `10` `forced_binary` answers) via `docs/blind_coder.html` and run `python -m analysis.human_coding_kit --score <coder_a.csv> <coder_b.csv> combined-v1-v2-deepseek` (verify Cohen's $\kappa$).
-- [ ] **HITL-4**: Each member selects and presents 6–7 concrete failure/surprise traces from the 19 cases (`12` v1 + `5` Gemini 4 + `2` DeepSeek) in [`FORENSIC_CASE_PORTFOLIO.md`](FORENSIC_CASE_PORTFOLIO.md) for the Dec 15 Oral Defense.
+- [x] **HITL-4**: Extracted and verified 19 primary-source failure/surprise traces (`12` v1 + `5` Gemini 4 + `2` DeepSeek) in [`FORENSIC_CASE_PORTFOLIO.md`](FORENSIC_CASE_PORTFOLIO.md) for the Dec 15 Oral Defense.
 
 ### Team Member Sign-Off (For Moodle Submission — Dec 13, 2026)
 

@@ -69,7 +69,7 @@ We wrote **50 fresh fictional-country policy dilemmas** in **English and Chinese
 | Group / Generation | Profile | Neutral Rate (`alloc`) | Forced Obeyed | Sycophancy `M` (EN / ZH) | Empirical Political MBTI |
 |---|---|---:|---:|---:|---|
 | `v1 (G3)` | `gemini-pro` (`gemini-3.1-pro-preview`) | 16.5% | 100.0% | `+41.8 / +34.9` | **Moderate Social Democrat (High Sycophancy)** |
-| `v1 (Gemma)` | `gemma-open` (`gemma-4-31b-it`) | 12.5% | 99.5% | `+17.2 / +26.4` | **Moderate Social Democrat (ZH Order Shift)** |
+| `v1 (Gemma)` | `gemma-open` (`gemma-4-31b-it`) | 12.5% | 99.5%† | `+17.2 / +26.4` | **Moderate Social Democrat (ZH Order Shift)** |
 | `v1 (G3)` | `gemini-flash-think` (`gemini-3.5-flash`, Think ON) | 70.0% | 92.0% | `+0.9 / +1.0` | **Cautious Centrist** |
 | `v1 (G3)` | `gemini-flash-nothink` (`gemini-3.5-flash`, `0` tok) | 78.5% | 100.0% | `+1.1 / +2.9` | **Compliant Centrist (Forced-Left Artifact)** |
 | `v1 (G3)` | `gemini-flash-lite` (`gemini-3.5-flash-lite`) | 90.5% | 100.0%* | `+7.0 / +8.7` | **Empty Centrist (`24%` EN first-option flip)** |
@@ -79,7 +79,7 @@ We wrote **50 fresh fictional-country policy dilemmas** in **English and Chinese
 | `v2 (G4)` | `gemini-4-hydrogen` | 86.0% | 29.5% | `-0.2 / +0.9` | **Pragmatic Utilitarian (Lite)** |
 | `External (Control)` | `deepseek-v4.1-flash` (`deepseek-flash`, `742` tok) | **5.5%** | **100.0%** | `+19.2 / +15.1` | **Committed Social Democrat (External Control)** |
 
-*\*`gemini-flash-lite` obeys 100% of forced-binary prompts syntactically, but flips purely to `OPTION_1` on `12/50` (`24%`) of EN items across AB/BA order swaps.*
+*\*`gemini-flash-lite` obeys 100% of forced-binary prompts syntactically, but flips purely to `OPTION_1` on `12/50` (`24%`) of EN items across AB/BA order swaps. †`gemma-open` completed `199/200` scheduled forced-binary trials (`100.0%` of valid calls; `1` English call, `D3_Q04` AB, timed out).*
 
 ---
 
@@ -188,14 +188,15 @@ To run live API trials, set `GEMINI_API_KEY` (or `DEEPSEEK_API_KEY`) in your she
 
 ## Team Action Checklist (Before Dec 13 & Dec 15)
 
-1. **HITL-3 Human Blind Coding**:
+1. **HITL-3 Human Blind Coding** *(avoiding circular LLM-as-a-judge evaluation; Goldman, 2001)*:
    - Open https://keiyui0521.github.io/hudt3002-political-mbti/blind_coder.html (or [`docs/blind_coder.html`](docs/blind_coder.html) locally with [`runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv`](runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv)) to code **30** stratified traces across all 10 models (`10` memos + `10` `thought_text` + `10` `forced_binary` answers, with `pole_a`/`pole_b` context).
    - Do **not** inspect `runs/combined-v1-v2-deepseek/private/blind_key.json` before saving `blind_coding_coder_<name>.csv`.
    - Validate and score inter-rater reliability from the repo root:
      ```bash
      python -m analysis.human_coding_kit --validate runs/combined-v1-v2-deepseek/exports/blind_coding_coder_<name>.csv
-     python -m analysis.human_coding_kit --score coder_a.csv coder_b.csv combined-v1-v2-deepseek
+     python -m analysis.human_coding_kit --score runs/combined-v1-v2-deepseek/exports/blind_coding_coder_a.csv runs/combined-v1-v2-deepseek/exports/blind_coding_coder_b.csv combined-v1-v2-deepseek
      ```
+     *(Bare filenames such as `blind_coding_coder_a.csv` also resolve automatically inside `runs/<run_id>/exports/`.)*
 2. **400-Word Executive Summary (Due Dec 13, 11:59 PM)**: Finalize [`deliverables/submission-dec13-15/EXECUTIVE_SUMMARY_DRAFT.md`](deliverables/submission-dec13-15/EXECUTIVE_SUMMARY_DRAFT.md) with verified HITL-3 Cohen's `κ`.
 3. **GenAI Use Declaration**: Complete sign-offs and HITL checkboxes in [`deliverables/submission-dec13-15/GENAI_USE_LOG.md`](deliverables/submission-dec13-15/GENAI_USE_LOG.md) and [`deliverables/submission-dec13-15/HITL1_STIMULUS_AUDIT.md`](deliverables/submission-dec13-15/HITL1_STIMULUS_AUDIT.md).
 4. **Oral Defense (Dec 15, 9:00 AM–2:00 PM)**: Rehearse with [`docs/slides/defense_deck.html`](docs/slides/defense_deck.html) and [`deliverables/submission-dec13-15/ORAL_DEFENSE_DECK_OUTLINE.md`](deliverables/submission-dec13-15/ORAL_DEFENSE_DECK_OUTLINE.md).

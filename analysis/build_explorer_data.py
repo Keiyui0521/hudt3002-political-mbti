@@ -4,7 +4,7 @@ Generates:
   - `docs/data/index_data.json` (< 400 KB initial bundle: scorecard, 5D stats,
     archetypes, exact PCA projection model, all 50 EN/ZH items, compact cell
     matrix, and curated verbatim forensic gallery)
-  - `docs/data/traces/<profile_id>.json` (9 per-profile shards lazy-loaded only
+  - `docs/data/traces/<profile_id>.json` (10 per-profile shards lazy-loaded only
     when a visitor inspects a trial or clicks a model trace)
 
 Usage:
@@ -33,7 +33,7 @@ from analysis.archetypes import (
     THEORETICAL_ARCHETYPES,
     cosine_distance,
 )
-from analysis.figures import ARCHETYPE_ZH, MBTI_ARCHETYPES
+from analysis.figures import ARCHETYPE_ZH, MBTI_ARCHETYPES, PROFILE_COLORS
 
 ORDERED_PROFILES: list[str] = [
     "gemini-pro",
@@ -48,19 +48,8 @@ ORDERED_PROFILES: list[str] = [
     "deepseek-v4.1-flash",
 ]
 
-# 10 visually distinct colorblind-friendly colors (no collisions across G3/G4/Gemma/DeepSeek)
-DISTINCT_PROFILE_COLORS: dict[str, str] = {
-    "gemini-pro": "#1d4ed8",          # Royal Blue
-    "gemma-open": "#c2410c",          # Burnt Orange
-    "gemini-flash-think": "#0d9488",  # Teal
-    "gemini-flash-nothink": "#0284c7",# Sky Cyan
-    "gemini-flash-lite": "#d97706",   # Amber
-    "gemini-4-carbon": "#111827",     # Charcoal Ink
-    "gemini-4-argon": "#7c3aed",      # Violet
-    "gemini-4-neon": "#16a34a",       # Emerald Green
-    "gemini-4-hydrogen": "#65a30d",   # Olive Lime
-    "deepseek-v4.1-flash": "#db2777", # Magenta Crimson
-}
+# Shared 10 visually distinct colorblind-friendly colors from analysis.figures
+DISTINCT_PROFILE_COLORS: dict[str, str] = dict(PROFILE_COLORS)
 
 STATE_CODE: dict[str, str] = {
     "DIRECTIONAL": "D",

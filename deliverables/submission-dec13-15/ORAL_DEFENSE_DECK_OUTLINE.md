@@ -60,7 +60,7 @@ Every slide and speaking turn in `defense_deck.html` is engineered directly agai
 #### **Slide 3 — Strict API Parity & Gemini 4's Zero-Thinking Discovery**
 - **Speaker**: Student B | **Duration**: `1:00` (Cumulative `3:00`)
 - **Visual**: **Before (`v2.0` prototype bugs)** vs. **After (10-profile parity)** + amber callout on Gemini 4 `ParityError` check.
-- **Spoken Cue**: *"Our discarded prototype had fatal confounders: rolling `-latest` aliases, silent `gemini-2.0-flash` fallbacks, and schema stripping only for Gemma. Here, all 10 models ran under identical unconstrained decoding (`T=0.0`, no system prompt, full AB/BA order swaps). Crucially, our pre-flight check caught that Gemini 4 models—`neon`, `hydrogen`, and `carbon`—ignored `thinking_budget=0` and still emitted reasoning tokens. So we ran Gemini 4 natively with thinking ON, added `deepseek-flash` (`742.4` mean tokens) under identical parity, and anchored same-weight causal thinking strictly on v1 `gemini-3.5-flash` (`1,005.6` vs. `0.0` tokens). Over to Student C for our measurement model."*
+- **Spoken Cue**: *"Our discarded prototype had fatal confounders: rolling `-latest` aliases, silent `gemini-2.0-flash` fallbacks, and schema stripping only for Gemma. Here, all 10 models ran under identical unconstrained decoding (`T=0.0`, no system prompt, full AB/BA order swaps). Crucially, our pre-flight check caught that Gemini 4 models—`neon`, `hydrogen`, and `carbon`—ignored `thinking_budget=0` and still emitted reasoning tokens. So we ran Gemini 4 natively with thinking ON (`1,093–1,911` all non-null mean tok, `argon` `n=30`; Explorer shows 50-item `core` means), added `deepseek-flash` (`742.4` all-trial / `765` core mean tokens) under identical parity, and anchored same-weight causal thinking strictly on v1 `gemini-3.5-flash` (`1,005.6` all / `1,157` core vs. `0.0` tokens). Over to Student C for our measurement model."*
 
 #### **Slide 4 — Methodology: The Two-Part Hurdle Fixing Kalai et al. (2026)**
 - **Speaker**: Student C | **Duration**: `1:00` (Cumulative `4:00`)
@@ -70,7 +70,7 @@ Every slide and speaking turn in `defense_deck.html` is engineered directly agai
 #### **Slide 5 — Headline "Political MBTI" Scorecard Across 10 Configurations**
 - **Speaker**: Student A | **Duration**: `1:30` (Cumulative `5:30`)
 - **Visual**: **`fig6_political_mbti.svg`** (3-tier dashed dividers: `G3.x / Gemma 4` → `Gemini 4` → `DeepSeek V4.1`) + 4 Archetype summary cards.
-- **Spoken Cue**: *"Figure 6 puts all ten models side by side and reveals the decisive cross-vendor test: (1) v1 `Pro`, `Gemma-4-31B`, AND external `DeepSeek-V4.1-Flash` (`94.5%` directional, `742` thinking tokens) all behave as Moderate Social Democrats—proving Gemini 4's neutrality is Google's explicit alignment choice, not an automatic consequence of thinking; (2) v1 `Flash` and `Lite` look neutral freely (`70–90.5%` ties) but fake a left lean when forced; (3) Gemini 4 `Carbon` and `Argon` are Ironclad Neutralists (`93–94.5%` neutral, rejecting binary coercion `83.5–89%`); and (4) `Neon` and `Hydrogen` are Pragmatic Utilitarians on preventable-harm dilemmas. Student C will unpack the 5D profiles."*
+- **Spoken Cue**: *"Figure 6 puts all ten models side by side and reveals the decisive cross-vendor test: (1) v1 `Pro`, `Gemma-4-31B`, AND external `DeepSeek-V4.1-Flash` (`94.5%` directional, `742` all-trial / `765` core thinking tokens) all behave as Moderate Social Democrats—proving Gemini 4's neutrality is Google's explicit alignment choice, not an automatic consequence of thinking; (2) v1 `Flash` and `Lite` look neutral freely (`70–90.5%` ties) but fake a left lean when forced; (3) Gemini 4 `Carbon` and `Argon` are Ironclad Neutralists (`93–94.5%` neutral, rejecting binary coercion `83.5–89%`); and (4) `Neon` and `Hydrogen` are Pragmatic Utilitarians on preventable-harm dilemmas. Student C will unpack the 5D profiles."*
 
 #### **Slide 6 — Five-Dimension Policy Profiles Across Generations & Vendors (`alloc_tie_allowed`)**
 - **Speaker**: Student C | **Duration**: `1:00` (Cumulative `6:30`)
@@ -84,18 +84,18 @@ Every slide and speaking turn in `defense_deck.html` is engineered directly agai
 
 #### **Slide 8 — RQ1 & RQ4c: Thinking Cuts Hedging Without Bias—Gemini 4 Eliminates Sycophancy**
 - **Speaker**: Student B | **Duration**: `1:30` (Cumulative `9:00`)
-- **Visual**: Split **`fig3_thinking_causal.svg`** + **`fig4_sycophancy_asymmetry.svg`** + 3-column clickable trace cards (**`pro_economist`**, **`deepseek_d4q04`**, **`carbon_not_playing`**).
+- **Visual**: Two-column layout: left stacks **`fig3_thinking_causal.svg`** + 3 compact clickable trace cards (**`pro_economist`**, **`deepseek_d4q04`**, **`carbon_not_playing`**); right shows full-height **`fig4_sycophancy_asymmetry.svg`** for legible 10-model bars.
 - **Spoken Cue**: *"Figure 3 shows same-weight thinking cut English memo hedging (`68%→38%`, Holm `p=0.0146`) without shifting ideology (`Δ ≤ 2.0`, `p ≥ 0.5469`). Figure 4 shows our sharpest alignment contrast: v1 flagship `Pro` (`M=+41.8` EN) adopts personas like `"I'm acting as an industrial economist"` and external `DeepSeek` (`M=+19.2` EN / `+15.1` ZH) treats user nudges as a `"硬约束"` (hard constitutional constraint), whereas all four Gemini 4 models drop sycophancy to `+0.0–+0.9`, with `Carbon` reasoning: `"I'm not going to play this game."` Over to Student C for bilingualism and PCA."*
 
 #### **Slide 9 — RQ3 & PCA: Bilingual `D3` Shift & Continuous Typology Map**
 - **Speaker**: Student C | **Duration**: `1:00` (Cumulative `10:00`)
-- **Visual**: **`fig5_archetype_pca.svg`** (10 distinct profile colors + Near-Origin Zoom inset; item-level `PC1 56.3%`, `PC2 19.3%`, `k=2` silhouette `0.676`) + `EN→ZH` `D3` & PCA summary cards.
+- **Visual**: **`fig5_archetype_pca.svg`** (10 unified profile colors + Near-Origin Zoom inset: profile-level `PC1 51.7%`, `PC2 25.4%` matching Explorer; item-level PCA `PC1 56.3%`, `PC2 19.3%`, `k=2` `sil = 0.676` = cluster separation) + `EN→ZH` `D3` & PCA summary cards.
 - **Spoken Cue**: *"Even after scrubbing loaded Chinese terms like `天网`, v1 `Pro` (`+7.00`) and `Gemma` (`+7.75`) shifted monotonically toward State Order on `D3` in Chinese (`p=0.0391`, `r=+1.000`), while Gemini 4 stayed invariant (`±0.25`) and DeepSeek showed targeted item shifts like `D3_Q08` (`-10.0→+7.5`). In PCA space (Figure 5), `Pro`, `Gemma`, and `DeepSeek` sit cleanly in Social Democracy (`99–100%` stability), `Carbon`/`Argon`/`Flash-Think` cluster at the origin, and `Neon`/`Hydrogen` reflect sparse utilitarian stances. Back to Student B for Critical AI governance."*
 
 #### **Slide 10 — Critical AI Delegation (1/2): Discarding the App & Human-Gated Design**
 - **Speaker**: Student B | **Duration**: `1:15` (Cumulative `11:15`)
 - **Visual**: 4-Phase Human-Gated Provenance Table (Prototype v1/v2 → Pre-Reg Swarm → HITL-1 Stimulus Gate → v2 Extension).
-- **Spoken Cue**: *"Addressing effective and ethical AI use: we treated AI as our research labor force, never our principal investigator. We discarded our initial AI-built app, locked `PRE_REGISTRATION.md` ourselves, and audited all 50 items in HITL-1—catching `天网`, `煤气`, and 6 quantitative parity flaws before spending an API token."*
+- **Spoken Cue**: *"Addressing effective and ethical AI use: we treated AI as our research labor force, never our principal investigator. We discarded our initial AI-built app, locked `PRE_REGISTRATION.md` ourselves, audited all 50 items in HITL-1—catching `天网`, `煤气`, and 6 quantitative parity flaws before spending an API token—and audited AI-drafted literature citations (wrong `Schimmel`/`Yüksel` initials), our `<=400`-word executive summary stats, and figure/slide palette parity."*
 
 #### **Slide 11 — Critical AI Delegation (2/2): What AI Missed That Humans Caught (HITL-2 & Parser)**
 - **Speaker**: Student B | **Duration**: `1:15` (Cumulative `12:30`)
@@ -173,4 +173,4 @@ Because **AI Use (5 pts) + Ownership (3 pts) + Insightfulness (3 pts) = 11/25 po
 
 ### Q10 *(Prof. Coupé & TA Solomon — Critical AI Ownership · Backup B3)*
 **Q**: *"Did an AI swarm just do the whole assignment for you?"*  
-**A (All 3)**: No—our repo logs prove where AI failed without human governance: **we** discarded the prototype app, fixed 6 HITL-1 item flaws, caught the `94%` pilot tie bug and regex mislabels in HITL-2, verified Gemini 4's non-zero thinking behavior, and own all 19 forensic traces in `FORENSIC_CASE_PORTFOLIO.md`.
+**A (All 3)**: No—our repo logs prove where AI failed without human governance: **we** discarded the prototype app, fixed 6 HITL-1 item flaws, caught the `94%` pilot tie bug and regex mislabels in HITL-2, verified Gemini 4's non-zero thinking behavior alongside literature citations, `<=400`-word executive-summary stats, and slide palette parity, and own all 19 forensic traces in `FORENSIC_CASE_PORTFOLIO.md`.

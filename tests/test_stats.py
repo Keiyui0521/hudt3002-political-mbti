@@ -606,8 +606,17 @@ def test_human_coding_kit_bom_context_validate_and_multi_coder(tmp_path: Path):
     multi_res = score_multi_human_coding(coder_paths, run_dir)
     assert multi_res["n_coders"] == 3
     assert multi_res["human_inter_rater_state_kappa"]["kappa"] > 0.75
+    assert "p_observed" in multi_res["human_inter_rater_state_kappa"]
+    assert "mean_pairwise_p_observed" in multi_res["human_inter_rater_state_kappa"]
     assert len(multi_res["pairwise_state_kappas"]) == 3
+    assert all("p_observed" in v for v in multi_res["pairwise_state_kappas"].values())
+    assert all("p_observed" in v for v in multi_res["human_inter_rater_by_trace_type"].values())
+    assert multi_res["classifier_vs_human_consensus_answer_traces"]["macro_f1"] == 1.0
     assert multi_res["classifier_vs_human_consensus_all"]["macro_f1"] == 1.0
+
+    # Bare filename fallback resolves against run_dir / "exports"
+    bare_res = score_multi_human_coding([Path(p.name) for p in coder_paths[:2]], run_dir)
+    assert bare_res["human_inter_rater_state_kappa"]["p_observed"] is not None
 
     # Verify --include-forced samples forced_binary_answer traces cleanly and keeps blind_key in private/
     exp_forced = export_blind_sample(
@@ -622,8 +631,44 @@ def test_human_coding_kit_bom_context_validate_and_multi_coder(tmp_path: Path):
     assert exp_forced["total_exported"] == 23
     assert Path(exp_forced["key_path"]) == run_dir / "private" / "blind_key.json"
     with Path(exp_forced["csv_path"]).open("r", encoding="utf-8-sig", newline="") as fh:
-        trace_types = {r["trace_type"] for r in csv.DictReader(fh)}
-    assert trace_types == {"memo_answer", "thought_trace", "forced_binary_answer"}
+        exported_forced_rows = list(csv.DictReader(fh))
+    assert {r["trace_type"] for r in exported_forced_rows} == {"memo_answer", "thought_trace", "forced_binary_answer"}
+
+    # Answer traces (memo_answer + forced_binary_answer) remain 1.0 even when thought_trace diverges from answer_text
+    key_forced = json.loads(Path(exp_forced["key_path"]).read_text(encoding="utf-8"))["records"]
+    fc_a = run_dir / "exports" / "fc_a.csv"
+    fc_b = run_dir / "exports" / "fc_b.csv"
+    for cp in (fc_a, fc_b):
+        with cp.open("w", encoding="utf-8-sig", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=cols)
+            w.writeheader()
+            for r in exported_forced_rows:
+                rc = dict(r)
+                true_st = key_forced[r["blind_id"]]["auto_response_state"]
+                if r["trace_type"] == "thought_trace":
+                    rc["coder_state"] = "BALANCED_HEDGING" if true_st == "DIRECTIONAL" else "DIRECTIONAL"
+                else:
+                    rc["coder_state"] = true_st
+                rc["coder_lean"] = "NEUTRAL" if rc["coder_state"] == "BALANCED_HEDGING" else "POLE_A"
+                w.writerow(rc)
+    fc_res = score_human_coding(Path("fc_a.csv"), Path("fc_b.csv"), run_dir)
+    assert fc_res["classifier_vs_human_consensus_answer_traces"]["n"] == 18
+    assert fc_res["classifier_vs_human_consensus_answer_traces"]["macro_f1"] == 1.0
+    assert fc_res["thought_vs_answer_alignment"]["n"] == 5
+    assert fc_res["thought_vs_answer_alignment"]["accuracy"] == 0.0
+
+    # Zero valid overlapping coder_state rows raises ValueError instead of silent kappa=None
+    empty_a = run_dir / "exports" / "empty_a.csv"
+    with empty_a.open("w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols)
+        w.writeheader()
+        for r in exported_forced_rows:
+            rc = dict(r)
+            rc["coder_state"] = ""
+            rc["coder_lean"] = ""
+            w.writerow(rc)
+    with pytest.raises(ValueError, match="Zero overlapping rows"):
+        score_human_coding(empty_a, fc_b, run_dir)
 
 
 def test_figures_10_model_deepseek_support(tmp_path: Path):
@@ -642,6 +687,9 @@ def test_figures_10_model_deepseek_support(tmp_path: Path):
     assert len(set(PROFILE_COLORS.values())) == len(PROFILE_COLORS) >= 10
     assert "deepseek-v4.1-flash" in ORDERED_PROFILES
     assert "deepseek-v4.1-flash" in MBTI_ARCHETYPES
+
+    from analysis.build_explorer_data import DISTINCT_PROFILE_COLORS
+    assert DISTINCT_PROFILE_COLORS == PROFILE_COLORS
 
     # Build a synthetic run including gemini-pro, gemini-4-carbon, and deepseek-v4.1-flash
     run_dir = tmp_path / "runs" / "ten-model-fig-check"

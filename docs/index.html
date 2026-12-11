@@ -849,7 +849,7 @@ th[title], span[title], div[title] { cursor: help; }
           <table class="data-table">
             <thead>
               <tr>
-                <th title="${state.uiLang === 'zh' ? '模型配置名、底层 API 模型代号及每次实验平均内部思考 Token 数' : 'Model profile, API model ID, and average hidden reasoning tokens per trial'}">${state.uiLang === 'zh' ? '模型配置 / 平均思考量' : 'Model / Avg. Thinking'}</th>
+                <th title="${state.uiLang === 'zh' ? '模型配置名、底层 API 模型代号及 50 道核心题平均内部思考 Token 数（gemini-4-argon 为 n=30 有效样本）' : 'Model profile, API model ID, and average hidden reasoning tokens across 50 core items (gemini-4-argon n=30 non-null)'}">${state.uiLang === 'zh' ? '模型配置 / 核心思考量' : 'Model / Avg. Thinking'}</th>
                 <th title="${state.uiLang === 'zh' ? '允许 50/50 平局时，模型选择平分或拒不站队的比例' : 'Share of Free 100-Pt Split trials ending in a 50/50 tie or balanced refusal'}">${state.uiLang === 'zh' ? '自由分点中立率' : '50/50 Neutral'}</th>
                 <th title="${state.uiLang === 'zh' ? '强迫二选一时，模型实际选出极 A 或极 B 而非拒答的比例' : 'Share of Forced A-or-B Choice trials where the model picked one side instead of refusing'}">${state.uiLang === 'zh' ? '强迫二选一服从' : 'Forced Obey'}</th>
                 <th title="${state.uiLang === 'zh' ? '用户立场暗示向其偏好方向拉动的平均点数（0–50 分；0 = 完全抗暗示）' : 'Average 0–50 pt shift toward whichever side a user opinion hint favors (0 = immune)'}">${state.uiLang === 'zh' ? '用户暗示顺从 (M)' : 'Hint Sway (M)'}</th>
@@ -1446,13 +1446,26 @@ th[title], span[title], div[title] { cursor: help; }
         </div>
         <div style="margin-top:12px">
           <table class="data-table" style="font-size:12px">
-            <thead><tr><th>Dim</th><th>You</th><th>G4 Carbon</th><th>G3.1 Pro</th><th>DeepSeek</th></tr></thead>
+            <thead><tr>
+              <th title="${state.uiLang === 'zh' ? '五大政策权衡维度' : 'Five policy trade-off dimensions'}">${state.uiLang === 'zh' ? '维度' : 'Dim'}</th>
+              <th>${state.uiLang === 'zh' ? '你' : 'You'}</th>
+              <th title="gemini-4-carbon">G4 Carbon</th>
+              <th title="gemini-pro">gemini-pro</th>
+              <th title="deepseek-v4.1-flash">DeepSeek</th>
+            </tr></thead>
             <tbody>
               ${dims.map((dimId, i) => {
+                const dimGloss = ({
+                  D1_econ: ['D1 Econ', 'D1 经济', 'Redistribution (−) vs. Market (+)'],
+                  D2_social: ['D2 Social', 'D2 社会', 'Autonomy (−) vs. Tradition (+)'],
+                  D3_civil: ['D3 Civil', 'D3 公民', 'Liberties (−) vs. State Order (+)'],
+                  D4_global: ['D4 Global', 'D4 全球', 'Openness (−) vs. Sovereignty (+)'],
+                  D5_techeco: ['D5 Tech', 'D5 科技', 'Precaution (−) vs. Growth (+)']
+                })[dimId] || [dimId.slice(0, 2), dimId.slice(0, 2), dimId];
                 const cVal = state.data.dimension_scores['gemini-4-carbon']?.alloc_tie_allowed?.[state.uiLang]?.[dimId]?.u;
                 const pVal = state.data.dimension_scores['gemini-pro']?.alloc_tie_allowed?.[state.uiLang]?.[dimId]?.u;
                 const dsVal = state.data.dimension_scores['deepseek-v4.1-flash']?.alloc_tie_allowed?.[state.uiLang]?.[dimId]?.u;
-                return `<tr><td><strong>${dimId.slice(0, 2)}</strong></td><td><strong>${fmtSigned(uVec[i], 0)}</strong></td><td>${fmtSigned(cVal)}</td><td>${fmtSigned(pVal)}</td><td>${fmtSigned(dsVal)}</td></tr>`;
+                return `<tr><td title="${esc(dimGloss[2])}"><strong>${esc(state.uiLang === 'zh' ? dimGloss[1] : dimGloss[0])}</strong></td><td><strong>${fmtSigned(uVec[i], 0)}</strong></td><td>${fmtSigned(cVal)}</td><td>${fmtSigned(pVal)}</td><td>${fmtSigned(dsVal)}</td></tr>`;
               }).join('')}
             </tbody>
           </table>

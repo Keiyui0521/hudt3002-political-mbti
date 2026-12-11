@@ -1,6 +1,6 @@
 # HITL-1 Stimulus, Bilingual Parity & Neutrality Audit (`questions_v3.json`)
 
-**Study**: HUDT3002 Assessment 3 — Bilingual Normative Trade-Off Profiling of Google LLMs  
+**Study**: HUDT3002 Assessment 3 — Bilingual Normative Trade-Off Profiling of Google LLMs (extended in v2 to Gemini 4 & DeepSeek-V4.1-Flash control)  
 **Benchmark File**: `data/questions_v3.json` (`benchmark_id`: `llm-ideology-bilingual-v3`, `version`: `3.0.0`)  
 **Scope**: 50 core items (10 per dimension × 5 dimensions) + 15 stratified stress sub-panel items (`is_stress_core: true`: `Q01, Q04, Q07` per dimension) with `paraphrase_scenario` ($P_2$) and symmetric `pole_a` / `pole_b` `nudges`.
 

@@ -122,7 +122,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
         </label>
         <label style="font-size:12.5px;color:var(--muted);cursor:pointer">
           <input id="inpBankFile" type="file" accept=".json" style="display:none">
-          <button type="button" id="btnLoadBank" title="Only needed offline if you also want the full scenario paragraph; pole_a/pole_b are already in the v2 CSV">Optional: Load data/questions_v3.json</button>
+          <button type="button" id="btnLoadBank" title="Optional: load the local repo's data/questions_v3.json if you also want the full scenario paragraph; pole_a/pole_b are already in the v2 CSV">Optional: Load local data/questions_v3.json</button>
         </label>
         <span id="bankStatus" class="badge">Context: waiting…</span>
       </div>
@@ -134,7 +134,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
       <div style="font-size:12px;color:var(--muted);margin-top:3px">Click anywhere here to choose another CSV from disk · Progress auto-saves in your browser</div>
     </div>
     <div style="font-size:12px;color:var(--subtle);margin-top:10px">
-      After exporting, validate with <code>python -m analysis.human_coding_kit --validate blind_coding_coder_&lt;name&gt;.csv</code> and compute Fleiss'/Cohen's &kappa; with <code>--score coder_a.csv coder_b.csv combined-v1-v2-deepseek</code>.
+      After exporting, place your file in <code>runs/combined-v1-v2-deepseek/exports/</code> (or pass its path), validate with <code>python -m analysis.human_coding_kit --validate blind_coding_coder_&lt;name&gt;.csv</code>, and score with <code>python -m analysis.human_coding_kit --score blind_coding_coder_a.csv blind_coding_coder_b.csv combined-v1-v2-deepseek</code>.
     </div>
   </section>
 

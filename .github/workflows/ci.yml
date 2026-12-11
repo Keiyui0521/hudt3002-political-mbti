@@ -35,3 +35,6 @@ jobs:
 
       - name: Run pytest
         run: pytest -v
+
+      - name: Verify GitHub Pages static site parity
+        run: python -m analysis.build_site --check
