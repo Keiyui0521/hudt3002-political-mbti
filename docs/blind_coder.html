@@ -112,10 +112,11 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   <section class="card" id="loaderCard">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px">
       <div>
-        <strong>Step 1: Load <code>runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv</code> (10-Model, 200-Trace Sample)</strong>
-        <div style="font-size:12.5px;color:var(--muted)">Runs 100% locally in your browser — never opens <code>runs/combined-v1-v2-deepseek/private/blind_key.json</code>. The canonical 10-model export (9 Google + DeepSeek V4.1) already includes <code>pole_a</code> / <code>pole_b</code> option text across <code>memo_answer</code>, <code>thought_trace</code>, and <code>forced_binary_answer</code> traces.</div>
+        <strong>Step 1: Online 200-Trace Sample Auto-Loaded (or Upload Custom/Resumed CSV)</strong>
+        <div style="font-size:12.5px;color:var(--muted)">Runs 100% locally in your browser — never touches <code>runs/combined-v1-v2-deepseek/private/blind_key.json</code>. Preloads the official 10-model sample (9 Google + DeepSeek V4.1) online, with <code>pole_a</code> / <code>pole_b</code> context and auto-save.</div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <button type="button" id="btnLoadBuiltin" class="primary">Reload Official 200-Trace Sample</button>
         <label style="font-size:13px;font-weight:600">Coder Name:
           <input id="inpCoderName" type="text" placeholder="e.g. alice" value="" style="padding:6px 10px;width:140px">
         </label>
@@ -127,10 +128,10 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
       </div>
     </div>
 
-    <div class="dropzone" id="dropZone">
+    <div class="dropzone" id="dropZone" style="padding:14px 16px">
       <input id="inpCsvFile" type="file" accept=".csv" style="display:none">
-      <div style="font-size:15px;font-weight:700">Drop <code>runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv</code> (or resume <code>blind_coding_coder_*.csv</code>) here</div>
-      <div style="font-size:12.5px;color:var(--muted);margin-top:4px">or click to choose the CSV from disk · Auto-saves draft locally in your browser</div>
+      <div id="dropStatus" style="font-size:14px;font-weight:700">Loading built-in <code>data/blind_coding_sample.csv</code>… (or drop a custom / resumed <code>blind_coding_coder_*.csv</code> here)</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px">Click anywhere here to choose another CSV from disk · Progress auto-saves in your browser</div>
     </div>
     <div style="font-size:12px;color:var(--subtle);margin-top:10px">
       After exporting, validate with <code>python -m analysis.human_coding_kit --validate blind_coding_coder_&lt;name&gt;.csv</code> and compute Fleiss'/Cohen's &kappa; with <code>--score coder_a.csv coder_b.csv combined-v1-v2-deepseek</code>.
@@ -193,7 +194,49 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
     dimsMap: new Map(),
   };
 
-  // Auto-preload question context from docs/data/index_data.json if served via HTTP
+  function loadCsvText(text, filename, silentAlert = false) {
+    const { headers, records } = parseCsv(String(text || ''));
+    if (!headers.includes('blind_id') || !headers.includes('text_to_code')) {
+      if (!silentAlert) alert('Invalid CSV: missing blind_id or text_to_code column.');
+      return false;
+    }
+    app.filename = filename;
+    app.headers = headers;
+    app.rows = records.map(r => ({
+      ...r,
+      coder_state: (r.coder_state || '').trim().toUpperCase(),
+      coder_lean: (r.coder_lean || '').trim().toUpperCase(),
+      coder_notes: r.coder_notes || '',
+    }));
+    tryRestoreDraft();
+    const firstUncoded = app.rows.findIndex(r => !r.coder_state || !r.coder_lean);
+    app.idx = firstUncoded >= 0 ? firstUncoded : 0;
+    $('workspaceCard').style.display = 'block';
+    $('btnExportCsv').disabled = false;
+    $('dropStatus').textContent = `Loaded: ${filename} (${app.rows.length} rows) — drop another CSV here anytime to switch or resume`;
+    render();
+    return true;
+  }
+
+  function loadBuiltinSample(force = false) {
+    return fetch('data/blind_coding_sample.csv')
+      .then(r => (r.ok ? r.text() : null))
+      .then(txt => {
+        if (!txt) {
+          if (force) alert('Built-in sample unavailable offline (file://). Please drop blind_coding_sample.csv below.');
+          $('dropStatus').textContent = 'Offline mode: drop runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv (or blind_coding_coder_*.csv) here';
+          return false;
+        }
+        return loadCsvText(txt, 'blind_coding_sample.csv', !force);
+      })
+      .catch(() => {
+        if (force) alert('Built-in sample unavailable offline. Please drop blind_coding_sample.csv below.');
+        $('dropStatus').textContent = 'Offline mode: drop runs/combined-v1-v2-deepseek/exports/blind_coding_sample.csv (or blind_coding_coder_*.csv) here';
+        return false;
+      });
+  }
+
+  // Auto-preload question context and built-in blind CSV when served via HTTP/GitHub Pages
   fetch('data/index_data.json')
     .then(r => r.ok ? r.json() : null)
     .then(data => {
@@ -203,10 +246,13 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
       } else {
         $('bankStatus').textContent = 'Context: CSV columns only';
       }
+      if (app.rows.length) render();
     })
     .catch(() => {
       $('bankStatus').textContent = 'Context: CSV columns only (offline)';
     });
+
+  loadBuiltinSample(false);
 
   function loadBankObject(items, dims) {
     app.questionMap.clear();
@@ -303,25 +349,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-      const { headers, records } = parseCsv(String(reader.result || ''));
-      if (!headers.includes('blind_id') || !headers.includes('text_to_code')) {
-        alert('Invalid CSV: missing blind_id or text_to_code column.');
-        return;
-      }
-      app.filename = file.name;
-      app.headers = headers;
-      app.rows = records.map(r => ({
-        ...r,
-        coder_state: (r.coder_state || '').trim().toUpperCase(),
-        coder_lean: (r.coder_lean || '').trim().toUpperCase(),
-        coder_notes: r.coder_notes || '',
-      }));
-      tryRestoreDraft();
-      const firstUncoded = app.rows.findIndex(r => !r.coder_state || !r.coder_lean);
-      app.idx = firstUncoded >= 0 ? firstUncoded : 0;
-      $('workspaceCard').style.display = 'block';
-      $('btnExportCsv').disabled = false;
-      render();
+      loadCsvText(String(reader.result || ''), file.name, false);
     };
     reader.readAsText(file, 'utf-8');
   }
@@ -526,6 +554,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   };
   $('inpCsvFile').onchange = e => handleCsvFile(e.target.files[0]);
 
+  $('btnLoadBuiltin').onclick = () => loadBuiltinSample(true);
   $('btnLoadBank').onclick = () => $('inpBankFile').click();
   $('inpBankFile').onchange = e => {
     const f = e.target.files[0];

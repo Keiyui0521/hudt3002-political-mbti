@@ -73,6 +73,12 @@ def build_site(
         out_dir=docs_dir / "data",
     )
 
+    # 1b. Copy blinded HITL-3 CSV (NEVER private/blind_key.json!) for zero-upload online coding
+    src_blind_csv = run_dir / "exports" / "blind_coding_sample.csv"
+    if not src_blind_csv.exists():
+        raise FileNotFoundError(f"Expected HITL-3 blind sample CSV not found: {src_blind_csv}")
+    shutil.copy2(src_blind_csv, docs_dir / "data" / "blind_coding_sample.csv")
+
     # 2. Sync figures/ cleanly from runs/combined-v1-v2-deepseek/figures/
     src_figs = run_dir / "figures"
     dst_figs = docs_dir / "figures"
@@ -134,6 +140,15 @@ def check_site(
             pid = prof["profile_id"]
             if not (docs_dir / "data" / "traces" / f"{pid}.json").exists():
                 errors.append(f"Missing trace shard for {pid}")
+
+    blind_csv = docs_dir / "data" / "blind_coding_sample.csv"
+    src_blind_csv = run_dir / "exports" / "blind_coding_sample.csv"
+    if not blind_csv.exists():
+        errors.append("Missing docs/data/blind_coding_sample.csv")
+    elif src_blind_csv.exists() and blind_csv.read_bytes() != src_blind_csv.read_bytes():
+        errors.append("docs/data/blind_coding_sample.csv is out of sync with exports/blind_coding_sample.csv")
+    if (docs_dir / "data" / "blind_key.json").exists():
+        errors.append("Security check failed: blind_key.json must NEVER be placed inside docs/")
 
     src_figs = {p.relative_to(run_dir / "figures") for p in (run_dir / "figures").rglob("*.svg")}
     dst_figs = {p.relative_to(docs_dir / "figures") for p in (docs_dir / "figures").rglob("*.svg")} if (docs_dir / "figures").exists() else set()
