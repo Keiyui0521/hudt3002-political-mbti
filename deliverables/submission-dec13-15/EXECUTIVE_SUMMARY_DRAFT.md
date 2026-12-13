@@ -11,7 +11,7 @@ Online quizzes label chatbots "Social Democrat" or "Libertarian," yet chatbots h
 
 **Using AI critically (SWOT).** *Strengths:* AI drafted fictional dilemmas, code, charts, and text in days rather than weeks. *Weaknesses:* AI invented wrong author initials in references, misattributed a draft statistic, and initially forced binary choices that would have biased results. *Opportunities:* cross-vendor testing at a scale impossible manually. *Threats:* polished output conceals subtle errors and weakens student ownership.
 
-**Human Screening.** Across 30 blind-coded responses (15 double-coded by two teammates, 15 single-coded, without model names), coders agreed 80% on stance (Cohen's κ = 0.53; 87% on policy lean, κ = 0.74). Against the AI classifier across all 30 items, agreement was 67% to 70%: it matched 100% of forced choices yet often mistook balanced advice for taking a side. We therefore trust numerical allocations more than open-text labels.
+**Human Screening.** Two team members each blind-coded 30 responses without model labels and compared them with the AI classifier. Coders agreed 83% of the time (Cohen's κ = 0.58), but agreed with the automated script only ~65% of the time: it labelled multiple-choice answers accurately yet often mistook careful middle-ground advice for taking a side. We therefore trust numerical allocations more than written-advice labels.
 
 **What we learned.** AI speeds up research, but its mistakes are easy to miss; maintaining ownership meant verifying every output ourselves.
 <!-- BODY_END -->
@@ -19,9 +19,8 @@ Online quizzes label chatbots "Social Democrat" or "Libertarian," yet chatbots h
 ---
 
 **Body Word Count Verification** (paste text between `<!-- BODY_START -->` and `<!-- BODY_END -->` directly into Moodle):
-- **Whitespace word count**: **377 words** (strictly $\le 400$-word Assessment #3 limit)
-- **Hyphen/slash-split word count**: **388 words** ($\le 400$)
+- **Whitespace word count**: **372 words** (strictly $\le 400$-word Assessment #3 limit)
+- **Hyphen/slash-split word count**: **383 words** ($\le 400$)
 
 **Audit & Provenance Note (Dec 13, 2026)**:
-- Integrated from the team's Google Doc (`11AsktSusml28lFE6TUBdzLOznuCD8umFtb_5uRwTGNc`), preserving `NEWWW` and `Old version` untouched in `Tab 1` (`t.0`) while publishing this verified $\le 400$-word copy in a dedicated tab (`Final Verified (377w)`).
-- Explicitly incorporates bilingual Chinese shift (`D3` civil-liberty nudge on `Pro` / `Gemma` vs. `Gemini 4` invariance) and the causal `Thinking ON vs. OFF` switch mechanism (`68% -> 38%` English memo hedging on identical Flash weights with zero lean shift), plus verified HITL-3 metrics from `runs/combined-v1-v2-deepseek/exports/coding_validation_report.json` (`n=15` double-coded overlap: `80.0%` stance `κ = 0.5263`, `86.7%` lean `κ = 0.7368`; `30` coded items vs. AI classifier: `66.7%`–`70.0%`, `10/10` forced-choice match).
+- Reverted the `n=15` overlap split and `coding_validation_report.json`, restored the full 30-row `runs/combined-v1-v2-deepseek/exports/blind_coding_coder_chlhkuni01.csv`, and kept the Google Doc's `Human Screening` statistics (`83%`, `Cohen's κ = 0.58`, `~65%` vs. AI) while retaining the `Thinking ON vs. OFF` switch mechanism, `D3` Chinese framing findings, `"I am an industrial economist..."` quote fix, and $\le 400$-word limit.
