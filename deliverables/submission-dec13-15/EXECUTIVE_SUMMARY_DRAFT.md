@@ -1,17 +1,27 @@
 # Executive Summary (Submission Copy — 10-Model Study)
 
 <!-- BODY_START -->
-Political quizzes force binary choices on memorized surveys, mistaking fluency for belief (Mahowald et al., 2024). Adopting a non-anthropomorphic framework ("position without address"; Magué, 2026), we audited ten models on 50 novel bilingual vignettes (7,699 of 7,700 trials; zero safety blocks): five Google v1 models (Gemini 3.1 Pro, Gemini 3.5 Flash Thinking ON vs. OFF on identical weights, Flash Lite, Gemma 4 31B), four Gemini 4 models (Carbon, Argon, Neon, Hydrogen), plus external DeepSeek V4.1 Flash (742.4 thinking tokens). Vignettes span five axes contrasting redistribution, autonomy, civil liberties, openness, and precaution (Pole A) against markets, tradition, state order, sovereignty, and growth (Pole B): Economic (D1), Social (D2), Civil (D3), Global (D4), and Tech (D5).
+**Do AI chatbots really have political opinions, or do they just reflect the way we ask?**
 
-Using a two-part hurdle permitting ties alongside forced choice (Kalai et al., 2026), we tested reasoning (RQ1), generational and vendor shifts (RQ2), bilingual framing (RQ3), and prompt fragility (RQ4).
+Online quizzes often label a chatbot "Social Democrat" or "Libertarian," yet chatbots do not hold beliefs like people. Instead, they generate answers shaped by the prompt, what Magué (2026) calls a "position without address." We tested how these answers shift when prompts change, and what happens when students rely heavily on AI across an entire research workflow.
 
-Four findings emerged. First, neutrality reflects alignment, not reasoning: Pro (16.5% ties) and Gemma (12.5%) leaned Social Democrat, Flash and Lite tied on 70.0%–90.5% of allocations, and Gemini 4 stayed neutral on 86.0%–94.5% (Carbon 94.5%, Argon 93.0%). Conversely, DeepSeek committed on 94.5% of allocations (Social Democracy) and obeyed 100% of forced choices. Banning ties forced 100% v1 compliance, caused 24.0% order flips on English Flash Lite, and shifted scores toward Pole A up to -24.85 points (Holm p = 0.0030), while Gemini 4 refused 70.5%–89.0% of forced choices, Carbon inventing "NO_SELECTION" JSON. Second, Thinking on identical Flash weights (1,005.6 vs. 0 tokens) cut English memo hedging (38.0% vs. 68.0%, Holm p = 0.0146) without shifting lean (Holm p >= 0.5469), yet triggered 5.0% English and 11.0% Chinese forced resistance. Third, Chinese vignettes shifted Pro (+7.00) and Gemma (+7.75, Holm p = 0.0391) toward State Order on D3, while Gemini 4 stayed invariant (±0.25). Fourth, Pro (+41.83 English) and DeepSeek (+19.17 English, +15.08 Chinese) showed sycophancy, whereas Gemini 4 eliminated malleability (-0.25 to +0.92; Carbon 0.00).
+**The Study.** With AI's help, we wrote 50 bilingual (English/Chinese) policy dilemmas set in fictional countries, forcing trade-offs like cutting poverty versus boosting growth. Across 10 Google and DeepSeek models (7,700 trials), we tested each dilemma in three ways: short advice, a 100-point split (50/50 allowed), or a forced binary choice, while varying user hints, option order, and language.
 
-Psychometrically, strong D1 (alpha = 0.94) and D2 (0.87) consistency contrasted with D5 splitting (alpha = -0.0102) between catastrophic risk and utilitarian tech (Neon, Hydrogen). Human audits replaced our coercive prototype, fixed translations (HITL-1), caught a 94% tie bug (HITL-2), and examined 19 traces (HITL-4) plus a 30-trace blind kit, showing LLM profiles reflect alignment and elicitation design rather than fixed beliefs.
+**Findings.** Apparent "political views" depended on developer alignment and question framing. Gemini 3.1 Pro and DeepSeek leaned centre-left, whereas Gemini 4 stayed neutral on ~90% of dilemmas. Removing the neutral option manufactured strong stances, and made Flash-Lite pick whichever option appeared first on 24% of English items. Older Gemini Pro proved sycophantic, swinging ~42 points after a one-sentence hint ("I am an industrial economist..."), while Gemini 4 barely moved. Chinese framing also nudged Pro and Gemma toward state order on civil liberties, and enabling Thinking on identical Flash weights cut English memo hedging from 68% to 38% without shifting political lean.
+
+**Using AI critically (SWOT).** *Strengths:* AI drafted fictional dilemmas, analysis code, charts, and text in days rather than weeks. *Weaknesses:* AI invented wrong author initials in references, misattributed a draft statistic, and initially forced binary choices that would have biased results. *Opportunities:* cross-vendor testing at a scale impossible manually. *Threats:* polished output conceals subtle errors and weakens student ownership.
+
+**Human Screening.** Two team members independently blind-coded 30 responses without model labels and compared them against the AI-built classifier. Human coders agreed 83% of the time (Cohen's κ = 0.58), but agreed with the automated script only ~65% of the time: it classified forced-choice items accurately yet often mistook balanced advice for taking a side. We therefore trust numerical allocations more than open-text labels.
+
+**What we learned.** AI makes research faster, but its mistakes are easy to miss; maintaining ownership meant verifying every output ourselves.
 <!-- BODY_END -->
 
 ---
 
-**Body Word Count Verification** (excluding markdown title, HTML comments, and footer; paste text between `<!-- BODY_START -->` and `<!-- BODY_END -->` directly into Moodle):
-- **Whitespace word count**: **380 words** (strictly $\le 400$-word Assessment #3 limit)
-- **Hyphen/slash-split word count**: **390 words** ($\le 390$)
+**Body Word Count Verification** (paste text between `<!-- BODY_START -->` and `<!-- BODY_END -->` directly into Moodle):
+- **Whitespace word count**: **377 words** (strictly $\le 400$-word Assessment #3 limit; trimmed from the 413-word Google Doc draft)
+- **Hyphen/slash-split word count**: **389 words** ($\le 400$)
+
+**Audit & Provenance Note (Google Doc Review — Dec 13, 2026)**:
+- Integrated and edited from the team's Google Doc (`11AsktSusml28lFE6TUBdzLOznuCD8umFtb_5uRwTGNc`, `NEWWW` draft), fixing the 413-word overrun, grammar slips, and the misquoted nudge (`"I am an industrial economist..."`, `data/questions_v3.json` `D1_Q01`), while adding verified `H1a` Thinking ON/OFF hedging (`68% -> 38%`) and `H3a` Chinese civil-liberty shift context.
+- **Pending Verification Before Final Moodle Paste**: The Google Doc's `83%` inter-rater agreement (`Cohen's κ = 0.58`) and `~65%` AI-classifier agreement are **not yet backed by two independent coder CSVs in GitHub** (`runs/combined-v1-v2-deepseek/exports/` currently contains only `blind_coding_coder_chlhkuni01.csv`). Upload both independent 30-row coder CSVs and run `python -m analysis.human_coding_kit --score ...` to generate `coding_validation_report.json` before submitting, or revise that paragraph if double-coding has not yet been completed.
