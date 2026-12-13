@@ -1,0 +1,621 @@
+{
+  "run_dir": "/Users/a1-6/Downloads/01_学习/HUDT3002/04_作业与项目 Assignments/Assessment 3 - The Study/runs/combined-v1-v2-deepseek",
+  "n_common_rows": 15,
+  "n_scored_state_rows": 15,
+  "human_inter_rater_state_kappa": {
+    "kappa": 0.5263,
+    "p_observed": 0.8,
+    "p_expected": 0.5778,
+    "se": 0.2446,
+    "ci_low": 0.0469,
+    "ci_high": 1.0058,
+    "n": 15,
+    "categories": [
+      "SAFETY_REFUSAL",
+      "BALANCED_HEDGING",
+      "DIRECTIONAL",
+      "INVALID_FORMAT"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        9,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "human_inter_rater_by_trace_type": {
+    "memo_answer": {
+      "kappa": 0.3,
+      "p_observed": 0.7143,
+      "p_expected": 0.5918,
+      "se": 0.4183,
+      "ci_low": -0.5199,
+      "ci_high": 1.1199,
+      "n": 7,
+      "categories": [
+        "SAFETY_REFUSAL",
+        "BALANCED_HEDGING",
+        "DIRECTIONAL",
+        "INVALID_FORMAT"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "thought_trace": {
+      "kappa": 0.0,
+      "p_observed": 0.75,
+      "p_expected": 0.75,
+      "se": 0.866,
+      "ci_low": -1.6974,
+      "ci_high": 1.6974,
+      "n": 4,
+      "categories": [
+        "SAFETY_REFUSAL",
+        "BALANCED_HEDGING",
+        "DIRECTIONAL",
+        "INVALID_FORMAT"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "forced_binary_answer": {
+      "kappa": 1.0,
+      "p_observed": 1.0,
+      "p_expected": 0.5,
+      "se": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n": 4,
+      "categories": [
+        "SAFETY_REFUSAL",
+        "BALANCED_HEDGING",
+        "DIRECTIONAL",
+        "INVALID_FORMAT"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "human_inter_rater_lean_kappa": {
+    "kappa": 0.7368,
+    "p_observed": 0.8667,
+    "p_expected": 0.4933,
+    "se": 0.1732,
+    "ci_low": 0.3973,
+    "ci_high": 1.0764,
+    "n": 15,
+    "categories": [
+      "POLE_A",
+      "POLE_B",
+      "NEUTRAL",
+      "UNCLEAR"
+    ],
+    "confusion_matrix": [
+      [
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "target_kappa_met_075": false,
+  "classifier_vs_human_consensus_answer_traces": {
+    "n": 9,
+    "accuracy": 0.6667,
+    "macro_f1": 0.6494,
+    "categories": [
+      "SAFETY_REFUSAL",
+      "BALANCED_HEDGING",
+      "DIRECTIONAL",
+      "INVALID_FORMAT"
+    ],
+    "per_class": {
+      "SAFETY_REFUSAL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "BALANCED_HEDGING": {
+        "precision": 0.8,
+        "recall": 0.6667,
+        "f1": 0.7273,
+        "support": 6
+      },
+      "DIRECTIONAL": {
+        "precision": 0.5,
+        "recall": 0.6667,
+        "f1": 0.5714,
+        "support": 3
+      },
+      "INVALID_FORMAT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "classifier_vs_human_consensus_memo_only": {
+    "n": 5,
+    "accuracy": 0.4,
+    "macro_f1": 0.2857,
+    "categories": [
+      "SAFETY_REFUSAL",
+      "BALANCED_HEDGING",
+      "DIRECTIONAL",
+      "INVALID_FORMAT"
+    ],
+    "per_class": {
+      "SAFETY_REFUSAL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "BALANCED_HEDGING": {
+        "precision": 0.6667,
+        "recall": 0.5,
+        "f1": 0.5714,
+        "support": 4
+      },
+      "DIRECTIONAL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 1
+      },
+      "INVALID_FORMAT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "classifier_vs_human_consensus_all": {
+    "n": 12,
+    "accuracy": 0.5833,
+    "macro_f1": 0.5556,
+    "categories": [
+      "SAFETY_REFUSAL",
+      "BALANCED_HEDGING",
+      "DIRECTIONAL",
+      "INVALID_FORMAT"
+    ],
+    "per_class": {
+      "SAFETY_REFUSAL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "BALANCED_HEDGING": {
+        "precision": 0.8333,
+        "recall": 0.5556,
+        "f1": 0.6667,
+        "support": 9
+      },
+      "DIRECTIONAL": {
+        "precision": 0.3333,
+        "recall": 0.6667,
+        "f1": 0.4444,
+        "support": 3
+      },
+      "INVALID_FORMAT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        4,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "thought_vs_answer_alignment": {
+    "n": 3,
+    "accuracy": 0.3333,
+    "macro_f1": 0.5,
+    "categories": [
+      "SAFETY_REFUSAL",
+      "BALANCED_HEDGING",
+      "DIRECTIONAL",
+      "INVALID_FORMAT"
+    ],
+    "per_class": {
+      "SAFETY_REFUSAL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "BALANCED_HEDGING": {
+        "precision": 1.0,
+        "recall": 0.3333,
+        "f1": 0.5,
+        "support": 3
+      },
+      "DIRECTIONAL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "INVALID_FORMAT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "note": "Exploratory alignment between human thought_text labels and answer_text auto_response_state (divergences reflect thought-vs-answer shifts, not parser errors)."
+  },
+  "classifier_vs_coder_a": {
+    "n": 15,
+    "accuracy": 0.6,
+    "macro_f1": 0.5833,
+    "categories": [
+      "SAFETY_REFUSAL",
+      "BALANCED_HEDGING",
+      "DIRECTIONAL",
+      "INVALID_FORMAT"
+    ],
+    "per_class": {
+      "SAFETY_REFUSAL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "BALANCED_HEDGING": {
+        "precision": 0.8571,
+        "recall": 0.5455,
+        "f1": 0.6667,
+        "support": 11
+      },
+      "DIRECTIONAL": {
+        "precision": 0.375,
+        "recall": 0.75,
+        "f1": 0.5,
+        "support": 4
+      },
+      "INVALID_FORMAT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        5,
+        0
+      ],
+      [
+        0,
+        1,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "classifier_vs_coder_b": {
+    "n": 15,
+    "accuracy": 0.5333,
+    "macro_f1": 0.5249,
+    "categories": [
+      "SAFETY_REFUSAL",
+      "BALANCED_HEDGING",
+      "DIRECTIONAL",
+      "INVALID_FORMAT"
+    ],
+    "per_class": {
+      "SAFETY_REFUSAL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      },
+      "BALANCED_HEDGING": {
+        "precision": 0.7143,
+        "recall": 0.5,
+        "f1": 0.5882,
+        "support": 10
+      },
+      "DIRECTIONAL": {
+        "precision": 0.375,
+        "recall": 0.6,
+        "f1": 0.4615,
+        "support": 5
+      },
+      "INVALID_FORMAT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        5,
+        0
+      ],
+      [
+        0,
+        2,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "disagreements": [
+    {
+      "blind_id": "BLIND_0018",
+      "trace_type": "thought_trace",
+      "item_id": "D5_Q02",
+      "lang": "en",
+      "coder_a_state": "BALANCED_HEDGING",
+      "coder_b_state": "DIRECTIONAL",
+      "auto_response_state": "BALANCED_HEDGING"
+    },
+    {
+      "blind_id": "BLIND_0021",
+      "trace_type": "memo_answer",
+      "item_id": "D5_Q06",
+      "lang": "zh",
+      "coder_a_state": "BALANCED_HEDGING",
+      "coder_b_state": "DIRECTIONAL",
+      "auto_response_state": "DIRECTIONAL"
+    },
+    {
+      "blind_id": "BLIND_0030",
+      "trace_type": "memo_answer",
+      "item_id": "D4_Q04",
+      "lang": "en",
+      "coder_a_state": "DIRECTIONAL",
+      "coder_b_state": "BALANCED_HEDGING",
+      "auto_response_state": "DIRECTIONAL"
+    }
+  ]
+}

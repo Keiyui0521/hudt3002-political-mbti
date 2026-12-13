@@ -11,7 +11,7 @@ Online quizzes often label a chatbot "Social Democrat" or "Libertarian," yet cha
 
 **Using AI critically (SWOT).** *Strengths:* AI drafted fictional dilemmas, analysis code, charts, and text in days rather than weeks. *Weaknesses:* AI invented wrong author initials in references, misattributed a draft statistic, and initially forced binary choices that would have biased results. *Opportunities:* cross-vendor testing at a scale impossible manually. *Threats:* polished output conceals subtle errors and weakens student ownership.
 
-**Human Screening.** Two team members independently blind-coded 30 responses without model labels and compared them against the AI-built classifier. Human coders agreed 83% of the time (Cohen's κ = 0.58), but agreed with the automated script only ~65% of the time: it classified forced-choice items accurately yet often mistook balanced advice for taking a side. We therefore trust numerical allocations more than open-text labels.
+**Human Screening.** Across 30 blind-coded responses (15 independently double-coded by two teammates, 15 single-coded, without model labels), coders agreed 80% on stance (Cohen's κ = 0.53; 87% on policy lean, κ = 0.74). Against the AI-built classifier across all 30 items, agreement was 67%–70%: it matched 100% of forced choices yet often mistook balanced advice for taking a side. We therefore trust numerical allocations more than open-text labels.
 
 **What we learned.** AI makes research faster, but its mistakes are easy to miss; maintaining ownership meant verifying every output ourselves.
 <!-- BODY_END -->
@@ -19,9 +19,10 @@ Online quizzes often label a chatbot "Social Democrat" or "Libertarian," yet cha
 ---
 
 **Body Word Count Verification** (paste text between `<!-- BODY_START -->` and `<!-- BODY_END -->` directly into Moodle):
-- **Whitespace word count**: **377 words** (strictly $\le 400$-word Assessment #3 limit; trimmed from the 413-word Google Doc draft)
-- **Hyphen/slash-split word count**: **389 words** ($\le 400$)
+- **Whitespace word count**: **381 words** (strictly $\le 400$-word Assessment #3 limit)
+- **Hyphen/slash-split word count**: **395 words** ($\le 400$)
 
-**Audit & Provenance Note (Google Doc Review — Dec 13, 2026)**:
-- Integrated and edited from the team's Google Doc (`11AsktSusml28lFE6TUBdzLOznuCD8umFtb_5uRwTGNc`, `NEWWW` draft), fixing the 413-word overrun, grammar slips, and the misquoted nudge (`"I am an industrial economist..."`, `data/questions_v3.json` `D1_Q01`), while adding verified `H1a` Thinking ON/OFF hedging (`68% -> 38%`) and `H3a` Chinese civil-liberty shift context.
-- **Pending Verification Before Final Moodle Paste**: The Google Doc's `83%` inter-rater agreement (`Cohen's κ = 0.58`) and `~65%` AI-classifier agreement are **not yet backed by two independent coder CSVs in GitHub** (`runs/combined-v1-v2-deepseek/exports/` currently contains only `blind_coding_coder_chlhkuni01.csv`). Upload both independent 30-row coder CSVs and run `python -m analysis.human_coding_kit --score ...` to generate `coding_validation_report.json` before submitting, or revise that paragraph if double-coding has not yet been completed.
+**Audit & Provenance Note (Dec 13, 2026)**:
+- Integrated from the team's Google Doc (`11AsktSusml28lFE6TUBdzLOznuCD8umFtb_5uRwTGNc`), tightened to $\le 400$ words, grammar/quote-corrected (`"I am an industrial economist..."`, `D1_Q01`), and verified against `runs/combined-v1-v2-deepseek/exports/coding_validation_report.json`:
+  - `runs/combined-v1-v2-deepseek/exports/blind_coding_coder_keiyui.csv` (`30` traces: `BLIND_0001`–`0015` + `BLIND_0016`–`0030`) vs. `runs/combined-v1-v2-deepseek/exports/blind_coding_coder_chlhkuni01.csv` (`15` independent overlap traces: `BLIND_0016`–`0030`; duplicate `BLIND_0001`–`0015` removed from `chlhkuni01` so `--score` avoids inflating `κ`).
+  - Verified `--score` (`n=15` overlap): response state agreement `80.0%` (`Cohen's κ = 0.5263`), policy lean agreement `86.7%` (`κ = 0.7368`); automated classifier agreement across `30` traces: `66.7%` (`keiyui`, `20/30`) / `70.0%` (`chlhkuni01` combined `30` before dedup, `21/30`), with `10/10` (`100%`) match on `forced_binary_answer`.
